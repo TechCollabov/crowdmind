@@ -10,33 +10,216 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AppRouteImport } from './routes/app'
+import { Route as AppIndexRouteImport } from './routes/app.index'
+import { Route as AppApprovalsRouteImport } from './routes/app.approvals'
+import { Route as AppAudienceRouteImport } from './routes/app.audience'
+import { Route as AppAuditRouteImport } from './routes/app.audit'
+import { Route as AppChannelsRouteImport } from './routes/app.channels'
+import { Route as AppCreativesRouteImport } from './routes/app.creatives'
+import { Route as AppExecutionRouteImport } from './routes/app.execution'
+import { Route as AppNetworkRouteImport } from './routes/app.network'
+import { Route as AppPerformanceRouteImport } from './routes/app.performance'
+import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
+import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppSimulationsRouteImport } from './routes/app.simulations'
+import { Route as AppCampaignsIndexRouteImport } from './routes/app.campaigns.index'
+import { Route as AppCampaignsIdRouteImport } from './routes/app.campaigns.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppIndexRoute = AppIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppApprovalsRoute = AppApprovalsRouteImport.update({
+  id: '/approvals',
+  path: '/approvals',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAudienceRoute = AppAudienceRouteImport.update({
+  id: '/audience',
+  path: '/audience',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppAuditRoute = AppAuditRouteImport.update({
+  id: '/audit',
+  path: '/audit',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppChannelsRoute = AppChannelsRouteImport.update({
+  id: '/channels',
+  path: '/channels',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCreativesRoute = AppCreativesRouteImport.update({
+  id: '/creatives',
+  path: '/creatives',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppExecutionRoute = AppExecutionRouteImport.update({
+  id: '/execution',
+  path: '/execution',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNetworkRoute = AppNetworkRouteImport.update({
+  id: '/network',
+  path: '/network',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppPerformanceRoute = AppPerformanceRouteImport.update({
+  id: '/performance',
+  path: '/performance',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppRecommendationsRoute = AppRecommendationsRouteImport.update({
+  id: '/recommendations',
+  path: '/recommendations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSettingsRoute = AppSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppSimulationsRoute = AppSimulationsRouteImport.update({
+  id: '/simulations',
+  path: '/simulations',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampaignsIndexRoute = AppCampaignsIndexRouteImport.update({
+  id: '/campaigns/',
+  path: '/campaigns/',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCampaignsIdRoute = AppCampaignsIdRouteImport.update({
+  id: '/campaigns/$id',
+  path: '/campaigns/$id',
+  getParentRoute: () => AppRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audience': typeof AppAudienceRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/channels': typeof AppChannelsRoute
+  '/app/creatives': typeof AppCreativesRoute
+  '/app/execution': typeof AppExecutionRoute
+  '/app/network': typeof AppNetworkRoute
+  '/app/performance': typeof AppPerformanceRoute
+  '/app/recommendations': typeof AppRecommendationsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/simulations': typeof AppSimulationsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/campaigns/$id': typeof AppCampaignsIdRoute
+  '/app/campaigns/': typeof AppCampaignsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audience': typeof AppAudienceRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/channels': typeof AppChannelsRoute
+  '/app/creatives': typeof AppCreativesRoute
+  '/app/execution': typeof AppExecutionRoute
+  '/app/network': typeof AppNetworkRoute
+  '/app/performance': typeof AppPerformanceRoute
+  '/app/recommendations': typeof AppRecommendationsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/simulations': typeof AppSimulationsRoute
+  '/app': typeof AppIndexRoute
+  '/app/campaigns/$id': typeof AppCampaignsIdRoute
+  '/app/campaigns': typeof AppCampaignsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/app': typeof AppRouteWithChildren
+  '/app/approvals': typeof AppApprovalsRoute
+  '/app/audience': typeof AppAudienceRoute
+  '/app/audit': typeof AppAuditRoute
+  '/app/channels': typeof AppChannelsRoute
+  '/app/creatives': typeof AppCreativesRoute
+  '/app/execution': typeof AppExecutionRoute
+  '/app/network': typeof AppNetworkRoute
+  '/app/performance': typeof AppPerformanceRoute
+  '/app/recommendations': typeof AppRecommendationsRoute
+  '/app/settings': typeof AppSettingsRoute
+  '/app/simulations': typeof AppSimulationsRoute
+  '/app/': typeof AppIndexRoute
+  '/app/campaigns/$id': typeof AppCampaignsIdRoute
+  '/app/campaigns/': typeof AppCampaignsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/app'
+    | '/app/approvals'
+    | '/app/audience'
+    | '/app/audit'
+    | '/app/channels'
+    | '/app/creatives'
+    | '/app/execution'
+    | '/app/network'
+    | '/app/performance'
+    | '/app/recommendations'
+    | '/app/settings'
+    | '/app/simulations'
+    | '/app/'
+    | '/app/campaigns/$id'
+    | '/app/campaigns/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/app/approvals'
+    | '/app/audience'
+    | '/app/audit'
+    | '/app/channels'
+    | '/app/creatives'
+    | '/app/execution'
+    | '/app/network'
+    | '/app/performance'
+    | '/app/recommendations'
+    | '/app/settings'
+    | '/app/simulations'
+    | '/app'
+    | '/app/campaigns/$id'
+    | '/app/campaigns'
+  id:
+    | '__root__'
+    | '/'
+    | '/app'
+    | '/app/approvals'
+    | '/app/audience'
+    | '/app/audit'
+    | '/app/channels'
+    | '/app/creatives'
+    | '/app/execution'
+    | '/app/network'
+    | '/app/performance'
+    | '/app/recommendations'
+    | '/app/settings'
+    | '/app/simulations'
+    | '/app/'
+    | '/app/campaigns/$id'
+    | '/app/campaigns/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AppRoute: typeof AppRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +231,153 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app/': {
+      id: '/app/'
+      path: '/'
+      fullPath: '/app/'
+      preLoaderRoute: typeof AppIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/approvals': {
+      id: '/app/approvals'
+      path: '/approvals'
+      fullPath: '/app/approvals'
+      preLoaderRoute: typeof AppApprovalsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/audience': {
+      id: '/app/audience'
+      path: '/audience'
+      fullPath: '/app/audience'
+      preLoaderRoute: typeof AppAudienceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/audit': {
+      id: '/app/audit'
+      path: '/audit'
+      fullPath: '/app/audit'
+      preLoaderRoute: typeof AppAuditRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/channels': {
+      id: '/app/channels'
+      path: '/channels'
+      fullPath: '/app/channels'
+      preLoaderRoute: typeof AppChannelsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/creatives': {
+      id: '/app/creatives'
+      path: '/creatives'
+      fullPath: '/app/creatives'
+      preLoaderRoute: typeof AppCreativesRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/execution': {
+      id: '/app/execution'
+      path: '/execution'
+      fullPath: '/app/execution'
+      preLoaderRoute: typeof AppExecutionRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/network': {
+      id: '/app/network'
+      path: '/network'
+      fullPath: '/app/network'
+      preLoaderRoute: typeof AppNetworkRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/performance': {
+      id: '/app/performance'
+      path: '/performance'
+      fullPath: '/app/performance'
+      preLoaderRoute: typeof AppPerformanceRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/recommendations': {
+      id: '/app/recommendations'
+      path: '/recommendations'
+      fullPath: '/app/recommendations'
+      preLoaderRoute: typeof AppRecommendationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/settings': {
+      id: '/app/settings'
+      path: '/settings'
+      fullPath: '/app/settings'
+      preLoaderRoute: typeof AppSettingsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/simulations': {
+      id: '/app/simulations'
+      path: '/simulations'
+      fullPath: '/app/simulations'
+      preLoaderRoute: typeof AppSimulationsRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/campaigns/': {
+      id: '/app/campaigns/'
+      path: '/campaigns'
+      fullPath: '/app/campaigns/'
+      preLoaderRoute: typeof AppCampaignsIndexRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/campaigns/$id': {
+      id: '/app/campaigns/$id'
+      path: '/campaigns/$id'
+      fullPath: '/app/campaigns/$id'
+      preLoaderRoute: typeof AppCampaignsIdRouteImport
+      parentRoute: typeof AppRoute
+    }
   }
 }
 
+interface AppRouteChildren {
+  AppApprovalsRoute: typeof AppApprovalsRoute
+  AppAudienceRoute: typeof AppAudienceRoute
+  AppAuditRoute: typeof AppAuditRoute
+  AppChannelsRoute: typeof AppChannelsRoute
+  AppCreativesRoute: typeof AppCreativesRoute
+  AppExecutionRoute: typeof AppExecutionRoute
+  AppNetworkRoute: typeof AppNetworkRoute
+  AppPerformanceRoute: typeof AppPerformanceRoute
+  AppRecommendationsRoute: typeof AppRecommendationsRoute
+  AppSettingsRoute: typeof AppSettingsRoute
+  AppSimulationsRoute: typeof AppSimulationsRoute
+  AppIndexRoute: typeof AppIndexRoute
+  AppCampaignsIdRoute: typeof AppCampaignsIdRoute
+  AppCampaignsIndexRoute: typeof AppCampaignsIndexRoute
+}
+
+const AppRouteChildren: AppRouteChildren = {
+  AppApprovalsRoute: AppApprovalsRoute,
+  AppAudienceRoute: AppAudienceRoute,
+  AppAuditRoute: AppAuditRoute,
+  AppChannelsRoute: AppChannelsRoute,
+  AppCreativesRoute: AppCreativesRoute,
+  AppExecutionRoute: AppExecutionRoute,
+  AppNetworkRoute: AppNetworkRoute,
+  AppPerformanceRoute: AppPerformanceRoute,
+  AppRecommendationsRoute: AppRecommendationsRoute,
+  AppSettingsRoute: AppSettingsRoute,
+  AppSimulationsRoute: AppSimulationsRoute,
+  AppIndexRoute: AppIndexRoute,
+  AppCampaignsIdRoute: AppCampaignsIdRoute,
+  AppCampaignsIndexRoute: AppCampaignsIndexRoute,
+}
+
+const AppRouteWithChildren = AppRoute._addFileChildren(AppRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AppRoute: AppRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
