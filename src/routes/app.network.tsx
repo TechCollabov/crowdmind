@@ -23,14 +23,14 @@ function NetworkPage() {
     });
     const nodes = Array.from({ length: 90 }, (_, i) => {
       const g = i % personas.length;
-      return { id: i, g, x: centers[g].x + (r() - 0.5) * 150, y: centers[g].y + (r() - 0.5) * 120, exposed: r() > 0.6 };
+      return { id: i, g, x: centers[g]!.x + (r() - 0.5) * 150, y: centers[g]!.y + (r() - 0.5) * 120, exposed: r() > 0.6 };
     });
     const edges: [number, number][] = [];
     nodes.forEach((n) => {
       for (let k = 0; k < 2; k++) {
         const same = r() > 0.15;
         const cand = nodes.filter((m) => m.id !== n.id && (same ? m.g === n.g : m.g !== n.g));
-        edges.push([n.id, cand[Math.floor(r() * cand.length)].id]);
+        edges.push([n.id, cand[Math.floor(r() * cand.length)]!.id]);
       }
     });
     return { nodes, edges };
@@ -48,7 +48,7 @@ function NetworkPage() {
         </div>
         <svg viewBox="0 0 800 520" className="w-full rounded-md bg-surface">
           {edges.map(([a, b], i) => {
-            const A = nodes[a], B = nodes[b];
+            const A = nodes[a]!, B = nodes[b]!;
             const dim = focus !== null && A.g !== focus && B.g !== focus;
             return <line key={i} x1={A.x} y1={A.y} x2={B.x} y2={B.y} className="stroke-border" strokeOpacity={dim ? 0.15 : 0.7} />;
           })}
