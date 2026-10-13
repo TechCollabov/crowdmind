@@ -7,7 +7,7 @@ export const Route = createFileRoute("/app/")({
   component: Dashboard,
 });
 
-const tone = (s: string) => (s === "Live" ? "primary" : s === "Awaiting approval" ? "warning" : "muted") as const;
+const tone = (s: string): "primary" | "warning" | "muted" => (s === "Live" ? "primary" : s === "Awaiting approval" ? "warning" : "muted");
 
 function Dashboard() {
   return (
