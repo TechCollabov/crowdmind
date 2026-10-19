@@ -1,23 +1,34 @@
-# Assessment: "Working Optimisation Demo" brief
+# Plan: Working optimisation demo for CrowdMind
 
-## Verdict
-Yes, it makes sense and fits the current app well. Today every screen shows fixed sample data, and buttons like "Approve brief", "Send for approval" and "Run" only pop up a message. This brief turns those screens into a working demo loop without needing sign-in or live accounts.
+## Decisions
+- Name stays **CrowdMind**.
+- **Nova Cola** is added as the main demo campaign. Aurora, Volta and the other existing campaigns stay.
+- No sign-in and no team workspaces. Demo changes are saved in the browser, and a Reset button restores the original demo.
+- Scoring is a fixed, repeatable formula, always labelled "Simulated".
+- Built in two passes.
 
-## Points to settle before building
-1. **Name**: the brief says "intotheopen" but the app is "CrowdMind". Keep CrowdMind, or rename everywhere?
-2. **Sample brand**: it asks for a Nova Cola campaign. Add it as the main demo campaign next to the existing ones (Aurora, Volta and others), or replace them?
-3. **Order of work**: the roadmap had sign-in and team workspaces next. This brief puts them on hold and saves demo changes in the browser instead. That's fine for showing cofounders, but changes won't sync between devices or people.
-4. **Simulation honesty**: the scoring will be a fixed formula based on the creative's wording and the audience, not an AI. It must stay labelled "Simulated", which matches your existing rule.
-5. **Scope**: around 12 steps plus three operating modes, an event log, a pause button and a reset button. That's a large single build. Doing it in two passes is safer: (a) brief, simulation, recommend, apply, new version, compare; (b) simulated launch metrics, autonomous/approval/manual modes, and reset.
+## Pass 1: the core loop
+- Nova Cola campaign with a brief, 4 creatives, 4 or more audience segments, starting results and version history
+- Pick creatives and segments, run a simulation, and get scores for relevance, brand fit, attention, stated intent and overall, broken down by segment, with an explanation of strengths and weaknesses
+- At least 3 recommendations. Each one gives the change, the reason, the segment it targets, the metric it aims to improve, the expected direction and its limitations
+- Apply a recommendation: this edits the creative into a new version, keeps the original, logs the change, and lets you run the simulation again
+- Compare versions, with point and percentage changes
 
-## What would change (when you approve)
-- One shared demo store that remembers campaigns, creatives, versions and events in the browser, with a Reset button
-- A local scoring engine: relevance, brand fit, attention, stated intent and overall score, broken down by audience segment, with explanations
-- Recommendations generated from the results, each with an Apply button that creates a new creative version
-- A side-by-side comparison of versions showing point and percentage changes
-- Simulated launch numbers, operating modes, an event log and an emergency pause
-- Existing screens reused, not duplicated
+## Pass 2: launch and the agent
+- Simulated launch with consistent numbers: impressions, clicks, click rate, conversions, spend and cost per conversion. Nothing is published and no money is spent.
+- Three operating modes:
+  - Autonomous: the agent applies changes on its own
+  - Approval required: the agent waits for you to approve or reject
+  - Manual: the agent only recommends
+- Event log, an emergency pause button, and Reset demo
+- Then a second optimisation cycle, and an end-to-end check in the browser
 
 ## Technical notes
-- State goes in a client-side store saved to browser storage. Seed data moves out of `sample-data.ts`, and AGENTS.md is updated to say so.
-- The scoring uses a seeded random generator, so the same inputs always give the same results. Unit tests check that the scoring always gives the same answer and responds to wording changes, and that applying a change creates a new version.
+- A client-side store saved to browser storage. Seed data lives in `sample-data.ts`, and AGENTS.md is updated to cover the store.
+- Seeded, deterministic scoring that looks at the creative's text and the audience's attributes. Unit tests cover:
+  - the same inputs always give the same results
+  - a wording change shifts the right scores
+  - Apply creates a new version and keeps the old one
+  - Reset restores the starting state
+- Existing pages are reused: campaigns, simulations, creatives, recommendations, performance, approvals and audit.
+- Roadmap: sign-in and team workspaces come out of the next steps, and the demo loop is added.
