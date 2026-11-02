@@ -5,7 +5,7 @@ import { slides } from "@/components/pitch/slides";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/pitch")({
-  validateSearch: (s: Record<string, unknown>) => ({
+  validateSearch: (s: Record<string, unknown>): { slide: number; print?: boolean } => ({
     slide: Number(s.slide) || 1,
     print: s.print !== undefined ? true : undefined,
   }),
