@@ -31,7 +31,7 @@ function Index() {
           <span className="grid size-7 place-items-center rounded bg-primary font-mono text-xs font-bold text-primary-foreground">CM</span>
           <span className="font-display font-semibold">CrowdMind</span>
         </div>
-        <Button asChild size="sm" variant="secondary"><Link to="/app">Open workspace</Link></Button>
+        <div className="flex gap-2"><Button asChild size="sm" variant="ghost"><Link to="/pitch" search={{ slide: 1 }}>Pitch deck</Link></Button><Button asChild size="sm" variant="secondary"><Link to="/app">Open workspace</Link></Button></div>
       </header>
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16">
         <div className="flex gap-2"><Prov kind="simulated" /><Prov kind="research" /><Prov kind="actual" /></div>
