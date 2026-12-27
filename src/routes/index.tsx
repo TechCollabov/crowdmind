@@ -5,10 +5,10 @@ import { Prov } from "@/components/kit";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CrowdMind — Synthetic audience intelligence for campaigns" },
-      { name: "description", content: "Turn marketing briefs into audience research, simulated experiments, governed execution and real performance feedback." },
-      { property: "og:title", content: "CrowdMind — Synthetic audience intelligence" },
-      { property: "og:description", content: "From brief to simulated experiments to governed campaign execution." },
+      { title: "CrowdMind — Election message testing for verified campaigns" },
+      { name: "description", content: "Test honest campaign messages on a simulated electorate, then validate them with real voters." },
+      { property: "og:title", content: "CrowdMind — Know what undecided voters need answered" },
+      { property: "og:description", content: "Test honest campaign messages on a simulated electorate, then validate them with real voters." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,10 +17,10 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  ["01", "Ingest the brief", "Objectives, constraints and audiences extracted for your review."],
-  ["02", "Simulate the audience", "Evidence-grounded personas react to your concepts, with uncertainty shown."],
-  ["03", "Execute with guardrails", "Autonomous, approval-required or manual — always inside your limits."],
-  ["04", "Learn from reality", "Real results test the simulation and shape the next experiment."],
+  ["01", "Brief", "Policy positions, evidence, constraints and voter questions, all editable."],
+  ["02", "Simulate the electorate", "Aggregate undecided segments from public polling, always labelled Simulated."],
+  ["03", "Approve and export", "A named person approves every item. Export only, never auto-posting."],
+  ["04", "Learn from real voters", "Opt-in survey results test the simulation and score its calibration."],
 ];
 
 function Index() {
@@ -36,10 +36,10 @@ function Index() {
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16">
         <div className="flex gap-2"><Prov kind="simulated" /><Prov kind="research" /><Prov kind="actual" /></div>
         <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.05] md:text-7xl">
-          Test campaigns on a simulated crowd. <span className="text-primary">Then prove it on the real one.</span>
+          Know what undecided voters <span className="text-primary">need to hear answered.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          CrowdMind turns briefs into audience research, controlled synthetic experiments and governed execution — and never confuses a simulation with a result.
+          Test honest campaign messages on a simulated electorate, then validate them with real voters.
         </p>
         <div className="mt-8 flex gap-3">
           <Button asChild size="lg" className="glow"><Link to="/app">Explore the workspace</Link></Button>

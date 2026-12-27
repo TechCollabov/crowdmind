@@ -5,16 +5,16 @@ import { slides } from "@/components/pitch/slides";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/pitch")({
-  validateSearch: (s: Record<string, unknown>): { slide: number; print?: boolean } => ({
-    slide: Number(s.slide) || 1,
-    print: s.print !== undefined ? true : undefined,
+  validateSearch: (s: Record<string, unknown>): { slide: number; print?: boolean | undefined } => ({
+    slide: Number(s["slide"]) || 1,
+    print: s["print"] !== undefined ? true : undefined,
   }),
   head: () => ({
     meta: [
       { title: "CrowdMind investor pitch deck" },
-      { name: "description", content: "CrowdMind's investor pitch: synthetic audience simulation with governed campaign execution." },
+      { name: "description", content: "CrowdMind's investor pitch: election message testing on a simulated electorate, validated with real voters." },
       { property: "og:title", content: "CrowdMind — Investor pitch deck" },
-      { property: "og:description", content: "Test campaigns on a simulated crowd, then prove it on the real one." },
+      { property: "og:description", content: "Know what undecided voters need to hear answered." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -49,7 +49,7 @@ function Pitch() {
   const go = (n: number) => navigate({ search: { slide: Math.min(Math.max(n, 1), total) }, replace: true });
 
   useEffect(() => {
-    document.title = `${i + 1}/${total} — ${slides[i].title}`;
+    document.title = `${i + 1}/${total} — ${slides[i]?.title ?? ""}`;
   }, [i, total]);
 
   useEffect(() => {
@@ -98,15 +98,15 @@ function Pitch() {
       </header>
       <main
         className="relative flex-1"
-        onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
+        onTouchStart={(e) => (touchX.current = (e.touches[0]?.clientX ?? 0))}
         onTouchEnd={(e) => {
           if (touchX.current === null) return;
-          const dx = e.changedTouches[0].clientX - touchX.current;
+          const dx = (e.changedTouches[0]?.clientX ?? 0) - touchX.current;
           if (Math.abs(dx) > 50) go(dx < 0 ? i + 2 : i);
           touchX.current = null;
         }}
       >
-        <Scaled>{slides[i].render(i + 1)}</Scaled>
+        <Scaled>{slides[i]?.render(i + 1)}</Scaled>
         <button aria-label="Previous slide" onClick={() => go(i)} className="absolute left-2 top-1/2 rounded-full bg-card/80 p-2"><ChevronLeft className="size-5" /></button>
         <button aria-label="Next slide" onClick={() => go(i + 2)} className="absolute right-2 top-1/2 rounded-full bg-card/80 p-2"><ChevronRight className="size-5" /></button>
       </main>
