@@ -38,7 +38,9 @@ describe("Pitch deck", () => {
     expect(html("Market")).toContain("not a forecast");
     expect(html("Market")).toContain("Not counted above");
     expect(html("Business model")).toContain("Proposed prices");
-    expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([644, 83.7, 1.8]);
+    expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([1940, 92.6, 1.8]);
+    expect(html("Market")).toContain("$1.9B");
+    expect(html("Market")).toContain("$93M");
   });
 
   it("calls the wider tools mock-ups on their own slide", () => {
