@@ -34,3 +34,18 @@ jobs:
           node-version: 22
       - run: npm install --legacy-peer-deps --no-package-lock --no-audit --no-fund
       - run: ${{ matrix.run }}
+
+  docker:
+    name: Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t crowdmind .
+      - name: Start it as the US copy
+        run: |
+          docker run -d --name us -p 3000:3000 -e CROWDMIND_REGION=us crowdmind
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS http://127.0.0.1:3000/healthz
+          curl -fsS http://127.0.0.1:3000/app/settings | grep -q "United States"
+      - if: failure()
+        run: docker logs us
