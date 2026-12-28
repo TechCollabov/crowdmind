@@ -18,4 +18,11 @@ describe("Pitch deck", () => {
     expect(html("Our edge")).toContain("invented surveys");
     expect(html("Our edge")).toContain("Pew Research Center");
   });
+
+  it("labels the learning chart as invented on the slide itself", () => {
+    const slide = html("Learning from surveys");
+    expect(slide).toContain("DEMO DATA");
+    expect(slide).toContain("Invented surveys, no AI.");
+    expect(slide).toContain("Environment stays on");
+  });
 });
