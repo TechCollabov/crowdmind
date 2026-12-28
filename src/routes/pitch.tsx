@@ -93,7 +93,7 @@ function Pitch() {
         <span className="hidden text-muted-foreground sm:inline">· Pitch deck</span>
         <span className="ml-auto font-mono text-xs text-muted-foreground">{i + 1}/{total}</span>
         <Button size="sm" variant="ghost" onClick={() => setGrid(true)} aria-label="Grid view"><Grid3x3 className="size-4" /></Button>
-        <Button size="sm" variant="ghost" asChild aria-label="Print"><a href="/pitch?print" target="_blank" rel="noreferrer"><Printer className="size-4" /></a></Button>
+        <Button size="sm" variant="ghost" asChild aria-label="Print"><a href={`${import.meta.env.BASE_URL}pitch?print`} target="_blank" rel="noreferrer"><Printer className="size-4" /></a></Button>
         <Button size="sm" onClick={() => document.documentElement.requestFullscreen?.()}><Maximize className="size-4" /> Present</Button>
       </header>
       <main

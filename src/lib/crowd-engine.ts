@@ -1,6 +1,7 @@
 import {
   crowdAges,
   crowdAreas,
+  crowdStates,
   crowdIssues,
   crowdJobs,
   crowdObjections,
@@ -25,6 +26,7 @@ export type Persona = {
   age: string;
   job: string;
   area: string;
+  state: string;
   issue: IssueKey;
   issueLabel: string;
   leaning: "Leans for" | "Leans against" | "No clear lean";
@@ -47,7 +49,7 @@ export type Reaction = {
   trust: "Low" | "Medium" | "High";
 };
 export type Verdict = "towards-for" | "towards-against" | "unclear";
-export type GroupBy = "type" | "age" | "area";
+export type GroupBy = "type" | "age" | "area" | "state";
 /** Net movement in one broad group: people moving closer to For minus closer to Against, per 100. */
 export type GroupShift = {
   label: string;
@@ -118,7 +120,7 @@ const count = (items: Stance[]): Totals => {
   return totals;
 };
 
-// Attributes are drawn independently, so no age, job or area implies an issue, leaning or reason.
+// Attributes are drawn independently, so no age, job, area or state implies an issue, leaning or reason.
 function makePersonas(): Persona[] {
   return Array.from({ length: CROWD_SIZE }, (_, i) => {
     const r = rng(`persona-${i}`);
@@ -139,6 +141,8 @@ function makePersonas(): Persona[] {
       age,
       job,
       area: pick(crowdAreas, r()),
+      // Its own draw, and never used in a reaction: states only differ by chance.
+      state: pick(crowdStates, rng(`state-${i}`)()),
       issue: issue.key,
       issueLabel: issue.label,
       leaning: start > 12 ? "Leans for" : start < -12 ? "Leans against" : "No clear lean",
@@ -441,6 +445,7 @@ function simulate(message: string): CrowdResult {
         type: crowdReasons.map((k) => measure(k.type, (p) => p.reasonKey === k.key)),
         age: crowdAges.map((age) => measure(age, (p) => p.age === age)),
         area: crowdAreas.map((area) => measure(area, (p) => p.area === area)),
+        state: crowdStates.map((state) => measure(state, (p) => p.state === state)),
       },
       notes,
     },

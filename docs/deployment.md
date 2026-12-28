@@ -7,6 +7,16 @@ use the same Docker image, and `CROWDMIND_REGION` says which one it is.
 The product rules in `CLAUDE.md` are the same in every region. Never make them
 a region setting.
 
+## Free public demo (GitHub Pages)
+
+`npm run build:pages` turns the demo into plain files in `dist/client`, with no
+server. `.github/workflows/pages.yml` publishes them on every push to `main`.
+
+To turn it on once: repository Settings, Pages, then set Source to
+"GitHub Actions". The address is https://techcollabov.github.io/crowdmind/
+
+It only suits the demo. Real AI, sign-in and a database need a server.
+
 ## United States
 
 | Part | Where | Status |
