@@ -2,12 +2,8 @@ import type { ReactNode } from "react";
 import { campaigns, goal, prices, sam, som, tam } from "@/lib/market";
 import { MAX_SURVEYS, learningSteps } from "@/lib/learning";
 
-// Investor pitch deck. Business figures are marked placeholders: never invent them.
+// Investor pitch deck. This page is public. Never invent business figures.
 // Numbers from the demo must say "Demo data" on the slide itself.
-
-function Ph({ children }: { children: ReactNode }) {
-  return <span className="rounded border border-dashed border-warning/70 bg-warning/10 px-3 py-1 font-mono text-warning">[{children} — replace]</span>;
-}
 
 export function SlideLayout({ n, children, kicker }: { n: number; kicker?: string; children: ReactNode }) {
   return (
@@ -353,14 +349,14 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     ),
   },
   {
-    title: "Team and the ask",
+    title: "Team and plan",
     render: (n) => (
-      <SlideLayout n={n} kicker="The ask">
+      <SlideLayout n={n} kicker="Team and plan">
         <div className="grid h-full grid-cols-2 gap-16">
           <div>
             <Title>Team</Title>
             <div className="slide-body mt-12"><p className="font-display">Subrahmanya</p><p className="mt-4 text-muted-foreground">Solo founder</p></div>
-            <div className="slide-kicker mt-16 font-mono text-primary">This raise would bring in</div>
+            <div className="slide-kicker mt-16 font-mono text-primary">First help to bring in</div>
             <ul className="slide-body mt-6 space-y-5 text-muted-foreground">
               <li>A survey expert, to check the results</li>
               <li>Help building the real product</li>
@@ -368,10 +364,9 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </ul>
           </div>
           <div className="rounded-xl border border-primary/60 bg-card p-12">
-            <div className="slide-kicker font-mono text-primary">Raising</div>
-            <div className="slide-subtitle mt-6"><Ph>amount</Ph></div>
-            <div className="slide-body mt-10 text-muted-foreground">Planned use of funds, about 12 months</div>
-            <ul className="slide-body mt-6 space-y-5">
+            <div className="slide-kicker font-mono text-primary">Planned use of funds</div>
+            <div className="slide-body mt-6 text-muted-foreground">About 12 months of work</div>
+            <ul className="slide-body mt-10 space-y-7">
               {useOfFunds.map(([label, share]) => (
                 <li key={label}>
                   <div className="flex justify-between gap-6"><span>{label}</span><span className="font-mono">{share}%</span></div>

@@ -29,8 +29,8 @@ describe("Pitch deck", () => {
 
   it("shows a use of funds that adds up to 100%", () => {
     expect(useOfFunds.reduce((sum, [, share]) => sum + share, 0)).toBe(100);
-    expect(html("Team and the ask")).toContain("35%");
-    expect(html("Team and the ask")).toContain("Subrahmanya");
+    expect(html("Team and plan")).toContain("35%");
+    expect(html("Team and plan")).toContain("Subrahmanya");
   });
 
   it("marks market sizes as estimates and prices as proposed", () => {
@@ -43,6 +43,10 @@ describe("Pitch deck", () => {
 
   it("calls the wider tools mock-ups on their own slide", () => {
     expect(html("Beyond the message test")).toContain("mock-ups with demo data");
+  });
+
+  it("has no blanks left and doesn't advertise a raise on the public deck", () => {
+    for (const { title } of slides) expect(html(title)).not.toMatch(/replace]|\braising\b|\bthis raise\b/i);
   });
 
   it("says plainly that there are no pilots or revenue yet", () => {
