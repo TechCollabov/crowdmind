@@ -3,10 +3,10 @@ import { CivicDashboard } from "@/components/civic-overview";
 
 export const Route = createFileRoute("/app/")({
   head: () => ({ meta: [
-    { title: "Civic information dashboard — CrowdMind" },
-    { name: "description", content: "A fictional civic-information review demo." },
-    { property: "og:title", content: "Civic information dashboard — CrowdMind" },
-    { property: "og:description", content: "A fictional civic-information review demo." },
+    { title: "Message testing dashboard — CrowdMind" },
+    { name: "description", content: "Test honest campaign messages with simulated groups of undecided voters. Fictional demo data." },
+    { property: "og:title", content: "Message testing dashboard — CrowdMind" },
+    { property: "og:description", content: "Test honest campaign messages with simulated groups of undecided voters. Fictional demo data." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),

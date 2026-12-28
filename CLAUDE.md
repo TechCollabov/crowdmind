@@ -11,8 +11,7 @@ Read `docs/demo-plan.md` before building features. Work through its steps in ord
 ## State of the project
 - Front-end prototype only: TanStack Start, React 19, Tailwind 4, shadcn/ui, Recharts.
 - No AI, database, login or real survey data is connected. All numbers are fictional.
-- The current workspace copy and `README.md` describe older versions of the
-  product. Step 1 of the plan fixes this. Where they conflict, this file wins.
+- If other copy conflicts with this file, this file wins.
 
 ## Product rules
 These apply to every party, viewpoint and country. Do not add a setting that turns them off.

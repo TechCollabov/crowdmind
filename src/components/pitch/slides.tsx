@@ -45,7 +45,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <h1 className="slide-title-lg max-w-[1500px] font-display font-semibold">
             Know what undecided voters <span className="text-primary">need to hear answered.</span>
           </h1>
-          <p className="slide-body-lg mt-12 max-w-[1100px] text-muted-foreground">Review public campaign information for factual support, plain-language clarity and unanswered policy questions. Demo concept for campaigns, parties and advocacy groups.</p>
+          <p className="slide-body-lg mt-12 max-w-[1100px] text-muted-foreground">Honest message testing for political campaigns. Write a message, see how simulated groups of undecided voters might react, improve it, then check it with real people.</p>
         </div>
       </SlideLayout>
     ),
@@ -54,10 +54,10 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Problem",
     render: (n) => (
       <SlideLayout n={n} kicker="Problem">
-        <Title>Public policy information needs clearer answers.</Title>
+        <Title>Campaigns find out too late what voters still wanted to ask.</Title>
         <div className="mt-16 grid grid-cols-3 gap-10">
-          <Card title="Slow">Checking factual claims requires careful source review.</Card>
-          <Card title="Expensive">Unclear policy explanations leave public questions unanswered.</Card>
+          <Card title="Slow">Testing a message with real people takes time, so many drafts never get tested.</Card>
+          <Card title="Unanswered">Undecided voters have fair questions about cost, detail and proof. Drafts often miss them.</Card>
           <Card title="Disconnected">Polling, message drafting, fact-checking and results sit in separate tools.</Card>
         </div>
       </SlideLayout>
@@ -67,9 +67,9 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Solution",
     render: (n) => (
       <SlideLayout n={n} kicker="Solution">
-        <Title>One loop from brief to <span className="text-primary">real voter feedback.</span></Title>
+        <Title>One loop from draft to <span className="text-primary">real voter feedback.</span></Title>
         <div className="mt-20 flex items-center gap-4">
-          {["Brief", "Source review", "Clarity review", "Approval & export", "Learn"].map((s, i, a) => (
+          {["Write", "Simulate", "Improve", "Approve", "Check"].map((s, i, a) => (
             <div key={s} className="flex items-center gap-4">
               <div className="rounded-xl border border-primary/50 bg-card px-8 py-10 text-center">
                 <div className="slide-caption font-mono text-primary">0{i + 1}</div>
@@ -79,7 +79,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </div>
           ))}
         </div>
-        <p className="slide-body mt-16 max-w-[1100px] text-muted-foreground">Proposed workflow: review evidence, record human approval and collect aggregate comprehension feedback.</p>
+        <p className="slide-body mt-16 max-w-[1100px] text-muted-foreground">Simulation narrows down the drafts. Opt-in surveys with real people have the final word, reported by group.</p>
       </SlideLayout>
     ),
   },
@@ -89,9 +89,9 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="How it works">
         <Title>Every finding says where it came from.</Title>
         <div className="mt-16 grid grid-cols-3 gap-10">
-          <Card title="Simulated" tone="border-simulated/60">Illustrative examples only. No voter segmentation, persuasion scoring or vote prediction.</Card>
+          <Card title="Simulated" tone="border-simulated/60">Reactions from fictional personas in broad groups, shown with uncertainty. Never a vote prediction.</Card>
           <Card title="Research" tone="border-research/60">Built only from public polling or consented survey data, with the source shown.</Card>
-          <Card title="Actual" tone="border-actual/60">Consented aggregate comprehension feedback. No real survey results are connected in this demo.</Card>
+          <Card title="Actual" tone="border-actual/60">Opt-in survey results, shown by group. No real survey results are connected in this demo.</Card>
         </div>
       </SlideLayout>
     ),
@@ -104,15 +104,16 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div>
             <Title>The message lab.</Title>
             <ul className="slide-body mt-12 space-y-5 text-muted-foreground">
-              <li>Review plain-language clarity</li>
-              <li>Record unanswered policy questions</li>
+              <li>See how broad groups might react</li>
+              <li>Find the objections and open questions</li>
+              <li>Improve the message and test it again</li>
               <li>Every factual claim needs a source</li>
             </ul>
           </div>
           <div className="rounded-xl border bg-card p-10">
-            <div className="slide-caption flex justify-between font-mono text-muted-foreground"><span>DEMO · Message comparison</span><span className="text-simulated">SIMULATED</span></div>
-            {["Plain-language clarity", "Source for each factual claim", "Unanswered policy questions", "Human review record"].map((m) => (
-              <div key={m} className="slide-body mt-8 border-b border-border pb-4">{m}<span className="slide-caption ml-4 text-muted-foreground">Not reviewed</span></div>
+            <div className="slide-caption flex justify-between font-mono text-muted-foreground"><span>DEMO · Message check</span><span className="text-simulated">SIMULATED</span></div>
+            {["Reaction by broad group", "Objections and questions", "Source for each claim", "Named human approval"].map((m) => (
+              <div key={m} className="slide-body mt-8 border-b border-border pb-4">{m}<span className="slide-caption ml-4 text-muted-foreground">Not run</span></div>
             ))}
             <div className="slide-caption mt-10 rounded border border-primary/50 p-5">Unanswered question · “How will this be paid for?”</div>
           </div>
@@ -140,7 +141,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="Principle">
         <div className="flex h-full flex-col justify-center">
           <p className="slide-title max-w-[1500px] font-display font-semibold">What we refuse to do <span className="text-primary">is the product.</span></p>
-          <p className="slide-body-lg mt-12 max-w-[1200px] text-muted-foreground">No voter files, no individual profiles, no targeting by sensitive traits, no false voting information, no deepfakes.</p>
+          <p className="slide-body-lg mt-12 max-w-[1200px] text-muted-foreground">No voter files, no profiles of real people, no targeting by sensitive traits, no false voting information, no deepfakes. The same rules for every party.</p>
         </div>
       </SlideLayout>
     ),
@@ -192,10 +193,10 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div className="rounded-xl border bg-card p-10">
             <div className="slide-kicker font-mono text-primary">Next milestones</div>
             <ul className="slide-body mt-8 space-y-6 text-muted-foreground">
-              <li>Demo verification status, no sign-in</li>
-              <li>Message lab and claim check</li>
-              <li>Approval-only export</li>
-              <li>Aggregate comprehension feedback</li>
+              <li>Live crowd and message heatmap</li>
+              <li>Opponent stress test</li>
+              <li>Real AI, sign-in and verification</li>
+              <li>Opt-in surveys to check accuracy</li>
             </ul>
           </div>
         </div>
@@ -209,11 +210,11 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
         <Title>Positioning to validate.</Title>
         <table className="slide-body mt-14 w-full">
           <thead className="slide-caption text-left font-mono text-muted-foreground">
-            <tr><th className="pb-5"></th><th>Clarity review</th><th>Claim check</th><th>Learn from actuals</th></tr>
+            <tr><th className="pb-5"></th><th>Fast message test</th><th>Claim check</th><th>Checked with real people</th></tr>
           </thead>
           <tbody className="divide-y divide-border">
-            {[["Polling firms", "–", "–", "✓"], ["Fact-checking tools", "–", "✓", "–"], ["AI copy generators", "–", "–", "–"], ["CrowdMind concept", "Planned", "Planned", "Planned"]].map((r) => (
-              <tr key={r[0]} className={r[0] === "CrowdMind" ? "text-primary" : ""}>{r.map((c, i) => <td key={i} className="py-6">{c}</td>)}</tr>
+            {[["Polling firms", "–", "–", "✓"], ["Fact-checking tools", "–", "✓", "–"], ["AI copy generators", "✓", "–", "–"], ["CrowdMind concept", "Planned", "Planned", "Planned"]].map((r) => (
+              <tr key={r[0]} className={r[0] === "CrowdMind concept" ? "text-primary" : ""}>{r.map((c, i) => <td key={i} className="py-6">{c}</td>)}</tr>
             ))}
           </tbody>
         </table>
