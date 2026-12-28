@@ -21,6 +21,7 @@ import { Route as AppCreativesRouteImport } from './routes/app.creatives'
 import { Route as AppCrowdRouteImport } from './routes/app.crowd'
 import { Route as AppExecutionRouteImport } from './routes/app.execution'
 import { Route as AppGuardrailsRouteImport } from './routes/app.guardrails'
+import { Route as AppHeatmapRouteImport } from './routes/app.heatmap'
 import { Route as AppNetworkRouteImport } from './routes/app.network'
 import { Route as AppPerformanceRouteImport } from './routes/app.performance'
 import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
@@ -90,6 +91,11 @@ const AppGuardrailsRoute = AppGuardrailsRouteImport.update({
   path: '/guardrails',
   getParentRoute: () => AppRoute,
 } as any)
+const AppHeatmapRoute = AppHeatmapRouteImport.update({
+  id: '/heatmap',
+  path: '/heatmap',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNetworkRoute = AppNetworkRouteImport.update({
   id: '/network',
   path: '/network',
@@ -143,6 +149,7 @@ export interface FileRoutesByFullPath {
   '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
+  '/app/heatmap': typeof AppHeatmapRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
@@ -164,6 +171,7 @@ export interface FileRoutesByTo {
   '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
+  '/app/heatmap': typeof AppHeatmapRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
@@ -187,6 +195,7 @@ export interface FileRoutesById {
   '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
+  '/app/heatmap': typeof AppHeatmapRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
@@ -211,6 +220,7 @@ export interface FileRouteTypes {
     | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
+    | '/app/heatmap'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
@@ -232,6 +242,7 @@ export interface FileRouteTypes {
     | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
+    | '/app/heatmap'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
@@ -254,6 +265,7 @@ export interface FileRouteTypes {
     | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
+    | '/app/heatmap'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
@@ -357,6 +369,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppGuardrailsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/heatmap': {
+      id: '/app/heatmap'
+      path: '/heatmap'
+      fullPath: '/app/heatmap'
+      preLoaderRoute: typeof AppHeatmapRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/network': {
       id: '/app/network'
       path: '/network'
@@ -425,6 +444,7 @@ interface AppRouteChildren {
   AppCrowdRoute: typeof AppCrowdRoute
   AppExecutionRoute: typeof AppExecutionRoute
   AppGuardrailsRoute: typeof AppGuardrailsRoute
+  AppHeatmapRoute: typeof AppHeatmapRoute
   AppNetworkRoute: typeof AppNetworkRoute
   AppPerformanceRoute: typeof AppPerformanceRoute
   AppRecommendationsRoute: typeof AppRecommendationsRoute
@@ -445,6 +465,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppCrowdRoute: AppCrowdRoute,
   AppExecutionRoute: AppExecutionRoute,
   AppGuardrailsRoute: AppGuardrailsRoute,
+  AppHeatmapRoute: AppHeatmapRoute,
   AppNetworkRoute: AppNetworkRoute,
   AppPerformanceRoute: AppPerformanceRoute,
   AppRecommendationsRoute: AppRecommendationsRoute,

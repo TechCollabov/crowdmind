@@ -70,6 +70,22 @@ describe("Crowd engine", () => {
     }
   });
 
+  it.each(crowdExamples)("splits everyone into broad groups: $label", async ({ text }) => {
+    const r = await run(text);
+    expect(r.overall.shift).toBe(Math.round(((r.gained - r.lost) / CROWD_SIZE) * 100));
+    expect(r.verdict).toBe(r.overall.verdict);
+    for (const groups of Object.values(r.groups)) {
+      expect(groups.reduce((n, g) => n + g.size, 0)).toBe(CROWD_SIZE);
+      for (const g of groups) {
+        expect(g.size).toBeGreaterThanOrEqual(20);
+        expect(g.range[0]).toBeLessThanOrEqual(g.shift);
+        expect(g.range[1]).toBeGreaterThanOrEqual(g.shift);
+        // A range that includes zero must never be reported as an effect.
+        expect(g.verdict === "unclear").toBe(g.range[0] <= 0 && g.range[1] >= 0);
+      }
+    }
+  });
+
   it("notes figures without a source", async () => {
     expect((await run("We will open 40 new clinics next year.")).notes.join(" ")).toContain(
       "without a source",
