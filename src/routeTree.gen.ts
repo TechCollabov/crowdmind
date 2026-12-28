@@ -24,13 +24,19 @@ import { Route as AppExecutionRouteImport } from './routes/app.execution'
 import { Route as AppGuardrailsRouteImport } from './routes/app.guardrails'
 import { Route as AppHeatmapRouteImport } from './routes/app.heatmap'
 import { Route as AppLearningRouteImport } from './routes/app.learning'
+import { Route as AppListeningRouteImport } from './routes/app.listening'
+import { Route as AppManifestoRouteImport } from './routes/app.manifesto'
 import { Route as AppNetworkRouteImport } from './routes/app.network'
+import { Route as AppNoAdsRouteImport } from './routes/app.no-ads'
 import { Route as AppPerformanceRouteImport } from './routes/app.performance'
 import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
+import { Route as AppSignInRouteImport } from './routes/app.sign-in'
 import { Route as AppSimulationsRouteImport } from './routes/app.simulations'
 import { Route as AppStressTestRouteImport } from './routes/app.stress-test'
+import { Route as AppSurveysRouteImport } from './routes/app.surveys'
 import { Route as AppTrustRouteImport } from './routes/app.trust'
+import { Route as AppVolunteersRouteImport } from './routes/app.volunteers'
 import { Route as AppCampaignsIndexRouteImport } from './routes/app.campaigns.index'
 import { Route as AppCampaignsIdRouteImport } from './routes/app.campaigns.$id'
 
@@ -109,9 +115,24 @@ const AppLearningRoute = AppLearningRouteImport.update({
   path: '/learning',
   getParentRoute: () => AppRoute,
 } as any)
+const AppListeningRoute = AppListeningRouteImport.update({
+  id: '/listening',
+  path: '/listening',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppManifestoRoute = AppManifestoRouteImport.update({
+  id: '/manifesto',
+  path: '/manifesto',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNetworkRoute = AppNetworkRouteImport.update({
   id: '/network',
   path: '/network',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppNoAdsRoute = AppNoAdsRouteImport.update({
+  id: '/no-ads',
+  path: '/no-ads',
   getParentRoute: () => AppRoute,
 } as any)
 const AppPerformanceRoute = AppPerformanceRouteImport.update({
@@ -129,6 +150,11 @@ const AppSettingsRoute = AppSettingsRouteImport.update({
   path: '/settings',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSignInRoute = AppSignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppSimulationsRoute = AppSimulationsRouteImport.update({
   id: '/simulations',
   path: '/simulations',
@@ -139,9 +165,19 @@ const AppStressTestRoute = AppStressTestRouteImport.update({
   path: '/stress-test',
   getParentRoute: () => AppRoute,
 } as any)
+const AppSurveysRoute = AppSurveysRouteImport.update({
+  id: '/surveys',
+  path: '/surveys',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTrustRoute = AppTrustRouteImport.update({
   id: '/trust',
   path: '/trust',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppVolunteersRoute = AppVolunteersRouteImport.update({
+  id: '/volunteers',
+  path: '/volunteers',
   getParentRoute: () => AppRoute,
 } as any)
 const AppCampaignsIndexRoute = AppCampaignsIndexRouteImport.update({
@@ -170,13 +206,19 @@ export interface FileRoutesByFullPath {
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/heatmap': typeof AppHeatmapRoute
   '/app/learning': typeof AppLearningRoute
+  '/app/listening': typeof AppListeningRoute
+  '/app/manifesto': typeof AppManifestoRoute
   '/app/network': typeof AppNetworkRoute
+  '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/sign-in': typeof AppSignInRoute
   '/app/simulations': typeof AppSimulationsRoute
   '/app/stress-test': typeof AppStressTestRoute
+  '/app/surveys': typeof AppSurveysRoute
   '/app/trust': typeof AppTrustRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns/': typeof AppCampaignsIndexRoute
@@ -195,13 +237,19 @@ export interface FileRoutesByTo {
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/heatmap': typeof AppHeatmapRoute
   '/app/learning': typeof AppLearningRoute
+  '/app/listening': typeof AppListeningRoute
+  '/app/manifesto': typeof AppManifestoRoute
   '/app/network': typeof AppNetworkRoute
+  '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/sign-in': typeof AppSignInRoute
   '/app/simulations': typeof AppSimulationsRoute
   '/app/stress-test': typeof AppStressTestRoute
+  '/app/surveys': typeof AppSurveysRoute
   '/app/trust': typeof AppTrustRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns': typeof AppCampaignsIndexRoute
@@ -222,13 +270,19 @@ export interface FileRoutesById {
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/heatmap': typeof AppHeatmapRoute
   '/app/learning': typeof AppLearningRoute
+  '/app/listening': typeof AppListeningRoute
+  '/app/manifesto': typeof AppManifestoRoute
   '/app/network': typeof AppNetworkRoute
+  '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
+  '/app/sign-in': typeof AppSignInRoute
   '/app/simulations': typeof AppSimulationsRoute
   '/app/stress-test': typeof AppStressTestRoute
+  '/app/surveys': typeof AppSurveysRoute
   '/app/trust': typeof AppTrustRoute
+  '/app/volunteers': typeof AppVolunteersRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns/': typeof AppCampaignsIndexRoute
@@ -250,13 +304,19 @@ export interface FileRouteTypes {
     | '/app/guardrails'
     | '/app/heatmap'
     | '/app/learning'
+    | '/app/listening'
+    | '/app/manifesto'
     | '/app/network'
+    | '/app/no-ads'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
+    | '/app/sign-in'
     | '/app/simulations'
     | '/app/stress-test'
+    | '/app/surveys'
     | '/app/trust'
+    | '/app/volunteers'
     | '/app/'
     | '/app/campaigns/$id'
     | '/app/campaigns/'
@@ -275,13 +335,19 @@ export interface FileRouteTypes {
     | '/app/guardrails'
     | '/app/heatmap'
     | '/app/learning'
+    | '/app/listening'
+    | '/app/manifesto'
     | '/app/network'
+    | '/app/no-ads'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
+    | '/app/sign-in'
     | '/app/simulations'
     | '/app/stress-test'
+    | '/app/surveys'
     | '/app/trust'
+    | '/app/volunteers'
     | '/app'
     | '/app/campaigns/$id'
     | '/app/campaigns'
@@ -301,13 +367,19 @@ export interface FileRouteTypes {
     | '/app/guardrails'
     | '/app/heatmap'
     | '/app/learning'
+    | '/app/listening'
+    | '/app/manifesto'
     | '/app/network'
+    | '/app/no-ads'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
+    | '/app/sign-in'
     | '/app/simulations'
     | '/app/stress-test'
+    | '/app/surveys'
     | '/app/trust'
+    | '/app/volunteers'
     | '/app/'
     | '/app/campaigns/$id'
     | '/app/campaigns/'
@@ -427,11 +499,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppLearningRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/listening': {
+      id: '/app/listening'
+      path: '/listening'
+      fullPath: '/app/listening'
+      preLoaderRoute: typeof AppListeningRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/manifesto': {
+      id: '/app/manifesto'
+      path: '/manifesto'
+      fullPath: '/app/manifesto'
+      preLoaderRoute: typeof AppManifestoRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/network': {
       id: '/app/network'
       path: '/network'
       fullPath: '/app/network'
       preLoaderRoute: typeof AppNetworkRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/no-ads': {
+      id: '/app/no-ads'
+      path: '/no-ads'
+      fullPath: '/app/no-ads'
+      preLoaderRoute: typeof AppNoAdsRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/performance': {
@@ -455,6 +548,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSettingsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/sign-in': {
+      id: '/app/sign-in'
+      path: '/sign-in'
+      fullPath: '/app/sign-in'
+      preLoaderRoute: typeof AppSignInRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/simulations': {
       id: '/app/simulations'
       path: '/simulations'
@@ -469,11 +569,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppStressTestRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/surveys': {
+      id: '/app/surveys'
+      path: '/surveys'
+      fullPath: '/app/surveys'
+      preLoaderRoute: typeof AppSurveysRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/trust': {
       id: '/app/trust'
       path: '/trust'
       fullPath: '/app/trust'
       preLoaderRoute: typeof AppTrustRouteImport
+      parentRoute: typeof AppRoute
+    }
+    '/app/volunteers': {
+      id: '/app/volunteers'
+      path: '/volunteers'
+      fullPath: '/app/volunteers'
+      preLoaderRoute: typeof AppVolunteersRouteImport
       parentRoute: typeof AppRoute
     }
     '/app/campaigns/': {
@@ -504,13 +618,19 @@ interface AppRouteChildren {
   AppGuardrailsRoute: typeof AppGuardrailsRoute
   AppHeatmapRoute: typeof AppHeatmapRoute
   AppLearningRoute: typeof AppLearningRoute
+  AppListeningRoute: typeof AppListeningRoute
+  AppManifestoRoute: typeof AppManifestoRoute
   AppNetworkRoute: typeof AppNetworkRoute
+  AppNoAdsRoute: typeof AppNoAdsRoute
   AppPerformanceRoute: typeof AppPerformanceRoute
   AppRecommendationsRoute: typeof AppRecommendationsRoute
   AppSettingsRoute: typeof AppSettingsRoute
+  AppSignInRoute: typeof AppSignInRoute
   AppSimulationsRoute: typeof AppSimulationsRoute
   AppStressTestRoute: typeof AppStressTestRoute
+  AppSurveysRoute: typeof AppSurveysRoute
   AppTrustRoute: typeof AppTrustRoute
+  AppVolunteersRoute: typeof AppVolunteersRoute
   AppIndexRoute: typeof AppIndexRoute
   AppCampaignsIdRoute: typeof AppCampaignsIdRoute
   AppCampaignsIndexRoute: typeof AppCampaignsIndexRoute
@@ -527,13 +647,19 @@ const AppRouteChildren: AppRouteChildren = {
   AppGuardrailsRoute: AppGuardrailsRoute,
   AppHeatmapRoute: AppHeatmapRoute,
   AppLearningRoute: AppLearningRoute,
+  AppListeningRoute: AppListeningRoute,
+  AppManifestoRoute: AppManifestoRoute,
   AppNetworkRoute: AppNetworkRoute,
+  AppNoAdsRoute: AppNoAdsRoute,
   AppPerformanceRoute: AppPerformanceRoute,
   AppRecommendationsRoute: AppRecommendationsRoute,
   AppSettingsRoute: AppSettingsRoute,
+  AppSignInRoute: AppSignInRoute,
   AppSimulationsRoute: AppSimulationsRoute,
   AppStressTestRoute: AppStressTestRoute,
+  AppSurveysRoute: AppSurveysRoute,
   AppTrustRoute: AppTrustRoute,
+  AppVolunteersRoute: AppVolunteersRoute,
   AppIndexRoute: AppIndexRoute,
   AppCampaignsIdRoute: AppCampaignsIdRoute,
   AppCampaignsIndexRoute: AppCampaignsIndexRoute,

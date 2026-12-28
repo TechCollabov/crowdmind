@@ -40,6 +40,10 @@ describe("Pitch deck", () => {
     expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([644, 83.7, 1.8]);
   });
 
+  it("calls the wider tools mock-ups on their own slide", () => {
+    expect(html("Beyond the message test")).toContain("mock-ups with demo data");
+  });
+
   it("says plainly that there are no pilots or revenue yet", () => {
     expect(html("Traction and roadmap")).toContain("Not yet: pilots, revenue or real AI");
     expect(html("Traction and roadmap")).not.toContain("replace]");
