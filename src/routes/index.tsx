@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Button } from "@/components/ui/button";
 import { Prov } from "@/components/kit";
+import { loop, tools } from "@/lib/product";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -16,17 +17,10 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-const steps = [
-  ["01", "Write a message", "Say it in plain words. Every factual claim needs a source."],
-  ["02", "See the reaction", "Fictional personas in broad groups react. Always labelled Simulated, always with uncertainty."],
-  ["03", "Improve and approve", "Answer the objections. A named person approves everything before export."],
-  ["04", "Check with real people", "Opt-in surveys show where the simulation was right and where it missed."],
-];
-
 function Index() {
   return (
     <div className="min-h-screen grid-bg">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-6 py-5">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-6 py-5">
         <div className="flex items-center gap-2">
           <span className="grid size-7 place-items-center rounded bg-primary font-mono text-xs font-bold text-primary-foreground">CM</span>
           <span className="font-display font-semibold">CrowdMind</span>
@@ -45,14 +39,27 @@ function Index() {
           <Button asChild size="lg" className="glow"><Link to="/app/crowd">Try the live crowd</Link></Button>
         </div>
       </section>
-      <section className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-lg border bg-border px-0 md:grid-cols-4 mb-24">
-        {steps.map(([n, t, d]) => (
-          <div key={n} className="bg-card p-6">
-            <div className="font-mono text-xs text-primary">{n}</div>
-            <div className="mt-3 font-display text-lg">{t}</div>
-            <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-          </div>
+      <section className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-lg border bg-border px-0 sm:grid-cols-2 lg:grid-cols-3 mb-24">
+        {loop.map((s, i) => (
+          <Link key={s.step} to={s.to} className="bg-card p-6 hover:bg-secondary">
+            <div className="font-mono text-xs text-primary">0{i + 1}</div>
+            <div className="mt-3 font-display text-lg">{s.step}</div>
+            <p className="mt-2 text-sm text-muted-foreground">{s.text}</p>
+          </Link>
         ))}
+      </section>
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <h2 className="text-2xl font-semibold">One honest message, used everywhere</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">Six more tools, all mock-ups with demo data.</p>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((t) => (
+            <Link key={t.name} to={t.to} className="rounded-lg border bg-card p-5 hover:border-primary">
+              <div className="font-display text-lg">{t.name}</div>
+              <p className="mt-2 text-sm text-muted-foreground">{t.text}</p>
+            </Link>
+          ))}
+        </div>
+        <Button asChild variant="secondary" className="mt-6"><Link to="/app/plans">See plans and who it's for</Link></Button>
       </section>
       <section className="mx-auto max-w-6xl px-6 pb-24">
         <h2 className="text-2xl font-semibold">What we refuse to do</h2>

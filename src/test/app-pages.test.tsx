@@ -35,6 +35,7 @@ const pages: [string, string][] = [
   ["/app/volunteers", "Volunteer tools"],
   ["/app/no-ads", "No-ads mode"],
   ["/app/sign-in", "Sign-in and verification"],
+  ["/app/plans", "Plans and who it"],
   ["/app/execution", "Review timeline"],
   ["/app/audit", "Demo activity"],
   ["/app/trust", "What CrowdMind does"],

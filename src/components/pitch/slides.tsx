@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { advocacyGroups, advocacyMarket, campaigns, electionMoney, goal, prices, sam, som, tam } from "@/lib/market";
+import { crowdStory, loop, plans, tools } from "@/lib/product";
 import { MAX_SURVEYS, learningSteps } from "@/lib/learning";
 
 // Investor pitch deck. This page is public. Never invent business figures.
@@ -80,11 +81,6 @@ const market = [
   ["SOM", millions(som), "Our goal for the 2028 cycle", `${goal.stateLegislature} state legislative and ${goal.larger} larger campaigns. A goal, not a forecast`],
 ] as const;
 const advocacyCount = Object.values(advocacyGroups).reduce((sum, n) => sum + n, 0);
-const plans = [
-  ["Local", prices.local, "State legislature and local races", "Crowd test, stress test, rewrites and source checks"],
-  ["Campaign", prices.campaign, "Congress and statewide races", "More tests, a bigger team and named approval"],
-  ["Team", prices.team, "Parties and agencies", "Up to 20 local campaigns in one place"],
-] as const;
 
 const competitors = [
   ["Grow Progress, Swayable", "Test messages on real people, in about 24 hours", "Every new draft needs more respondents"],
@@ -131,7 +127,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="Solution">
         <Title>One loop from draft to <span className="text-primary">real voter feedback.</span></Title>
         <div className="mt-20 flex items-center gap-4">
-          {["Write", "Simulate", "Improve", "Approve", "Check", "Learn"].map((s, i, a) => (
+          {loop.map(({ step: s }, i, a) => (
             <div key={s} className="flex items-center gap-4">
               <div className="rounded-xl border border-primary/50 bg-card px-7 py-10 text-center">
                 <div className="slide-caption font-mono text-primary">0{i + 1}</div>
@@ -166,18 +162,24 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div>
             <Title>The message lab.</Title>
             <ul className="slide-body mt-12 space-y-5 text-muted-foreground">
-              <li>See how broad groups might react</li>
-              <li>Find the objections and open questions</li>
-              <li>Improve the message and test it again</li>
-              <li>Every factual claim needs a source</li>
+              <li>Watch 200 fictional voters in three swing states react</li>
+              <li>Ask one of them why</li>
+              <li>Compare up to five messages across broad groups</li>
+              <li>Hear the fair criticism, find claims with no source, and fix them</li>
             </ul>
           </div>
           <div className="rounded-xl border bg-card p-10">
-            <div className="slide-caption flex justify-between font-mono text-muted-foreground"><span>DEMO · Message check</span><span className="text-simulated">SIMULATED</span></div>
-            {["Reaction by broad group", "Objections and questions", "Source for each claim", "Named human approval"].map((m) => (
-              <div key={m} className="slide-body mt-8 border-b border-border pb-4">{m}<span className="slide-caption ml-4 text-muted-foreground">Not run</span></div>
+            <div className="slide-caption flex justify-between font-mono text-muted-foreground"><span>DEMO DATA · Live crowd</span><span className="text-simulated">SIMULATED</span></div>
+            {[crowdStory.before, crowdStory.after].map((s) => (
+              <div key={s.label} className="mt-10 border-b border-border pb-8">
+                <div className="slide-body">{s.label}</div>
+                <div className="mt-4 grid grid-cols-2 gap-8">
+                  <div><span className="slide-title font-display font-semibold text-primary">{s.gained}</span><span className="slide-caption ml-4 text-muted-foreground">moved towards it</span></div>
+                  <div><span className="slide-title font-display font-semibold">{s.lost}</span><span className="slide-caption ml-4 text-muted-foreground">moved against it</span></div>
+                </div>
+              </div>
             ))}
-            <div className="slide-caption mt-10 rounded border border-primary/50 p-5">Unanswered question · “How will this be paid for?”</div>
+            <div className="slide-caption mt-8 text-muted-foreground">Out of 200 fictional personas. Scripted, no AI. Not a vote prediction.</div>
           </div>
         </div>
       </SlideLayout>
@@ -189,12 +191,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="Product">
         <Title>One honest message, <span className="text-primary">used everywhere.</span></Title>
         <div className="mt-14 grid grid-cols-3 gap-8">
-          <Card title="Opt-in survey">Ask people who chose to take part. Small groups stay hidden.</Card>
-          <Card title="Ask the manifesto">Answers with a page number, or says it doesn't know.</Card>
-          <Card title="Listening">What people ask about, by topic and never by person.</Card>
-          <Card title="Volunteer tools">Conversation guides and shifts. No notes on who said what.</Card>
-          <Card title="No-ads mode">Leaflet, email and town hall drafts for small budgets.</Card>
-          <Card title="Roles and sign-in">Writers write. Only a named approver can approve.</Card>
+          {tools.map((t) => <Card key={t.name} title={t.name}>{t.text}</Card>)}
         </div>
         <p className="slide-body mt-8 text-muted-foreground">All six are mock-ups with demo data. No AI, real accounts or real surveys behind them yet.</p>
       </SlideLayout>
@@ -210,7 +207,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <Card title="Human approval">No autonomous mode. Every item needs a named approver.</Card>
           <Card title="Export only">With a “paid for by” line and AI disclosure. No auto-posting, bots or DMs.</Card>
         </div>
-        <p className="slide-body mt-14 text-muted-foreground">Proposed safeguards, not implemented controls. Sign-in and verification are mock-ups, and nothing is really exported.</p>
+        <p className="slide-body mt-14 text-muted-foreground">Proposed safeguards, not implemented controls. Sign-in and verification are mock-ups, and nothing is really exported. The demo also refuses unsafe requests and includes a US rules checklist.</p>
       </SlideLayout>
     ),
   },
@@ -240,7 +237,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </div>
           ))}
         </div>
-        <p className="slide-body mt-8"><span className="text-primary">Later:</span> about {(Math.round(advocacyCount / 100) * 100).toLocaleString("en-US")} advocacy groups that work all year, about {millions(advocacyMarket)} more. Not counted above.</p>
+        <p className="slide-body mt-8"><span className="text-primary">Later:</span> about {(Math.round(advocacyCount / 100) * 100).toLocaleString("en-US")} advocacy groups, about {millions(advocacyMarket)} more. <span className="text-primary">Then:</span> trade associations and unions. Not counted above.</p>
         <p className="slide-caption absolute bottom-0 text-muted-foreground">Our estimates, US only, per two-year cycle, at proposed prices. TAM uses a presidential cycle. Sources: NBC (2026), OpenSecrets projection (2024), Ballotpedia (Oct 2026), IRS (Dec 2026). Research share: a pollster's rule of thumb, The Campaign Workshop (2020).</p>
       </SlideLayout>
     ),
@@ -251,7 +248,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="Business model">
         <Title>A subscription, plus <span className="text-primary">real surveys.</span></Title>
         <div className="mt-12 grid grid-cols-3 gap-10">
-          {plans.map(([name, price, who, what]) => (
+          {plans.map(({ name, price, who, what }) => (
             <Card key={name} title={name}>
               <div className="slide-subtitle font-mono text-foreground">{usd(price)}<span className="slide-body text-muted-foreground"> / month</span></div>
               <p className="mt-5 text-foreground">{who}</p>

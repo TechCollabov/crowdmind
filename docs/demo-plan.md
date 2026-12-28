@@ -56,6 +56,12 @@ All simulated in the browser and labelled "Demo data". Nothing is sent or stored
 - `/app/no-ads`: free-to-place drafts, and no paid format on the export page.
 - `/app/sign-in`: three fictional people with roles, and campaign verification.
 
+## 9. Keep the demo and the deck in step
+The six steps, tools, plans, audiences and the crowd results shown in the deck
+live in `src/lib/product.ts` and `src/lib/market.ts`. `/app/plans` shows the
+plans and who they're for. `src/test/product.test.tsx` fails if the demo and the
+deck stop matching.
+
 ## Later
 The real versions: real AI, secure sign-in and database, and real opt-in surveys.
 

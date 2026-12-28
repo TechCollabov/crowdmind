@@ -29,6 +29,7 @@ import { Route as AppManifestoRouteImport } from './routes/app.manifesto'
 import { Route as AppNetworkRouteImport } from './routes/app.network'
 import { Route as AppNoAdsRouteImport } from './routes/app.no-ads'
 import { Route as AppPerformanceRouteImport } from './routes/app.performance'
+import { Route as AppPlansRouteImport } from './routes/app.plans'
 import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
 import { Route as AppSignInRouteImport } from './routes/app.sign-in'
@@ -140,6 +141,11 @@ const AppPerformanceRoute = AppPerformanceRouteImport.update({
   path: '/performance',
   getParentRoute: () => AppRoute,
 } as any)
+const AppPlansRoute = AppPlansRouteImport.update({
+  id: '/plans',
+  path: '/plans',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppRecommendationsRoute = AppRecommendationsRouteImport.update({
   id: '/recommendations',
   path: '/recommendations',
@@ -211,6 +217,7 @@ export interface FileRoutesByFullPath {
   '/app/network': typeof AppNetworkRoute
   '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
+  '/app/plans': typeof AppPlansRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sign-in': typeof AppSignInRoute
@@ -242,6 +249,7 @@ export interface FileRoutesByTo {
   '/app/network': typeof AppNetworkRoute
   '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
+  '/app/plans': typeof AppPlansRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sign-in': typeof AppSignInRoute
@@ -275,6 +283,7 @@ export interface FileRoutesById {
   '/app/network': typeof AppNetworkRoute
   '/app/no-ads': typeof AppNoAdsRoute
   '/app/performance': typeof AppPerformanceRoute
+  '/app/plans': typeof AppPlansRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/sign-in': typeof AppSignInRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/app/network'
     | '/app/no-ads'
     | '/app/performance'
+    | '/app/plans'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/sign-in'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/app/network'
     | '/app/no-ads'
     | '/app/performance'
+    | '/app/plans'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/sign-in'
@@ -372,6 +383,7 @@ export interface FileRouteTypes {
     | '/app/network'
     | '/app/no-ads'
     | '/app/performance'
+    | '/app/plans'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/sign-in'
@@ -534,6 +546,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppPerformanceRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/plans': {
+      id: '/app/plans'
+      path: '/plans'
+      fullPath: '/app/plans'
+      preLoaderRoute: typeof AppPlansRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/recommendations': {
       id: '/app/recommendations'
       path: '/recommendations'
@@ -623,6 +642,7 @@ interface AppRouteChildren {
   AppNetworkRoute: typeof AppNetworkRoute
   AppNoAdsRoute: typeof AppNoAdsRoute
   AppPerformanceRoute: typeof AppPerformanceRoute
+  AppPlansRoute: typeof AppPlansRoute
   AppRecommendationsRoute: typeof AppRecommendationsRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppSignInRoute: typeof AppSignInRoute
@@ -652,6 +672,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppNetworkRoute: AppNetworkRoute,
   AppNoAdsRoute: AppNoAdsRoute,
   AppPerformanceRoute: AppPerformanceRoute,
+  AppPlansRoute: AppPlansRoute,
   AppRecommendationsRoute: AppRecommendationsRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppSignInRoute: AppSignInRoute,

@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
 import type { Region, RegionRule } from "@/lib/regions";
+import { loop } from "@/lib/product";
 import { useDemo } from "./demo-state";
 
 export function CivicDashboard() {
@@ -20,6 +21,7 @@ export function CivicDashboard() {
       <Stat label="Drafts awaiting review" value={String(3 - Object.keys(demo.decisions).length)} hint="Demo session only" />
       <Stat label="Live results" value="None" hint="No research or surveys connected" />
     </div>
+    <Panel title="From draft to real voter feedback" className="mb-4"><ol className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">{loop.map((s, i) => <li key={s.step}><Link to={s.to} className="block h-full rounded-md border bg-surface p-3 hover:border-primary"><span className="font-mono text-xs text-primary">0{i + 1}</span><span className="mt-1 block font-medium">{s.step}</span><span className="mt-1 block text-xs text-muted-foreground">{s.text}</span></Link></li>)}</ol></Panel>
     <div className="grid gap-4 lg:grid-cols-3"><Panel title="Demo messages" className="lg:col-span-2"><div className="divide-y">{campaigns.map(c => <Link key={c.id} to="/app/campaigns/$id" params={{ id: c.id }} className="flex flex-wrap items-center justify-between gap-3 py-4 hover:text-primary"><div><div className="text-sm font-medium">{c.name}</div><div className="mt-1 text-xs text-muted-foreground">{c.topic} · Demo · v{c.version}</div></div><Pill>{c.status}</Pill></Link>)}</div></Panel>
       <Panel title="Demo activity"><ul className="space-y-4">{demo.events.slice(0, 4).map((event, i) => <li key={i}><div className="text-xs text-primary">{event.actor} · Demo</div><p className="mt-1 text-sm">{event.action}</p></li>)}</ul></Panel></div>
     <Panel title="Honest messages, clear limits" className="mt-4"><p className="text-sm text-muted-foreground">CrowdMind helps campaigns make an honest case to undecided voters, using broad groups and fictional personas. No voter files, individual profiles, sensitive-trait targeting, false voting information, deepfakes or automated distribution. Results do not predict votes.</p></Panel>
