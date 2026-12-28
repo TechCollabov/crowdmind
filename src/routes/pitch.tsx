@@ -12,7 +12,7 @@ export const Route = createFileRoute("/pitch")({
   head: () => ({
     meta: [
       { title: "CrowdMind investor pitch deck" },
-      { name: "description", content: "CrowdMind's investor pitch: election message testing on a simulated electorate, validated with real voters." },
+      { name: "description", content: "CrowdMind's investor pitch: honest message testing with simulated groups of undecided voters, checked with real people." },
       { property: "og:title", content: "CrowdMind — Investor pitch deck" },
       { property: "og:description", content: "Know what undecided voters need to hear answered." },
       { property: "og:type", content: "website" },
@@ -90,7 +90,7 @@ function Pitch() {
     <div className="flex h-screen flex-col bg-sidebar">
       <header className="flex items-center gap-2 border-b px-4 py-2 text-sm">
         <Link to="/" className="font-display font-semibold">CrowdMind</Link>
-        <span className="text-muted-foreground">· Pitch deck</span>
+        <span className="hidden text-muted-foreground sm:inline">· Pitch deck</span>
         <span className="ml-auto font-mono text-xs text-muted-foreground">{i + 1}/{total}</span>
         <Button size="sm" variant="ghost" onClick={() => setGrid(true)} aria-label="Grid view"><Grid3x3 className="size-4" /></Button>
         <Button size="sm" variant="ghost" asChild aria-label="Print"><a href="/pitch?print" target="_blank" rel="noreferrer"><Printer className="size-4" /></a></Button>

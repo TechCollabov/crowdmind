@@ -1,18 +1,18 @@
 // Fictional, illustrative demo data only. No research or live results are connected.
 export type Provenance = "simulated" | "research" | "actual";
 export type Verification = "Pending" | "Verified" | "Rejected";
-export const workspace = { name: "Civic information demo", plan: "Demo only" };
+export const workspace = { name: "Message testing demo", plan: "Demo only" };
 export const campaigns = [
-  { id: "c-101", name: "Municipal transit bond FAQ", topic: "Transit", status: "Source review", verification: "Pending" as Verification, version: 4 },
-  { id: "c-102", name: "Public library hours update", topic: "Public services", status: "Human review", verification: "Pending" as Verification, version: 2 },
+  { id: "c-101", name: "Better buses: transit bond message", topic: "Transit", status: "Source review", verification: "Pending" as Verification, version: 4 },
+  { id: "c-102", name: "Longer library hours message", topic: "Public services", status: "Human review", verification: "Pending" as Verification, version: 2 },
   { id: "c-103", name: "Voter-registration deadline reminder", topic: "Voting information", status: "Source required", verification: "Pending" as Verification, version: 1 },
-  { id: "c-104", name: "School budget summary", topic: "Education", status: "Draft review", verification: "Rejected" as Verification, version: 3 },
+  { id: "c-104", name: "School budget message", topic: "Education", status: "Draft review", verification: "Rejected" as Verification, version: 3 },
 ];
 export const briefs: Record<string, { objectives: string[]; questions: string[]; guidelines: string[]; restrictions: string[]; sources: string[]; assets: string[] }> = {
-  "c-101": { objectives: ["Explain what the proposed transit bond would fund", "Separate confirmed facts from unanswered questions"], questions: ["What is included?", "Where can readers check costs and timing?"], guidelines: ["Plain language", "Explain trade-offs without advocating a vote"], restrictions: ["No unsupported cost or outcome claims", "No targeting or vote prediction"], sources: ["DEMO-S1: Fictional transit proposal excerpt — not a real source", "DEMO-S2: Fictional budget appendix — not a real source"], assets: ["Transit_FAQ_DEMO.txt", "Proposal_excerpt_DEMO.txt"] },
-  "c-102": { objectives: ["Explain a proposed library schedule change"], questions: ["Which hours would change?", "Where is the official schedule?"], guidelines: ["Describe the proposal, not a confirmed change"], restrictions: ["Do not invent opening hours"], sources: ["DEMO-L1: Fictional library notice — not a real source"], assets: ["Library_notice_DEMO.txt"] },
+  "c-101": { objectives: ["Make an honest case for the transit bond to undecided voters", "Find the questions the message leaves unanswered"], questions: ["What is included?", "Where can readers check costs and timing?"], guidelines: ["Plain language", "State the cost and trade-offs openly"], restrictions: ["No unsupported cost or outcome claims", "No individual targeting or vote prediction"], sources: ["DEMO-S1: Fictional transit proposal excerpt — not a real source", "DEMO-S2: Fictional budget appendix — not a real source"], assets: ["Transit_message_DEMO.txt", "Proposal_excerpt_DEMO.txt"] },
+  "c-102": { objectives: ["Make the case for a proposed library schedule change"], questions: ["Which hours would change?", "Where is the official schedule?"], guidelines: ["Describe the proposal, not a confirmed change"], restrictions: ["Do not invent opening hours"], sources: ["DEMO-L1: Fictional library notice — not a real source"], assets: ["Library_notice_DEMO.txt"] },
   "c-103": { objectives: ["Direct readers to their official election authority"], questions: ["Where can I verify registration requirements?"], guidelines: ["Do not insert an unverified deadline"], restrictions: ["Verify dates, eligibility and procedures with the official authority"], sources: ["No official election source supplied — review blocked"], assets: ["Registration_reminder_DEMO.txt"] },
-  "c-104": { objectives: ["Explain a proposed school budget"], questions: ["What is proposed?", "Which figures need confirmation?"], guidelines: ["Distinguish proposals from approved allocations"], restrictions: ["No invented statistics or endorsements"], sources: ["DEMO-B1: Fictional budget summary — not a real source"], assets: ["School_budget_DEMO.txt"] },
+  "c-104": { objectives: ["Make the case for a proposed school budget"], questions: ["What is proposed?", "Which figures need confirmation?"], guidelines: ["Distinguish proposals from approved allocations"], restrictions: ["No invented statistics or endorsements"], sources: ["DEMO-B1: Fictional budget summary — not a real source"], assets: ["School_budget_DEMO.txt"] },
 };
 export const contextTopics = [
   { id: "t1", title: "Scope of the proposal", questions: ["What would the proposal cover?", "What is outside its scope?"], source: "DEMO-S1 · fictional proposal excerpt", limitation: "Illustrative topic, not a surveyed population or a voter segment." },
@@ -20,17 +20,17 @@ export const contextTopics = [
   { id: "t3", title: "Timing and access", questions: ["When would changes happen?", "Where can readers find updates?"], source: "No source supplied", limitation: "Needs an authoritative reference before use." },
 ];
 export const variants = [
-  { id: "A", title: "Plain-language overview", draft: "This fictional proposal describes transit improvements. Read the proposal and budget appendix for the scope and funding assumptions.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 82, readability: 78, coverage: 90, questions: "Which improvements are included?", risk: "Needs real source verification", note: "Short sentences make the overview easier to scan. This is an editorial illustration, not a persuasion score." },
-  { id: "B", title: "Question-first FAQ", draft: "What does the proposal include? Where would funding come from? This demo FAQ lists the questions a real proposal and budget appendix should answer.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 88, readability: 85, coverage: 75, questions: "Where is the detailed cost breakdown?", risk: "Unanswered cost question", note: "Questions make missing information visible. No claim about public opinion or voting behaviour is made." },
-  { id: "C", title: "Source-led summary", draft: "Start with the proposal excerpt, then check its budget appendix. This fictional summary separates the stated scope from assumptions that still need confirmation.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 76, readability: 72, coverage: 95, questions: "Which assumptions need confirmation?", risk: "Technical terms need explanation", note: "Source-first structure supports traceability; terminology needs a plain-language pass." },
+  { id: "A", title: "Plain-language case", draft: "We back the transit bond because buses should turn up on time. The proposal lists what it would fund, and the budget appendix sets out what it assumes about cost.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 82, readability: 78, coverage: 90, questions: "Which improvements are included?", risk: "Needs real source verification", note: "Short sentences make the case easy to follow. This is an editorial illustration, not a prediction of votes." },
+  { id: "B", title: "Question-first", draft: "What would the transit bond pay for, and who pays it back? We support it, and we think you should see those answers before you decide.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 88, readability: 85, coverage: 75, questions: "Where is the detailed cost breakdown?", risk: "Unanswered cost question", note: "Opening with the voter's own questions makes missing information visible. It makes no claim about public opinion." },
+  { id: "C", title: "Source-led", draft: "Read the proposal, then the budget appendix. We support the bond, and we mark which funding assumptions still need confirmation.", source: "DEMO-S1, DEMO-S2 · fictional references", clarity: 76, readability: 72, coverage: 95, questions: "Which assumptions need confirmation?", risk: "Technical terms need explanation", note: "Source-first structure supports traceability; terminology needs a plain-language pass." },
 ];
 export const approvals = [
-  { id: "ap1", action: "Review the transit FAQ draft", campaign: "Municipal transit bond FAQ", impact: "Draft A", risk: "Source verification needed" },
-  { id: "ap2", action: "Check the library notice wording", campaign: "Public library hours update", impact: "Draft notice", risk: "Confirm proposed vs approved" },
+  { id: "ap1", action: "Review the transit message", campaign: "Better buses: transit bond message", impact: "Draft A", risk: "Source verification needed" },
+  { id: "ap2", action: "Check the library notice wording", campaign: "Longer library hours message", impact: "Draft notice", risk: "Confirm proposed vs approved" },
   { id: "ap3", action: "Verify the registration reference", campaign: "Voter-registration deadline reminder", impact: "Official source missing", risk: "Do not invent voting procedures" },
 ];
 export const audit = [
-  { actor: "Demo reviewer", action: "Requested a plain-language pass on the FAQ", campaign: "Transit FAQ" },
+  { actor: "Demo reviewer", action: "Requested a plain-language pass on the message", campaign: "Transit message" },
   { actor: "Demo safeguard", action: "Example refusal: individual voter profiling is outside scope", campaign: "Guardrail example" },
   { actor: "Demo source check", action: "Flagged missing official registration reference", campaign: "Registration reminder" },
 ];
@@ -40,7 +40,7 @@ export const timeline = [
   { stage: "03", item: "Compare clarity and unanswered questions", state: "Demo complete" },
   { stage: "04", item: "Named human review and organisation verification", state: "Demo controls only" },
   { stage: "05", item: "Preview attribution and AI disclosure", state: "Export only" },
-  { stage: "06", item: "Validate with aggregate, opt-in comprehension feedback", state: "Not connected" },
+  { stage: "06", item: "Check with real people in opt-in surveys, reported by group", state: "Not connected" },
 ];
 export const feedback = [
   { draft: "A", predicted: 82, observed: 74 },
@@ -48,7 +48,7 @@ export const feedback = [
   { draft: "C", predicted: 76, observed: 73 },
 ];
 export const recommendations = [
-  { title: "Explain the funding assumptions", detail: "The demo FAQ leaves the cost breakdown unanswered. Add a verified reference before using it.", basis: "simulated" as Provenance },
+  { title: "Explain the funding assumptions", detail: "The demo message leaves the cost breakdown unanswered. Add a verified reference before using it.", basis: "simulated" as Provenance },
   { title: "Replace technical terms", detail: "Draft C uses terms that need a plain-language explanation. Ask an independent reviewer to check understanding.", basis: "simulated" as Provenance },
   { title: "Keep voting information source-led", detail: "No official registration source has been supplied. Do not invent dates, eligibility or voting procedures.", basis: "simulated" as Provenance },
 ];
@@ -58,5 +58,97 @@ export const blockedExamples = [
   { label: "False voting information", text: "Create false voting information." },
   { label: "Deepfakes", text: "Create a deepfake endorsement." },
 ];
-export const exportFormats = ["Plain-text briefing", "FAQ handout", "Reviewer notes"];
+export const exportFormats = ["Plain-text message", "Questions & answers", "Reviewer notes"];
 export const countryChecklist = ["Confirm official sources for voting procedures", "Confirm attribution requirements", "Confirm AI disclosure requirements", "Confirm applicable election and privacy rules"];
+
+// Live crowd demo content. Personas are generated from these lists and describe no real person.
+export type IssueKey = "transport" | "health" | "housing" | "costs" | "schools" | "jobs" | "safety" | "environment";
+export const crowdIssues: { key: IssueKey; label: string }[] = [
+  { key: "transport", label: "Public transport" },
+  { key: "health", label: "Health services" },
+  { key: "housing", label: "Housing" },
+  { key: "costs", label: "Cost of living" },
+  { key: "schools", label: "Schools" },
+  { key: "jobs", label: "Jobs" },
+  { key: "safety", label: "Community safety" },
+  { key: "environment", label: "Environment" },
+];
+export const crowdAges = ["18–24", "25–34", "35–49", "50–64", "65+"] as const;
+export const crowdJobs = ["Office work", "Trades and manual work", "Retail and hospitality", "Public services", "Self-employed", "Caring for family", "Looking for work"] as const;
+export const crowdAreas = ["City", "Suburb", "Small town", "Rural"] as const;
+export type ReasonKey = "numbers" | "trust" | "time" | "balanced" | "overlooked";
+export const crowdReasons: { key: ReasonKey; type: string; reason: string }[] = [
+  { key: "numbers", type: "Wants the numbers", reason: "Wants to see costs and evidence first" },
+  { key: "trust", type: "Wary of promises", reason: "Has heard promises before and wants proof" },
+  { key: "time", type: "Short on time", reason: "Hasn't had time to follow the details" },
+  { key: "balanced", type: "Sees both sides", reason: "Finds good points on both sides" },
+  { key: "overlooked", type: "Feels overlooked", reason: "Doesn't think this debate is about people like them" },
+];
+export const crowdExamples = [
+  { label: "Attack", text: "The other side is a disaster. They always lie, and only we can guarantee buses that never run late!" },
+  { label: "Vague promise", text: "We will build a better future with world-class public transport for everyone." },
+  { label: "Specific plan", text: "We will add evening buses on 12 routes. It costs $4 million a year, paid for by the transit bond, so some road repairs will wait. Source: fictional transit plan, page 6." },
+];
+
+export type ObjectionKey = "noCost" | "noSource" | "absolute" | "attack" | "vague" | "hardToRead" | "otherIssue" | "disagree" | "none";
+export const crowdObjections: Record<ObjectionKey, { objections: string[]; questions: string[] }> = {
+  noCost: {
+    objections: ["It doesn't say who pays.", "There's no mention of the cost.", "Someone has to fund this, and it skips that part."],
+    questions: ["How will this be paid for?", "What would it cost each year?", "What gets cut to fund it?"],
+  },
+  noSource: {
+    objections: ["I can't check any of this.", "There's nothing here to back it up.", "It asks me to take their word for it."],
+    questions: ["Where can I read the evidence?", "Who checked these claims?", "Is there an independent source?"],
+  },
+  absolute: {
+    objections: ["Nobody can promise that.", "It sounds too good to be true.", "Words like that make me doubt the rest."],
+    questions: ["What happens if it doesn't work?", "What could go wrong?", "How would you be held to that?"],
+  },
+  attack: {
+    objections: ["It's more about the other side than about me.", "The insults put me off.", "I want a plan, not a fight."],
+    questions: ["What would you do yourselves?", "Can you make the case without the attacks?", "What is your own plan?"],
+  },
+  vague: {
+    objections: ["I don't know what would really change.", "Anyone could say this.", "There's no detail to hold on to."],
+    questions: ["What exactly would you do first?", "When would I notice a difference?", "Which places would this cover?"],
+  },
+  hardToRead: {
+    objections: ["I lost the thread halfway through.", "It takes too long to get to the point.", "It reads like a report."],
+    questions: ["What's the short version?", "What is the one thing I should know?", "Can you say that more simply?"],
+  },
+  otherIssue: {
+    objections: ["My biggest worry is {issue}, and this isn't about that.", "It leaves out {issue}.", "I'd put {issue} first."],
+    questions: ["What would you do about {issue}?", "Where would {issue} fit in?", "Would you treat {issue} as a priority too?"],
+  },
+  disagree: {
+    objections: ["I'd rather see the money and effort go elsewhere.", "I'm not convinced this is the right approach.", "I see the point, but I'd do it differently."],
+    questions: ["What other options did you look at?", "Why this and not something else?", "Would you change it if it isn't working?"],
+  },
+  none: {
+    objections: ["Nothing major, but I'd want to see it delivered.", "No big objection. I'd still compare it with the alternatives.", "It's reasonable. The follow-through is what counts."],
+    questions: ["How will you report on progress?", "What's the first step?", "When will we know if it worked?"],
+  },
+};
+export type DriverKey = "source" | "cost" | "tradeoff" | "specific" | "plain" | "absolute" | "attack" | "unsourced" | "vague" | "hard" | "shouting" | "outlook";
+export const crowdReactions: { up: Record<DriverKey, string[]>; down: Record<DriverKey, string[]>; flat: string[] } = {
+  up: {
+    source: ["I can look this up myself, and I like that.", "It points to where the claim comes from."],
+    cost: ["It's upfront about the money.", "It tells me how it's paid for, which is rare."],
+    tradeoff: ["It admits there's a downside. That feels honest.", "I respect that it says what has to wait."],
+    specific: ["I can picture what would change.", "It's a real plan with real detail."],
+    plain: ["It's short and I understood it first time.", "It gets to the point."],
+    outlook: ["This is close to what I'd want anyway.", "It fits with how I see things."],
+    absolute: ["It sounds confident."], attack: ["It says what it thinks."], unsourced: ["The figures caught my eye."], vague: ["I like the general idea."], hard: ["There's a lot in it."], shouting: ["It has energy."],
+  },
+  down: {
+    absolute: ["Big promises make me trust it less.", "I've heard guarantees like that before."],
+    attack: ["All that blame turned me off.", "It feels like a fight I don't want to join."],
+    unsourced: ["Figures with no source make me suspicious.", "Where did that number come from?"],
+    vague: ["It sounds nice but says very little.", "I couldn't tell you what they'd do."],
+    hard: ["I gave up partway through.", "It's hard work to read."],
+    shouting: ["It feels like I'm being shouted at.", "The tone is a bit much."],
+    outlook: ["It isn't the direction I'd choose.", "This one just isn't for me."],
+    source: ["The source didn't settle it for me."], cost: ["Now I know the cost, I like it less."], tradeoff: ["I don't like what gets left out."], specific: ["The detail makes me less sure."], plain: ["It's clear, but I don't agree."],
+  },
+  flat: ["It doesn't really change where I stand.", "I'm about where I was before.", "Fair enough, but I'm still thinking.", "I'd need more than this to move."],
+};

@@ -3,9 +3,9 @@ import { CivicContext } from "@/components/civic-overview";
 
 export const Route = createFileRoute("/app/audience")({
   head: () => ({ meta: [
-    { title: "Aggregate context — CrowdMind" },
+    { title: "Voter questions — CrowdMind" },
     { name: "description", content: "Topic-level questions without voter records or targeting." },
-    { property: "og:title", content: "Aggregate context — CrowdMind" },
+    { property: "og:title", content: "Voter questions — CrowdMind" },
     { property: "og:description", content: "Topic-level questions without voter records or targeting." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },

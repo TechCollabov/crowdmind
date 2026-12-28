@@ -5,10 +5,10 @@ import { Prov } from "@/components/kit";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "CrowdMind — Election message testing for verified campaigns" },
-      { name: "description", content: "Test honest campaign messages on a simulated electorate, then validate them with real voters." },
+      { title: "CrowdMind — Honest message testing for political campaigns" },
+      { name: "description", content: "Write a campaign message, see how simulated groups of undecided voters might react, improve it, then check it with real people." },
       { property: "og:title", content: "CrowdMind — Know what undecided voters need answered" },
-      { property: "og:description", content: "Test honest campaign messages on a simulated electorate, then validate them with real voters." },
+      { property: "og:description", content: "Write a campaign message, see how simulated groups of undecided voters might react, improve it, then check it with real people." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -17,10 +17,10 @@ export const Route = createFileRoute("/")({
 });
 
 const steps = [
-  ["01", "Brief", "Policy positions, evidence, constraints and voter questions, all editable."],
-  ["02", "Simulate the electorate", "Aggregate undecided segments from public polling, always labelled Simulated."],
-  ["03", "Approve and export", "A named person approves every item. Export only, never auto-posting."],
-  ["04", "Learn from real voters", "Opt-in survey results test the simulation and score its calibration."],
+  ["01", "Write a message", "Say it in plain words. Every factual claim needs a source."],
+  ["02", "See the reaction", "Fictional personas in broad groups react. Always labelled Simulated, always with uncertainty."],
+  ["03", "Improve and approve", "Answer the objections. A named person approves everything before export."],
+  ["04", "Check with real people", "Opt-in surveys show where the simulation was right and where it missed."],
 ];
 
 function Index() {
@@ -39,10 +39,10 @@ function Index() {
           Know what undecided voters <span className="text-primary">need to hear answered.</span>
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-          Test honest campaign messages on a simulated electorate, then validate them with real voters.
+          Write a message. See how simulated groups of undecided voters might react. Improve it, then check it with real people in opt-in surveys.
         </p>
-        <div className="mt-8 flex gap-3">
-          <Button asChild size="lg" className="glow"><Link to="/app">Explore the workspace</Link></Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="glow"><Link to="/app/crowd">Try the live crowd</Link></Button>
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-lg border bg-border px-0 md:grid-cols-4 mb-24">
@@ -53,6 +53,16 @@ function Index() {
             <p className="mt-2 text-sm text-muted-foreground">{d}</p>
           </div>
         ))}
+      </section>
+      <section className="mx-auto max-w-6xl px-6 pb-24">
+        <h2 className="text-2xl font-semibold">What we refuse to do</h2>
+        <p className="mt-3 max-w-2xl text-muted-foreground">
+          No profiles of real people, voter files, targeting by sensitive traits, false voting information or deepfakes. The same rules apply to every party and viewpoint.
+        </p>
+        <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
+          This is a demo. All data is fictional, no AI or surveys are connected yet, and CrowdMind never claims to predict votes.
+        </p>
+        <Button asChild variant="secondary" className="mt-6"><Link to="/app/trust">Read our limits</Link></Button>
       </section>
     </div>
   );

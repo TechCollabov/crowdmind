@@ -8,9 +8,10 @@ import { campaigns } from "@/lib/sample-data";
 import { routeTree } from "@/routeTree.gen";
 
 const pages: [string, string][] = [
-  ["/app", "Civic information dashboard"],
-  ["/app/campaigns", "Briefings &amp; sources"],
-  ["/app/audience", "Aggregate context"],
+  ["/app", "Message testing dashboard"],
+  ["/app/crowd", "Live crowd"],
+  ["/app/campaigns", "Messages &amp; sources"],
+  ["/app/audience", "Voter questions"],
   ["/app/network", "Evidence map"],
   ["/app/simulations", "Clarity review"],
   ["/app/creatives", "Message compare"],
@@ -18,7 +19,7 @@ const pages: [string, string][] = [
   ["/app/guardrails", "Guardrail &amp; claim-check demo"],
   ["/app/approvals", "Named human review"],
   ["/app/channels", "Export formats"],
-  ["/app/performance", "Feedback &amp; calibration"],
+  ["/app/performance", "Prediction vs reality"],
   ["/app/execution", "Review timeline"],
   ["/app/audit", "Demo activity"],
   ["/app/trust", "What CrowdMind does"],
