@@ -11,21 +11,27 @@ export const campaigns = {
   stateLegislature: (6137 - 2085) * PER_SEAT,
   // 435 House and 35 Senate seats, plus 296 state executive offices (Ballotpedia, October 2026).
   larger: (435 + 35 + 296) * PER_SEAT,
+  // Two state parties in each of 50 states, plus three national committees for each major party.
+  parties: 50 * 2 + 3 * 2,
 };
 
 /** Assumed spend per campaign each cycle: a subscription, plus checks with real people. */
 export const spend = {
   stateLegislature: prices.local * 6 + prices.surveyCheck,
   larger: prices.campaign * 8 + prices.surveyCheck * 3,
+  parties: prices.team * 12 + prices.surveyCheck * 6,
 };
 
-// Raised by candidates: Congress 2026 (USAFacts, 22 December 2026) and state 2024 (OpenSecrets
-// projection).
-const raised = 3.84e9 + 2.6e9;
+// The 2024 cycle, the latest with a presidential race. Federal elections: $14.8 billion spent by
+// candidates, parties and outside groups (NBC, 2026). State elections: $4.6 billion raised by
+// candidates, parties and ballot measure committees (OpenSecrets projection, 2024).
+export const electionMoney = 14.8e9 + 4.6e9;
 // A pollster's rule of thumb is "10% or less" of campaign spending on research, so this is a ceiling.
-export const tam = raised * 0.1;
+export const tam = electionMoney * 0.1;
 export const sam =
-  campaigns.stateLegislature * spend.stateLegislature + campaigns.larger * spend.larger;
+  campaigns.stateLegislature * spend.stateLegislature +
+  campaigns.larger * spend.larger +
+  campaigns.parties * spend.parties;
 /** A goal for the 2028 cycle, not a forecast. */
 export const goal = { stateLegislature: 150, larger: 40 };
 export const som = goal.stateLegislature * spend.stateLegislature + goal.larger * spend.larger;
