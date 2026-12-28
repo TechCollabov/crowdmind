@@ -17,6 +17,8 @@ CrowdMind never claims to predict votes.
 
 The build plan is in [docs/demo-plan.md](docs/demo-plan.md).
 
+Hosting, regions and the US setup are in [docs/deployment.md](docs/deployment.md).
+
 ## Rules for every party and viewpoint
 
 - Broad groups and fictional personas only. No profiles of real people, voter

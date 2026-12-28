@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { CivicSettings } from "@/components/civic-overview";
+import { currentRegion } from "@/lib/current-region";
 
 export const Route = createFileRoute("/app/settings")({
   head: () => ({ meta: [
@@ -10,5 +11,10 @@ export const Route = createFileRoute("/app/settings")({
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: CivicSettings,
+  loader: () => currentRegion(),
+  component: Settings,
 });
+
+function Settings() {
+  return <CivicSettings region={Route.useLoaderData()} />;
+}

@@ -2,10 +2,16 @@ import { QueryClient } from "@tanstack/react-query";
 import { createMemoryHistory, createRouter } from "@tanstack/react-router";
 import { renderToString } from "react-dom/server";
 import { RouterProvider } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 import { campaigns } from "@/lib/sample-data";
 import { routeTree } from "@/routeTree.gen";
+
+// Server functions need the app's build. The Docker check in CI covers the real one.
+vi.mock("@/lib/current-region", async () => {
+  const { regions } = await import("@/lib/regions");
+  return { currentRegion: async () => regions["us"] };
+});
 
 const pages: [string, string][] = [
   ["/app", "Message testing dashboard"],

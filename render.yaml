@@ -1,0 +1,15 @@
+# The United States copy. To add a region, copy this service, then change the
+# name, region and CROWDMIND_REGION, and give it its own database and keys.
+# Render can't change a service's region after it is created.
+services:
+  - type: web
+    name: crowdmind-us
+    runtime: docker
+    region: virginia
+    plan: 0.5c-512mb
+    branch: main
+    healthCheckPath: /healthz
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: CROWDMIND_REGION
+        value: us

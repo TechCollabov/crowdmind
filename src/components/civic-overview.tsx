@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Textarea } from "@/components/ui/textarea";
+import type { Region, RegionRule } from "@/lib/regions";
 import { useDemo } from "./demo-state";
 
 export function CivicDashboard() {
@@ -56,13 +57,15 @@ export function CivicAudit() {
   return <><PageHeader title="Demo activity & refusal log" sub="Illustrative starting entries plus actions from this session. Not a secure, complete or durable audit trail; reloading clears your actions." /><Panel><div className="divide-y">{events.map((event, i) => <div key={i} className="grid gap-2 py-4 sm:grid-cols-[150px_1fr]"><div><Pill>Demo</Pill><p className="mt-1 text-xs text-muted-foreground">{event.actor}</p></div><div><p className="text-sm">{event.action}</p><p className="mt-1 text-xs text-muted-foreground">{event.campaign}</p></div></div>)}</div></Panel></>;
 }
 
-export function CivicSettings() {
+export function CivicSettings({ region }: { region: Region | null }) {
   const demo = useDemo();
   const [checked, setChecked] = useState<string[]>([]);
+  const checklist: RegionRule[] = region ? region.checklist : countryChecklist.map(text => ({ text }));
   return <><PageHeader title="Demo settings & country checklist" sub="Confirm with legal counsel. These editable controls are illustrative, not legal advice or enforced campaign permissions." />
     <div className="grid gap-4 lg:grid-cols-2"><Panel title="Organisation verification · demo only"><p className="mb-4 text-sm text-muted-foreground">Anyone visiting this demo can change this status. It applies to the transit message export preview only; it does not verify an organisation.</p><div className="flex flex-wrap gap-2">{(["Pending", "Verified", "Rejected"] as const).map(status => <Button key={status} size="sm" variant={demo.verification === status ? "default" : "outline"} aria-pressed={demo.verification === status} onClick={() => { demo.setVerification(status); demo.record(`Set demo verification to ${status}`, "Transit message"); }}>{status}</Button>)}</div><p className="mt-3 text-sm">Current demo status: {demo.verification}</p></Panel>
       <Panel title="Review & distribution"><Pill>Approval required</Pill><Pill>Export only</Pill><p className="mt-3 text-sm text-muted-foreground">Every draft needs a named human review. No auto-posting, bots, automated replies, direct messages, spend controls or connected accounts.</p><Label htmlFor="settings-reviewer" className="mt-4 block">Demo reviewer name</Label><Input id="settings-reviewer" value={demo.reviewer} onChange={e => demo.setReviewer(e.target.value)} className="mt-2" /></Panel>
-      <Panel title="Country rules checklist · Confirm with legal counsel" className="lg:col-span-2"><Label htmlFor="country">Country or jurisdiction</Label><Input id="country" placeholder="Enter the jurisdiction to review" className="mt-2 mb-4" />{countryChecklist.map(item => <div key={item} className="mb-3 flex items-start gap-3"><Checkbox id={item} checked={checked.includes(item)} onCheckedChange={value => setChecked(items => value === true ? [...items, item] : items.filter(x => x !== item))} /><Label htmlFor={item}>{item}</Label></div>)}<Label htmlFor="legal-notes" className="mt-4 block">Legal review notes</Label><Textarea id="legal-notes" className="mt-2" placeholder="Record requirements to confirm with counsel. Session only." /><p className="mt-3 text-xs text-muted-foreground">Checkboxes record your demo checklist only. They do not establish compliance.</p></Panel></div></>;
+      <Panel title="Country rules checklist · Confirm with legal counsel" className="lg:col-span-2">{region ? <p className="mb-4 text-sm text-muted-foreground">This copy of CrowdMind is set up for the {region.name}. This list is a starting point, not legal advice.</p> : <><p className="mb-4 text-sm text-muted-foreground">No region is set for this copy, so this is a general list.</p><Label htmlFor="country">Country or jurisdiction</Label><Input id="country" placeholder="Enter the jurisdiction to review" className="mt-2 mb-4" /></>}
+        <ul className="space-y-3">{checklist.map((item, i) => <li key={item.text} className="flex items-start gap-3"><Checkbox id={`rule-${i}`} className="mt-0.5" checked={checked.includes(item.text)} onCheckedChange={value => setChecked(items => value === true ? [...items, item.text] : items.filter(x => x !== item.text))} /><div className="text-sm"><Label htmlFor={`rule-${i}`} className="leading-snug">{item.text}</Label>{item.source && <a href={item.source.url} target="_blank" rel="noreferrer" className="mt-1 block w-fit text-primary underline underline-offset-4">{item.source.label}</a>}</div></li>)}</ul><Label htmlFor="legal-notes" className="mt-4 block">Legal review notes</Label><Textarea id="legal-notes" className="mt-2" placeholder="Record requirements to confirm with counsel. Session only." /><p className="mt-3 text-xs text-muted-foreground">Checkboxes record your demo checklist only. They do not establish compliance.</p></Panel></div></>;
 }
 
 export function CivicTrust() {
