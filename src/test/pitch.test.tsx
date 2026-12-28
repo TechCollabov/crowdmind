@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { sam, som, tam } from "@/lib/market";
 import { slides, useOfFunds } from "@/components/pitch/slides";
 
 const html = (title: string) => {
@@ -29,5 +30,12 @@ describe("Pitch deck", () => {
   it("shows a use of funds that adds up to 100%", () => {
     expect(useOfFunds.reduce((sum, [, share]) => sum + share, 0)).toBe(100);
     expect(html("Team and the ask")).toContain("35%");
+  });
+
+  it("marks market sizes as estimates and prices as proposed", () => {
+    expect(html("Market")).toContain("Our estimates");
+    expect(html("Market")).toContain("not a forecast");
+    expect(html("Business model")).toContain("Proposed prices");
+    expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([644, 83.7, 1.8]);
   });
 });
