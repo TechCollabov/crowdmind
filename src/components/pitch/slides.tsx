@@ -36,6 +36,18 @@ function Card({ title, children, tone = "border" }: { title: string; children: R
 
 const Title = ({ children }: { children: ReactNode }) => <h2 className="slide-title max-w-[1500px] font-display font-semibold">{children}</h2>;
 
+const competitors = [
+  ["Grow Progress, Swayable", "Test messages on real people, in about 24 hours", "Every new draft needs more respondents"],
+  ["Aaru", "Simulates how groups of people react", "Sells mainly to business, not campaigns"],
+  ["Quiller, BattlegroundAI", "Write campaign emails and ads with AI", "Focus on writing, not testing"],
+  ["CrowdMind", "Simulate, fix, then check with real people", "Demo only. Real AI and surveys come next"],
+] as const;
+const edges = [
+  ["Accuracy record", "Compare every simulation with a real survey, and publish the misses. That history is hard to copy.", "Planned"],
+  ["Knows its limits", "Says “No clear effect” instead of guessing, and points to real people.", "Shown in the demo"],
+  ["Safeguards", "Sources, named approval and AI disclosure. The same rules for every party.", "Shown, not yet enforced"],
+] as const;
+
 export const slides: { title: string; render: (n: number) => ReactNode }[] = [
   {
     title: "CrowdMind",
@@ -205,17 +217,37 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Competition",
     render: (n) => (
       <SlideLayout n={n} kicker="Competition">
-        <Title>Positioning to validate.</Title>
-        <table className="slide-body mt-14 w-full">
-          <thead className="slide-caption text-left font-mono text-muted-foreground">
-            <tr><th className="pb-5"></th><th>Fast message test</th><th>Claim check</th><th>Checked with real people</th></tr>
+        <Title>Others simulate, survey or write. <span className="text-primary">We plan to close the loop.</span></Title>
+        <table className="slide-body mt-12 w-full table-fixed text-left">
+          <thead className="slide-caption font-mono text-muted-foreground">
+            <tr><th className="w-[27%] pb-4 font-normal">Used today</th><th className="w-[37%] pb-4 font-normal">What it does</th><th className="pb-4 font-normal">What it leaves open</th></tr>
           </thead>
-          <tbody className="divide-y divide-border">
-            {[["Polling firms", "–", "–", "✓"], ["Fact-checking tools", "–", "✓", "–"], ["AI copy generators", "✓", "–", "–"], ["CrowdMind concept", "Planned", "Planned", "Planned"]].map((r) => (
-              <tr key={r[0]} className={r[0] === "CrowdMind concept" ? "text-primary" : ""}>{r.map((c, i) => <td key={i} className="py-6">{c}</td>)}</tr>
+          <tbody className="divide-y divide-border align-top">
+            {competitors.map(([who, does, open]) => (
+              <tr key={who} className={who === "CrowdMind" ? "text-primary" : ""}>
+                <th className="py-5 pr-8 font-medium">{who}</th><td className="py-5 pr-8">{does}</td><td className="py-5">{open}</td>
+              </tr>
             ))}
           </tbody>
         </table>
+        <p className="slide-caption absolute bottom-0 text-muted-foreground">From company websites and Digiday (July 2024), checked December 2026. Not a full market review.</p>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Our edge",
+    render: (n) => (
+      <SlideLayout n={n} kicker="Our edge">
+        <Title>The edge: knowing <span className="text-primary">when AI is wrong.</span></Title>
+        <div className="mt-14 grid grid-cols-3 gap-10">
+          {edges.map(([title, text, status]) => (
+            <Card key={title} title={title}>{text}<div className="slide-caption mt-6 font-mono text-primary">{status}</div></Card>
+          ))}
+        </div>
+        <div className="slide-body mt-14 space-y-6">
+          <p>AI answers missed human surveys by about 12 points on average. <span className="text-muted-foreground">Pew Research Center, September 2026</span></p>
+          <p>Simulated focus groups can help choose which messages to test, but can't reliably say why voters think as they do. <span className="text-muted-foreground">Yale-led study, Journal of Political Marketing, 2026</span></p>
+        </div>
       </SlideLayout>
     ),
   },

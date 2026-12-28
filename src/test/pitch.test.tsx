@@ -1,0 +1,21 @@
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it } from "vitest";
+import { slides } from "@/components/pitch/slides";
+
+const html = (title: string) => {
+  const i = slides.findIndex((s) => s.title === title);
+  return renderToStaticMarkup(<>{slides[i]!.render(i + 1)}</>);
+};
+
+describe("Pitch deck", () => {
+  it("renders every slide with its own title", () => {
+    expect(new Set(slides.map((s) => s.title)).size).toBe(slides.length);
+    for (const s of slides) expect(html(s.title)).toContain("CrowdMind");
+  });
+
+  it("says what isn't built yet next to the competition and edge claims", () => {
+    expect(html("Competition")).toContain("Real AI and surveys come next");
+    expect(html("Our edge")).toContain("Planned");
+    expect(html("Our edge")).toContain("Pew Research Center");
+  });
+});
