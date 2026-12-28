@@ -11,6 +11,7 @@ const pages: [string, string][] = [
   ["/app", "Message testing dashboard"],
   ["/app/crowd", "Live crowd"],
   ["/app/heatmap", "Message heatmap"],
+  ["/app/stress-test", "Opponent stress test"],
   ["/app/campaigns", "Messages &amp; sources"],
   ["/app/audience", "Voter questions"],
   ["/app/network", "Evidence map"],

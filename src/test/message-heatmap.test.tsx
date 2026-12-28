@@ -1,41 +1,15 @@
-import { act } from "react";
-import { createRoot, type Root } from "react-dom/client";
-import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MessageHeatmap } from "@/components/crowd/message-heatmap";
-import { DemoProvider } from "@/components/demo-state";
+import { click, renderPage, type } from "./render-page";
 
+let page: Awaited<ReturnType<typeof renderPage>>;
 let host: HTMLDivElement;
-let root: Root;
-beforeAll(() => {
-  Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true });
-  Element.prototype.scrollIntoView = () => {}; // jsdom has no layout
-});
 beforeEach(async () => {
-  host = document.body.appendChild(document.createElement("div"));
-  root = createRoot(host);
-  await act(async () =>
-    root.render(
-      <DemoProvider>
-        <MessageHeatmap />
-      </DemoProvider>,
-    ),
-  );
+  page = await renderPage(MessageHeatmap);
+  host = page.host;
 });
-afterEach(async () => {
-  await act(async () => root.unmount());
-  host.remove();
-});
-const button = (name: string) =>
-  [...host.querySelectorAll("button")].find((b) => b.textContent?.trim() === name)!;
-const click = (el: Element) =>
-  act(async () => {
-    el.dispatchEvent(new MouseEvent("click", { bubbles: true, cancelable: true }));
-  });
-const type = (box: HTMLTextAreaElement, text: string) =>
-  act(async () => {
-    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value")!.set!.call(box, text);
-    box.dispatchEvent(new Event("input", { bubbles: true }));
-  });
+afterEach(() => page.unmount());
+const button = (name: string) => page.button(name);
 
 describe("Message heatmap page", () => {
   it("compares messages across groups and regroups them", async () => {
