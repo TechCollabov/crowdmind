@@ -1,8 +1,9 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import {
   MAX_MESSAGE,
+  biggestMover,
   demoCrowdEngine,
   stances,
   type CrowdRun,
@@ -14,7 +15,7 @@ import { PageHeader, Panel, Pill, Prov } from "@/components/kit";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useDemo } from "@/components/demo-state";
+import { useDemo, useHandOff } from "@/components/demo-state";
 import { VoterChat } from "./voter-chat";
 import { CrowdField, StanceMark, stanceLabel } from "./crowd-field";
 
@@ -27,7 +28,7 @@ const verdicts: Record<CrowdRun["verdict"], string> = {
 };
 
 export function LiveCrowd() {
-  const { record, message: text, setMessage: setText } = useDemo();
+  const { record, message: text, setMessage: setText, handOff } = useDemo();
   const [run, setRun] = useState<CrowdRun | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -41,18 +42,21 @@ export function LiveCrowd() {
     requestAnimationFrame(() => el?.scrollIntoView({ block, behavior: still ? "auto" : "smooth" }));
   };
 
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
+  // Wait until the results are on the page, or it is too short to scroll far enough.
+  useEffect(() => {
+    if (run) reveal(crowd.current, "start");
+  }, [run]);
+
+  const show = async (message: string) => {
     if (busy) return;
     setBusy(true);
     try {
-      const result = await engine.run(text);
+      const result = await engine.run(message);
       if (result.ok) {
         setProblems([]);
         setRun(result.run);
         setView("after");
         record("Ran a message through the simulated crowd", "Live crowd");
-        reveal(crowd.current, "start");
       } else {
         setProblems(result.reasons);
         setRun(null);
@@ -64,6 +68,11 @@ export function LiveCrowd() {
       setBusy(false);
     }
   };
+  const submit = (e: FormEvent) => {
+    e.preventDefault();
+    void show(text);
+  };
+  useHandOff((message) => void show(message));
   const reset = () => {
     setText("");
     setRun(null);
@@ -77,6 +86,7 @@ export function LiveCrowd() {
   };
 
   const persona = engine.personas.find((p) => p.id === selected);
+  const mover = run && biggestMover(run);
   const reaction = run?.reactions.find((r) => r.id === selected);
 
   return (
@@ -96,7 +106,7 @@ export function LiveCrowd() {
             maxLength={MAX_MESSAGE}
             onChange={(e) => setText(e.target.value)}
             placeholder="Say what you would do, what it costs and where people can check it"
-            className="min-h-24 text-base"
+            className="field-sizing-content min-h-24 text-base"
             aria-describedby="crowd-hint"
           />
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -159,6 +169,21 @@ export function LiveCrowd() {
                     {run.lost} moved closer to Against
                   </span>
                 </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {mover && (
+                    <Button size="sm" onClick={() => select(mover.id)}>
+                      Meet someone who moved
+                    </Button>
+                  )}
+                  <Button asChild size="sm" variant="secondary">
+                    <Link to="/app/stress-test" onClick={() => handOff(run.message)}>
+                      Stress test this message
+                    </Link>
+                  </Button>
+                  <Button asChild size="sm" variant="outline">
+                    <Link to="/app/performance">Compare with survey results</Link>
+                  </Button>
+                </div>
               </div>
             )}
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
@@ -197,9 +222,7 @@ export function LiveCrowd() {
               </p>
             )}
           </Panel>
-          <div aria-live="polite">
-            {run && <Results run={run} onTakeForward={() => setText(run.message)} />}
-          </div>
+          <div aria-live="polite">{run && <Results run={run} />}</div>
         </div>
         <div ref={detail} className="scroll-mt-20 scroll-mb-4 space-y-4">
           <div aria-live="polite">
@@ -212,6 +235,14 @@ export function LiveCrowd() {
               reaction={reaction}
               run={run}
             />
+          )}
+          {run && persona && (
+            // On small screens the crowd's own buttons are far above this point.
+            <Button asChild variant="secondary" className="w-full lg:hidden">
+              <Link to="/app/stress-test" onClick={() => handOff(run.message)}>
+                Stress test this message
+              </Link>
+            </Button>
           )}
         </div>
       </div>
@@ -296,7 +327,7 @@ function PersonaPanel({
   );
 }
 
-function Results({ run, onTakeForward }: { run: CrowdRun; onTakeForward: () => void }) {
+function Results({ run }: { run: CrowdRun }) {
   return (
     <Panel
       title="Before and after"
@@ -385,11 +416,6 @@ function Results({ run, onTakeForward }: { run: CrowdRun; onTakeForward: () => v
         demo is, not a margin of error for real people. This does not predict votes. Check any
         message with real people in opt-in surveys.
       </p>
-      <Button asChild variant="secondary" className="mt-4">
-        <Link to="/app/stress-test" onClick={onTakeForward}>
-          Stress test this message
-        </Link>
-      </Button>
     </Panel>
   );
 }

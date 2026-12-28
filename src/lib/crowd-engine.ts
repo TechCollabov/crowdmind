@@ -77,6 +77,19 @@ export interface CrowdEngine {
   run(message: string): Promise<CrowdResult>;
 }
 
+/** The person whose position changed most in the direction the crowd moved, or null if nobody changed. */
+export function biggestMover(run: CrowdRun): Reaction | null {
+  const rank = (r: Reaction) =>
+    run.verdict === "towards-for"
+      ? r.shift
+      : run.verdict === "towards-against"
+        ? -r.shift
+        : Math.abs(r.shift);
+  return run.reactions
+    .filter((r) => r.before !== r.after)
+    .reduce<Reaction | null>((best, r) => (!best || rank(r) > rank(best) ? r : best), null);
+}
+
 export const CROWD_SIZE = 200;
 export const MAX_MESSAGE = 600;
 const RERUNS = 200;

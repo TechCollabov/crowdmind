@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import { stances, type Persona, type Reaction, type Stance } from "@/lib/crowd-engine";
 import { cn } from "@/lib/utils";
 
@@ -63,9 +63,11 @@ export function CrowdField({
   const dots = useRef(new Map<number, HTMLButtonElement>());
   const [width, setWidth] = useState(0);
   const [focusId, setFocusId] = useState<number | null>(null);
-  useEffect(() => {
+  // Measure before the first paint, so phones never show the wide layout.
+  useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
+    setWidth(el.clientWidth);
     const ro = new ResizeObserver(() => setWidth(el.clientWidth));
     ro.observe(el);
     return () => ro.disconnect();
@@ -146,7 +148,7 @@ export function CrowdField({
       role="group"
       aria-label="Crowd of 200 fictional personas. Use the arrow keys to move between people and Enter to open one."
       className={cn(
-        "relative transition-[height] duration-700 motion-reduce:transition-none",
+        "relative overflow-x-clip transition-[height] duration-700 motion-reduce:transition-none",
         !width && "invisible",
       )}
       style={{ height: layout.height }}

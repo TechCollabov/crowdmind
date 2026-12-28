@@ -1,4 +1,4 @@
-import { useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "@tanstack/react-router";
 import { CircleAlert, FileSearch } from "lucide-react";
 import { MAX_MESSAGE, demoCrowdEngine, type GroupShift } from "@/lib/crowd-engine";
@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { useDemo } from "@/components/demo-state";
+import { useDemo, useHandOff } from "@/components/demo-state";
 
 type Outcome = { test: StressTest; crowd: GroupShift };
 const signed = (n: number) => (n > 0 ? `+${n}` : n < 0 ? `−${-n}` : "0");
@@ -22,6 +22,13 @@ export function StressTestPage() {
   const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
   const output = useRef<HTMLDivElement>(null);
+
+  // Wait until the results are on the page, or it is too short to scroll far enough.
+  useEffect(() => {
+    if (!outcome) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    output.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+  }, [outcome]);
 
   const run = async (text: string, before: Outcome | null) => {
     if (busy) return;
@@ -36,10 +43,6 @@ export function StressTestPage() {
         setPrevious(before);
         setOutcome({ test: result.test, crowd: crowd.run.overall });
         record(before ? "Stress tested a rewrite" : "Stress tested a message", "Stress test");
-        const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        requestAnimationFrame(() =>
-          output.current?.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" }),
-        );
       } else {
         setProblems(!result.ok ? result.reasons : !crowd.ok ? crowd.reasons : []);
         // A rewrite that can't run leaves the original results in place to edit.
@@ -55,6 +58,7 @@ export function StressTestPage() {
     e.preventDefault();
     void run(message, null);
   };
+  useHandOff((text) => void run(text, null));
   const testRewrite = (text: string) => {
     setMessage(text);
     void run(text, outcome);
@@ -88,7 +92,7 @@ export function StressTestPage() {
             id="stress-message"
             value={message}
             maxLength={MAX_MESSAGE}
-            className="min-h-24 text-base"
+            className="field-sizing-content min-h-24 text-base"
             placeholder="Write the message you want to test"
             onChange={(e) => setMessage(e.target.value)}
           />
@@ -131,6 +135,7 @@ export function StressTestPage() {
               key={outcome.test.message}
               test={outcome.test}
               busy={busy}
+              compared={previous !== null}
               onTest={testRewrite}
             />
             {alert}
@@ -138,6 +143,17 @@ export function StressTestPage() {
         )}
       </div>
     </>
+  );
+}
+
+function ToLiveCrowd({ message }: { message: string }) {
+  const { handOff } = useDemo();
+  return (
+    <Button asChild className="mt-4">
+      <Link to="/app/crowd" onClick={() => handOff(message)}>
+        Show it to the live crowd
+      </Link>
+    </Button>
   );
 }
 
@@ -210,10 +226,13 @@ function Claims({ test }: { test: StressTest }) {
 function RewritePanel({
   test,
   busy,
+  compared,
   onTest,
 }: {
   test: StressTest;
   busy: boolean;
+  /** True when the comparison above already links to the live crowd. */
+  compared: boolean;
   onTest: (text: string) => void;
 }) {
   const [values, setValues] = useState<Partial<Record<GapKey, string>>>({});
@@ -225,9 +244,7 @@ function RewritePanel({
           This message already covers the plan, cost, trade-off and source. Use the criticisms above
           to prepare your answers.
         </p>
-        <Button asChild variant="secondary" className="mt-4">
-          <Link to="/app/crowd">Show it to the live crowd</Link>
-        </Button>
+        {!compared && <ToLiveCrowd message={test.message} />}
       </Panel>
     );
   const missing = rewrite.gaps.filter((g) => !values[g]?.trim()).length;
@@ -383,9 +400,7 @@ function Comparison({ before, after }: { before: Outcome; after: Outcome }) {
         Demo data. A plus means the fictional crowd moved towards For, a minus towards Against. The
         smaller line is the range across 200 reruns. This does not predict votes.
       </p>
-      <Button asChild variant="secondary" className="mt-4">
-        <Link to="/app/crowd">Show it to the live crowd</Link>
-      </Button>
+      <ToLiveCrowd message={after.test.message} />
     </Panel>
   );
 }

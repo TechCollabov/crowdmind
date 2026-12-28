@@ -40,6 +40,17 @@ describe("Live crowd page", () => {
     expect(log().querySelectorAll("p")).toHaveLength(0);
   });
 
+  it("offers someone who moved, and the next step", async () => {
+    await click(button("Attack"));
+    await click(button("Show the reaction"));
+    await click(button("Meet someone who moved"));
+    const chosen = people().filter((b) => b.getAttribute("aria-pressed") === "true");
+    expect(chosen).toHaveLength(1);
+    expect(chosen[0]!.getAttribute("aria-label")).toMatch(/Against, moved from/);
+    expect(host.querySelector('a[href="/app/stress-test"]')).not.toBeNull();
+    expect(host.querySelector('a[href="/app/performance"]')).not.toBeNull();
+  });
+
   it("has one tab stop and moves with the arrow keys", async () => {
     const stops = people().filter((b) => b.tabIndex === 0);
     expect(stops).toHaveLength(1);
