@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { CircleAlert } from "lucide-react";
 import {
   MIN_GROUP,
@@ -37,6 +38,11 @@ export function PredictionVsReality() {
       <PageHeader
         title="Prediction vs reality"
         sub="How close does the simulation get to what real people say? This page always shows the misses."
+        actions={
+          <Button asChild variant="outline">
+            <Link to="/app/learning">See how it learns from misses</Link>
+          </Button>
+        }
       />
       <div className="mb-4 rounded-md border border-warning/50 bg-warning/10 px-3 py-2 text-sm">
         <span className="font-medium text-warning">Demo data.</span> No survey has been run. The

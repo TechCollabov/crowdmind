@@ -272,3 +272,18 @@ export const accuracyResearch = {
   source: "Pew Research Center, 30 September 2026",
   url: "https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/",
 };
+// Learning from surveys. Every number is invented, and so are the habits the demo learns to correct.
+// `lean` is how far the simulation is off on average. `noise` is what no correction can remove.
+export const learningTopics = [
+  { name: "Public transport", lean: 7, noise: 4 },
+  { name: "Health services", lean: -5, noise: 4 },
+  { name: "Housing", lean: 8, noise: 5 },
+  { name: "Cost of living", lean: 12, noise: 5 },
+  { name: "Schools", lean: 3, noise: 4 },
+  { name: "Environment", lean: 2, noise: 16 },
+] as const;
+export const learningStyles = [
+  { name: "Clear plan", lean: -7 },
+  { name: "Big promise", lean: 9 },
+  { name: "Criticism", lean: 3 },
+] as const;

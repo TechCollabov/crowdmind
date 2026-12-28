@@ -43,7 +43,7 @@ const competitors = [
   ["CrowdMind", "Simulate, fix, then check with real people", "Demo only. Real AI and surveys come next"],
 ] as const;
 const edges = [
-  ["Accuracy record", "Compare every simulation with a real survey, and publish the misses. That history is hard to copy.", "Planned"],
+  ["Accuracy record", "Compare every simulation with a real survey, and publish the misses. That history is hard to copy.", "Mocked up with invented surveys"],
   ["Knows its limits", "Says “No clear effect” instead of guessing, and points to real people.", "Shown in the demo"],
   ["Safeguards", "Sources, named approval and AI disclosure. The same rules for every party.", "Shown, not yet enforced"],
 ] as const;
