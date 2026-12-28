@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
   LayoutDashboard, FolderKanban, Users, Network, FlaskConical, Layers, CalendarClock,
-  FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound,
+  FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound, Grid3x3,
 } from "lucide-react";
 import { useState } from "react";
 import { workspace } from "@/lib/sample-data";
@@ -12,6 +12,7 @@ import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from 
 const nav = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
   { to: "/app/crowd", label: "Live crowd", icon: UsersRound },
+  { to: "/app/heatmap", label: "Message heatmap", icon: Grid3x3 },
   { to: "/app/campaigns", label: "Messages & sources", icon: FolderKanban },
   { to: "/app/audience", label: "Voter questions", icon: Users },
   { to: "/app/network", label: "Evidence map", icon: Network },

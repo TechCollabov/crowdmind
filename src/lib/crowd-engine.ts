@@ -45,6 +45,16 @@ export type Reaction = {
   question: string;
   trust: "Low" | "Medium" | "High";
 };
+export type Verdict = "towards-for" | "towards-against" | "unclear";
+export type GroupBy = "type" | "age" | "area";
+/** Net movement in one broad group: people moving closer to For minus closer to Against, per 100. */
+export type GroupShift = {
+  label: string;
+  size: number;
+  shift: number;
+  range: [number, number];
+  verdict: Verdict;
+};
 export type CrowdRun = {
   message: string;
   topic: string | null;
@@ -55,7 +65,9 @@ export type CrowdRun = {
   gained: number;
   lost: number;
   range: Record<Stance, [number, number]>;
-  verdict: "towards-for" | "towards-against" | "unclear";
+  verdict: Verdict;
+  overall: GroupShift;
+  groups: Record<GroupBy, GroupShift[]>;
   notes: string[];
 };
 export type CrowdResult = { ok: true; run: CrowdRun } | { ok: false; reasons: string[] };
@@ -339,8 +351,9 @@ function simulate(message: string): CrowdResult {
   const noise = rng(`range-${key}`);
   const samples = Array.from({ length: RERUNS }, () => {
     const shared = (noise() + noise() - 1) * 12;
-    return count(scores.map((s) => stanceOf(s + shared + (noise() * 2 - 1) * 12)));
+    return scores.map((s) => stanceOf(s + shared + (noise() * 2 - 1) * 12));
   });
+  const sampleTotals = samples.map(count);
   const middle = (values: number[], point: number): [number, number] => {
     const sorted = [...values].sort((a, b) => a - b);
     return [
@@ -352,13 +365,32 @@ function simulate(message: string): CrowdResult {
     stances.map((s) => [
       s,
       middle(
-        samples.map((t) => t[s]),
+        sampleTotals.map((t) => t[s]),
         after[s],
       ),
     ]),
   ) as CrowdRun["range"];
-  const net = (t: Totals) => t.for - t.against - (before.for - before.against);
-  const [low, high] = middle(samples.map(net), net(after));
+  const direction = (from: Stance, to: Stance) =>
+    Math.sign(stances.indexOf(to) - stances.indexOf(from));
+  const measure = (label: string, belongs: (p: Persona) => boolean): GroupShift => {
+    const members = personas.flatMap((p, i) => (belongs(p) ? [i] : []));
+    const net = (result: Stance[]) =>
+      Math.round(
+        (members.reduce((sum, i) => sum + direction(personas[i]!.stance, result[i]!), 0) /
+          members.length) *
+          100,
+      );
+    const shift = net(reactions.map((r) => r.after));
+    const [low, high] = middle(samples.map(net), shift);
+    return {
+      label,
+      size: members.length,
+      shift,
+      range: [low, high],
+      verdict: low > 0 ? "towards-for" : high < 0 ? "towards-against" : "unclear",
+    };
+  };
+  const overall = measure("Everyone", () => true);
 
   const notes: string[] = [];
   if (signals.drivers.includes("unsourced"))
@@ -385,7 +417,13 @@ function simulate(message: string): CrowdResult {
       gained: reactions.filter((r) => step(r) > 0).length,
       lost: reactions.filter((r) => step(r) < 0).length,
       range,
-      verdict: low > 0 ? "towards-for" : high < 0 ? "towards-against" : "unclear",
+      verdict: overall.verdict,
+      overall,
+      groups: {
+        type: crowdReasons.map((k) => measure(k.type, (p) => p.reasonKey === k.key)),
+        age: crowdAges.map((age) => measure(age, (p) => p.age === age)),
+        area: crowdAreas.map((area) => measure(area, (p) => p.area === area)),
+      },
       notes,
     },
   };
