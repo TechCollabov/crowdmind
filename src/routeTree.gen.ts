@@ -27,6 +27,7 @@ import { Route as AppPerformanceRouteImport } from './routes/app.performance'
 import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
 import { Route as AppSimulationsRouteImport } from './routes/app.simulations'
+import { Route as AppStressTestRouteImport } from './routes/app.stress-test'
 import { Route as AppTrustRouteImport } from './routes/app.trust'
 import { Route as AppCampaignsIndexRouteImport } from './routes/app.campaigns.index'
 import { Route as AppCampaignsIdRouteImport } from './routes/app.campaigns.$id'
@@ -121,6 +122,11 @@ const AppSimulationsRoute = AppSimulationsRouteImport.update({
   path: '/simulations',
   getParentRoute: () => AppRoute,
 } as any)
+const AppStressTestRoute = AppStressTestRouteImport.update({
+  id: '/stress-test',
+  path: '/stress-test',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppTrustRoute = AppTrustRouteImport.update({
   id: '/trust',
   path: '/trust',
@@ -155,6 +161,7 @@ export interface FileRoutesByFullPath {
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/stress-test': typeof AppStressTestRoute
   '/app/trust': typeof AppTrustRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
@@ -177,6 +184,7 @@ export interface FileRoutesByTo {
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/stress-test': typeof AppStressTestRoute
   '/app/trust': typeof AppTrustRoute
   '/app': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
@@ -201,6 +209,7 @@ export interface FileRoutesById {
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/stress-test': typeof AppStressTestRoute
   '/app/trust': typeof AppTrustRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
@@ -226,6 +235,7 @@ export interface FileRouteTypes {
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/stress-test'
     | '/app/trust'
     | '/app/'
     | '/app/campaigns/$id'
@@ -248,6 +258,7 @@ export interface FileRouteTypes {
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/stress-test'
     | '/app/trust'
     | '/app'
     | '/app/campaigns/$id'
@@ -271,6 +282,7 @@ export interface FileRouteTypes {
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/stress-test'
     | '/app/trust'
     | '/app/'
     | '/app/campaigns/$id'
@@ -411,6 +423,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSimulationsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/stress-test': {
+      id: '/app/stress-test'
+      path: '/stress-test'
+      fullPath: '/app/stress-test'
+      preLoaderRoute: typeof AppStressTestRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/trust': {
       id: '/app/trust'
       path: '/trust'
@@ -450,6 +469,7 @@ interface AppRouteChildren {
   AppRecommendationsRoute: typeof AppRecommendationsRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppSimulationsRoute: typeof AppSimulationsRoute
+  AppStressTestRoute: typeof AppStressTestRoute
   AppTrustRoute: typeof AppTrustRoute
   AppIndexRoute: typeof AppIndexRoute
   AppCampaignsIdRoute: typeof AppCampaignsIdRoute
@@ -471,6 +491,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppRecommendationsRoute: AppRecommendationsRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppSimulationsRoute: AppSimulationsRoute,
+  AppStressTestRoute: AppStressTestRoute,
   AppTrustRoute: AppTrustRoute,
   AppIndexRoute: AppIndexRoute,
   AppCampaignsIdRoute: AppCampaignsIdRoute,

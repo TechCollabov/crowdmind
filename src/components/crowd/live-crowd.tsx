@@ -1,4 +1,5 @@
 import { useRef, useState, type FormEvent } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import {
   MAX_MESSAGE,
@@ -26,8 +27,7 @@ const verdicts: Record<CrowdRun["verdict"], string> = {
 };
 
 export function LiveCrowd() {
-  const { record } = useDemo();
-  const [text, setText] = useState("");
+  const { record, message: text, setMessage: setText } = useDemo();
   const [run, setRun] = useState<CrowdRun | null>(null);
   const [problems, setProblems] = useState<string[]>([]);
   const [busy, setBusy] = useState(false);
@@ -197,7 +197,9 @@ export function LiveCrowd() {
               </p>
             )}
           </Panel>
-          <div aria-live="polite">{run && <Results run={run} />}</div>
+          <div aria-live="polite">
+            {run && <Results run={run} onTakeForward={() => setText(run.message)} />}
+          </div>
         </div>
         <div ref={detail} className="scroll-mt-20 scroll-mb-4 space-y-4">
           <div aria-live="polite">
@@ -294,7 +296,7 @@ function PersonaPanel({
   );
 }
 
-function Results({ run }: { run: CrowdRun }) {
+function Results({ run, onTakeForward }: { run: CrowdRun; onTakeForward: () => void }) {
   return (
     <Panel
       title="Before and after"
@@ -383,6 +385,11 @@ function Results({ run }: { run: CrowdRun }) {
         demo is, not a margin of error for real people. This does not predict votes. Check any
         message with real people in opt-in surveys.
       </p>
+      <Button asChild variant="secondary" className="mt-4">
+        <Link to="/app/stress-test" onClick={onTakeForward}>
+          Stress test this message
+        </Link>
+      </Button>
     </Panel>
   );
 }

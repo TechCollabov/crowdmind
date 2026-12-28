@@ -6,8 +6,10 @@ function useDemoValues() {
   const [reviewer, setReviewer] = useState("");
   const [decisions, setDecisions] = useState<Record<string, "approved" | "rejected">>({});
   const [events, setEvents] = useState(audit);
+  // The message being worked on, shared by the live crowd and the stress test.
+  const [message, setMessage] = useState("");
   const record = (action: string, campaign = "Demo session") => setEvents(items => [{ actor: reviewer.trim() || "Demo visitor", action, campaign }, ...items]);
-  return { verification, setVerification, reviewer, setReviewer, decisions, setDecisions, events, record };
+  return { verification, setVerification, reviewer, setReviewer, decisions, setDecisions, events, record, message, setMessage };
 }
 const DemoContext = createContext<ReturnType<typeof useDemoValues> | null>(null);
 export function DemoProvider({ children }: { children: ReactNode }) {

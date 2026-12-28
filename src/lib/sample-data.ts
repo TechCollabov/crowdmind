@@ -213,3 +213,30 @@ export const chatFacts = {
     moved: ["I was {before} and now I'm {after}. It's only one message, though.", "It moved me from {before} to {after}. I could still change again."],
   },
 };
+
+// Opponent stress test content.
+export type CriticismKey = "attack" | "absolute" | "unsourced" | "noCost" | "vague" | "noSource" | "hard" | "shouting" | "noTradeoff" | "costDetail" | "sourceCheck" | "tradeoffLosers" | "alternatives";
+/** Listed strongest first. `line` is what a fair opponent could say; `fix` is the honest answer. */
+export const criticisms: { key: CriticismKey; title: string; line: string; fix: string }[] = [
+  { key: "attack", title: "Attacks instead of a plan", line: "They spend more time insulting us than telling you what they would do.", fix: "Take out the attack and use the space for your own plan." },
+  { key: "absolute", title: "Promises too much", line: "Nobody can promise that. What happens when it doesn't come true?", fix: "Say what you expect to happen and what you can't guarantee." },
+  { key: "unsourced", title: "Figures with no source", line: "Where does that number come from? They haven't shown you.", fix: "Name a source people can look up, or take the figure out." },
+  { key: "vague", title: "No detail", line: "That could mean anything. Ask them what they would actually do.", fix: "Say what you would do, where and by when." },
+  { key: "noCost", title: "Doesn't say who pays", line: "They want your support, but they haven't told you what it costs or who pays.", fix: "Give the cost and say where the money comes from." },
+  { key: "noSource", title: "Nothing to check", line: "There's nothing here you can check for yourself.", fix: "Point to a document or report that people can read." },
+  { key: "hard", title: "Hard to follow", line: "If the plan is good, why is it so hard to explain?", fix: "Cut it down to one main point in short sentences." },
+  { key: "shouting", title: "Too loud", line: "All that shouting is covering for a thin argument.", fix: "Take out the capitals and extra exclamation marks." },
+  { key: "costDetail", title: "Is that the full cost?", line: "Is that the full cost? Ask what happens if it goes over budget.", fix: "Say what the figure covers and what happens if costs rise." },
+  { key: "tradeoffLosers", title: "Someone loses out", line: "They admit something has to give. Ask who will feel it most.", fix: "Be ready to say who is affected and what you would do for them." },
+  { key: "noTradeoff", title: "Hides the downside", line: "Every choice has a downside, and they haven't told you this one's.", fix: "Say what would have to wait or change." },
+  { key: "sourceCheck", title: "How good is the source?", line: "Who wrote that source, and did they have a reason to like this plan?", fix: "Say who published it and whether anyone independent has checked it." },
+  { key: "alternatives", title: "Is it the best option?", line: "There were other ways to do this. Why did they pick this one?", fix: "Name the main alternative and say fairly why you chose this instead." },
+];
+export type GapKey = "plan" | "cost" | "funding" | "tradeoff" | "source";
+export const rewriteGaps: Record<GapKey, { label: string; hint: string; demo: string }> = {
+  plan: { label: "What would you do, where and by when?", hint: "open two clinics in the north by June", demo: "add evening buses on 12 routes by next summer" },
+  cost: { label: "What does it cost?", hint: "$2 million a year", demo: "$4 million a year" },
+  funding: { label: "Who or what pays for it?", hint: "the existing health budget", demo: "the transit bond" },
+  tradeoff: { label: "What has to wait or change?", hint: "one older clinic will close", demo: "some road repairs will wait" },
+  source: { label: "Where can people check this?", hint: "the name and page of a real document", demo: "fictional transit plan, page 6" },
+};

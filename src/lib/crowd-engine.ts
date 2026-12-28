@@ -152,6 +152,20 @@ const topicRules: [IssueKey, RegExp][] = [
   ],
 ];
 
+/** Shared text patterns. They spot wording, not meaning. */
+export const patterns = {
+  source:
+    /https?:\/\/|\bsources?:|\baccording to\b|\bpublished (by|in)\b|\bsee (page|the report)\b/i,
+  figure: /\d/,
+  cost: /\b(paid for|funded|funding (comes|from)|pay for (it|this)|costs? (about |around |up to )?[$£€]?\d)/i,
+  tradeoff:
+    /\b(trade-?offs?|will (have to )?wait|won't be able|in return|downsides?|means (less|fewer)|instead of|not everyone will)\b/i,
+  absolute:
+    /\b(always|never|guarantee\w*|everyone|nobody|only we|100%|the best|world-class|solve every\w*)\b/i,
+  attack:
+    /\b(liars?|lie|lies|lying|corrupt\w*|disaster|idiots?|traitors?|enem(y|ies)|evil|crooks?|stupid|disgrace\w*|destroy(ing|ed)?)\b/i,
+};
+
 export function readSignals(message: string) {
   const words = message.match(/[\p{L}\p{N}'’-]+/gu) ?? [];
   const sentences = message.split(/[.!?]+(?:\s|$)/).filter((s) => s.trim());
@@ -160,19 +174,10 @@ export function readSignals(message: string) {
   const capsWords = words.filter(
     (w) => w.length > 3 && w === w.toUpperCase() && /\p{L}/u.test(w),
   ).length;
-  const source =
-    /https?:\/\/|\bsources?:|\baccording to\b|\bpublished (by|in)\b|\bsee (page|the report)\b/i.test(
-      message,
-    );
-  const figure = /\d/.test(message.replace(/https?:\/\/\S+/g, ""));
-  const cost =
-    /\b(paid for|funded|funding (comes|from)|pay for (it|this)|costs? (about |around |up to )?[$£€]?\d)/i.test(
-      message,
-    );
-  const tradeoff =
-    /\b(trade-?offs?|will (have to )?wait|won't be able|in return|downsides?|means (less|fewer)|instead of|not everyone will)\b/i.test(
-      message,
-    );
+  const source = patterns.source.test(message);
+  const figure = patterns.figure.test(message.replace(/https?:\/\/\S+/g, ""));
+  const cost = patterns.cost.test(message);
+  const tradeoff = patterns.tradeoff.test(message);
   const drivers: DriverKey[] = [];
   if (source) drivers.push("source");
   if (cost) drivers.push("cost");
@@ -180,18 +185,8 @@ export function readSignals(message: string) {
   if (figure) drivers.push("specific");
   if (figure && !source) drivers.push("unsourced");
   if (!figure && !cost && !source) drivers.push("vague");
-  if (
-    /\b(always|never|guarantee\w*|everyone|nobody|only we|100%|the best|world-class|solve every\w*)\b/i.test(
-      message,
-    )
-  )
-    drivers.push("absolute");
-  if (
-    /\b(liars?|lie|lies|lying|corrupt\w*|disaster|idiots?|traitors?|enem(y|ies)|evil|crooks?|stupid|disgrace\w*|destroy(ing|ed)?)\b/i.test(
-      message,
-    )
-  )
-    drivers.push("attack");
+  if (patterns.absolute.test(message)) drivers.push("absolute");
+  if (patterns.attack.test(message)) drivers.push("attack");
   if (
     (message.match(/!/g)?.length ?? 0) > 1 ||
     (letters.length > 12 && capsWords > words.length / 3)
@@ -321,17 +316,25 @@ function explain(
 
 const personas = makePersonas();
 
-function simulate(message: string): CrowdResult {
+/** Tidies a message and applies the guardrails every tool must pass before it runs. */
+export function checkMessage(
+  message: string,
+): { ok: true; message: string } | { ok: false; reasons: string[] } {
   const clean = message.trim().replace(/\s+/g, " ");
-  const signals = readSignals(clean);
-  if (signals.words < 3)
+  if (readSignals(clean).words < 3)
     return { ok: false, reasons: ["Write at least three words so there is something to react to"] };
   if (clean.length > MAX_MESSAGE)
     return { ok: false, reasons: [`Keep the message under ${MAX_MESSAGE} characters`] };
-  // Missing sources are shown as a note below, not treated as a reason to block a draft.
+  // Missing sources are shown in the results, not treated as a reason to block a draft.
   const check = checkDemoRequest(clean, "noted separately");
-  if (check.blocked) return { ok: false, reasons: check.flags };
+  return check.blocked ? { ok: false, reasons: check.flags } : { ok: true, message: clean };
+}
 
+function simulate(message: string): CrowdResult {
+  const checked = checkMessage(message);
+  if (!checked.ok) return checked;
+  const clean = checked.message;
+  const signals = readSignals(clean);
   const key = clean.toLowerCase();
   const scores: number[] = [];
   const reactions = personas.map((p): Reaction => {
