@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { campaigns, goal, prices, sam, som, tam } from "@/lib/market";
 import { MAX_SURVEYS, learningSteps } from "@/lib/learning";
 
 // Investor pitch deck. Business figures are marked placeholders: never invent them.
@@ -75,16 +76,29 @@ export const useOfFunds = [
   ["Reserve", 5],
 ] as const;
 
+const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
+const millions = (n: number) => `$${(n / 1e6).toFixed(n < 1e7 ? 1 : 0)}M`;
+const market = [
+  ["TAM", millions(Math.floor(tam / 1e7) * 1e7), "The most candidates are likely to spend on research", "Up to 10% of the $6.4 billion raised for Congress and state races"],
+  ["SAM", millions(sam), "Campaigns in contested races, at our prices", `About ${(Math.round((campaigns.stateLegislature + campaigns.larger) / 100) * 100).toLocaleString("en-US")} campaigns, most for state legislatures`],
+  ["SOM", millions(som), "Our goal for the 2028 cycle", `${goal.stateLegislature} state legislative and ${goal.larger} larger campaigns. A goal, not a forecast`],
+] as const;
+const plans = [
+  ["Local", prices.local, "State legislature and local races", "Crowd test, stress test, rewrites and source checks"],
+  ["Campaign", prices.campaign, "Congress and statewide races", "More tests, a bigger team and named approval"],
+  ["Team", prices.team, "Parties and agencies", "Up to 20 local campaigns in one place"],
+] as const;
+
 const competitors = [
   ["Grow Progress, Swayable", "Test messages on real people, in about 24 hours", "Every new draft needs more respondents"],
-  ["Aaru", "Simulates how groups of people react", "Sells mainly to business, not campaigns"],
+  ["Quorum, HyperPulse", "Simulate voters for campaigns, from about $500 a month", "We found no published accuracy results"],
   ["Quiller, BattlegroundAI", "Write campaign emails and ads with AI", "Focus on writing, not testing"],
   ["CrowdMind", "Simulate, fix, then check with real people", "Demo only. Real AI and surveys come next"],
 ] as const;
 const edges = [
-  ["Accuracy record", "Compare every simulation with a real survey, and publish the misses. That history is hard to copy.", "Mocked up with invented surveys"],
+  ["Accuracy record", "Compare simulations with real surveys, and publish every miss where anyone can check it.", "Mocked up with invented surveys"],
   ["Knows its limits", "Says “No clear effect” instead of guessing, and points to real people.", "Shown in the demo"],
-  ["Safeguards", "Sources, named approval and AI disclosure. The same rules for every party.", "Shown, not yet enforced"],
+  ["Safeguards", "No voter files or profiles of real people. Sources, named approval, one set of rules.", "Shown, not yet enforced"],
 ] as const;
 
 export const slides: { title: string; render: (n: number) => ReactNode }[] = [
@@ -201,16 +215,18 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Market",
     render: (n) => (
       <SlideLayout n={n} kicker="Market">
-        <Title>[Market headline — replace]</Title>
-        <div className="mt-16 grid grid-cols-3 gap-10">
-          {["TAM", "SAM", "SOM"].map((k) => (
-            <div key={k} className="rounded-xl border bg-card p-10">
-              <div className="slide-kicker font-mono text-primary">{k}</div>
-              <div className="slide-body mt-8"><Ph>{k} value</Ph></div>
-              <div className="slide-caption mt-6 text-muted-foreground"><Ph>source</Ph></div>
+        <Title>Start with campaigns <span className="text-primary">that can't afford a pollster.</span></Title>
+        <div className="mt-12 grid grid-cols-3 gap-10">
+          {market.map(([name, value, what, how]) => (
+            <div key={name} className="rounded-xl border bg-card p-9">
+              <div className="slide-kicker font-mono text-primary">{name}</div>
+              <div className="slide-title mt-5 font-display font-semibold">{value}</div>
+              <div className="slide-body mt-5">{what}</div>
+              <div className="slide-caption mt-4 text-muted-foreground">{how}</div>
             </div>
           ))}
         </div>
+        <p className="slide-caption absolute bottom-0 text-muted-foreground">Our estimates, US only, per two-year cycle, at proposed prices. Sources: USAFacts (Dec 2026), OpenSecrets projection (2024), Ballotpedia (Oct 2026). Research share: a pollster's rule of thumb, The Campaign Workshop (2020).</p>
       </SlideLayout>
     ),
   },
@@ -218,12 +234,18 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Business model",
     render: (n) => (
       <SlideLayout n={n} kicker="Business model">
-        <Title>[Pricing model — replace]</Title>
-        <div className="mt-16 grid grid-cols-3 gap-10">
-          {["Plan 1", "Plan 2", "Plan 3"].map((t) => (
-            <Card key={t} title={t}><Ph>price / month</Ph><div className="mt-6"><Ph>what's included</Ph></div></Card>
+        <Title>A subscription, plus <span className="text-primary">real surveys.</span></Title>
+        <div className="mt-12 grid grid-cols-3 gap-10">
+          {plans.map(([name, price, who, what]) => (
+            <Card key={name} title={name}>
+              <div className="slide-subtitle font-mono text-foreground">{usd(price)}<span className="slide-body text-muted-foreground"> / month</span></div>
+              <p className="mt-5 text-foreground">{who}</p>
+              <p className="mt-3">{what}</p>
+            </Card>
           ))}
         </div>
+        <p className="slide-body mt-10"><span className="text-primary">Real-people check: from {usd(prices.surveyCheck)}</span> for two messages and about 800 people. A traditional state legislative poll costs $15,000 to $20,000.</p>
+        <p className="slide-caption absolute bottom-0 text-muted-foreground">Proposed prices, not yet tested with customers. The same for every party. Poll price: The Campaign Workshop (2020).</p>
       </SlideLayout>
     ),
   },
@@ -256,7 +278,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     title: "Competition",
     render: (n) => (
       <SlideLayout n={n} kicker="Competition">
-        <Title>Others simulate, survey or write. <span className="text-primary">We plan to close the loop.</span></Title>
+        <Title>Others simulate, survey or write. <span className="text-primary">We plan to do it in the open.</span></Title>
         <table className="slide-body mt-12 w-full table-fixed text-left">
           <thead className="slide-caption font-mono text-muted-foreground">
             <tr><th className="w-[27%] pb-4 font-normal">Used today</th><th className="w-[37%] pb-4 font-normal">What it does</th><th className="pb-4 font-normal">What it leaves open</th></tr>
