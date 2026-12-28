@@ -1,0 +1,42 @@
+import { QueryClient } from "@tanstack/react-query";
+import { createMemoryHistory, createRouter } from "@tanstack/react-router";
+import { renderToString } from "react-dom/server";
+import { RouterProvider } from "@tanstack/react-router";
+import { describe, expect, it } from "vitest";
+
+import { campaigns } from "@/lib/sample-data";
+import { routeTree } from "@/routeTree.gen";
+
+const pages: [string, string][] = [
+  ["/app", "Civic information dashboard"],
+  ["/app/campaigns", "Briefings &amp; sources"],
+  ["/app/audience", "Aggregate context"],
+  ["/app/network", "Evidence map"],
+  ["/app/simulations", "Clarity review"],
+  ["/app/creatives", "Message compare"],
+  ["/app/recommendations", "Revision notes"],
+  ["/app/guardrails", "Guardrail &amp; claim-check demo"],
+  ["/app/approvals", "Named human review"],
+  ["/app/channels", "Export formats"],
+  ["/app/performance", "Feedback &amp; calibration"],
+  ["/app/execution", "Review timeline"],
+  ["/app/audit", "Demo activity"],
+  ["/app/trust", "What CrowdMind does"],
+  ["/app/settings", "Demo settings"],
+  ...campaigns.map((c): [string, string] => [`/app/campaigns/${c.id}`, c.name]),
+];
+
+describe("Workspace pages render", () => {
+  it.each(pages)("%s", async (path, heading) => {
+    const router = createRouter({
+      routeTree,
+      context: { queryClient: new QueryClient() },
+      history: createMemoryHistory({ initialEntries: [path] }),
+      isServer: true,
+    });
+    await router.load();
+    const html = renderToString(<RouterProvider router={router} />);
+    const h1 = html.match(/<h1[^>]*>(.*?)<\/h1>/)?.[1] ?? "";
+    expect(h1).toContain(heading);
+  });
+});

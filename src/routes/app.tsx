@@ -1,26 +1,27 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
   LayoutDashboard, FolderKanban, Users, Network, FlaskConical, Layers, CalendarClock,
-  Plug, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, OctagonX,
+  FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake,
 } from "lucide-react";
 import { workspace } from "@/lib/sample-data";
-import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
+import { DemoProvider } from "@/components/demo-state";
 
 const nav = [
   { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { to: "/app/campaigns", label: "Campaigns & briefs", icon: FolderKanban },
-  { to: "/app/audience", label: "Audience explorer", icon: Users },
-  { to: "/app/network", label: "Society network", icon: Network },
-  { to: "/app/simulations", label: "Simulations", icon: FlaskConical },
-  { to: "/app/creatives", label: "Creative compare", icon: Layers },
-  { to: "/app/execution", label: "Execution timeline", icon: CalendarClock },
-  { to: "/app/channels", label: "Channels", icon: Plug },
-  { to: "/app/performance", label: "Performance", icon: LineChart },
-  { to: "/app/recommendations", label: "Optimisation", icon: Lightbulb },
-  { to: "/app/approvals", label: "Approval queue", icon: CheckSquare },
-  { to: "/app/audit", label: "Audit log", icon: ScrollText },
-  { to: "/app/settings", label: "Settings & policies", icon: Settings },
+  { to: "/app/campaigns", label: "Briefs & sources", icon: FolderKanban },
+  { to: "/app/audience", label: "Voter questions", icon: Users },
+  { to: "/app/network", label: "Evidence map", icon: Network },
+  { to: "/app/simulations", label: "Clarity review", icon: FlaskConical },
+  { to: "/app/creatives", label: "Message compare", icon: Layers },
+  { to: "/app/recommendations", label: "Revision notes", icon: Lightbulb },
+  { to: "/app/guardrails", label: "Guardrail check", icon: ShieldCheck },
+  { to: "/app/approvals", label: "Human review", icon: CheckSquare },
+  { to: "/app/channels", label: "Export & disclosure", icon: FileOutput },
+  { to: "/app/performance", label: "Prediction vs reality", icon: LineChart },
+  { to: "/app/execution", label: "Review timeline", icon: CalendarClock },
+  { to: "/app/audit", label: "Activity log", icon: ScrollText },
+  { to: "/app/trust", label: "Trust & limits", icon: HeartHandshake },
+  { to: "/app/settings", label: "Settings & country rules", icon: Settings },
 ] as const;
 
 export const Route = createFileRoute("/app")({
@@ -37,7 +38,7 @@ function AppLayout() {
         </Link>
         <div className="mx-3 mb-3 rounded-md border border-sidebar-border px-3 py-2 text-xs">
           <div className="text-sidebar-foreground">{workspace.name}</div>
-          <div className="text-muted-foreground">{workspace.members} members · {workspace.plan}</div>
+          <div className="text-muted-foreground">{workspace.plan}</div>
         </div>
         <nav className="flex-1 space-y-0.5 overflow-y-auto px-2">
           {nav.map((n) => (
@@ -53,15 +54,12 @@ function AppLayout() {
             </Link>
           ))}
         </nav>
-        <div className="p-3">
-          <Button variant="destructive" size="sm" className="w-full" onClick={() => toast.error("Emergency pause is a preview — no live campaigns are connected.")}>
-            <OctagonX className="size-4" /> Emergency pause all
-          </Button>
-        </div>
       </aside>
       <main className="min-w-0 flex-1 grid-bg">
         <div className="mx-auto max-w-6xl px-6 py-8">
-          <Outlet />
+          <DemoProvider>
+            <Outlet />
+          </DemoProvider>
         </div>
       </main>
     </div>
