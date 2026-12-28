@@ -36,6 +36,9 @@
   --color-research: var(--research);
   --color-actual: var(--actual);
   --color-warning: var(--warning);
+  --color-stance-against: var(--stance-against);
+  --color-stance-unsure: var(--stance-unsure);
+  --color-stance-for: var(--stance-for);
   --color-surface: var(--surface);
   --color-sidebar: var(--sidebar);
   --color-sidebar-foreground: var(--sidebar-foreground);
@@ -73,6 +76,10 @@
   --research: oklch(0.72 0.12 245);
   --actual: oklch(0.8 0.16 160);
   --warning: oklch(0.78 0.15 60);
+  /* Positions get their own colours: amber, blue and green already mean provenance. */
+  --stance-against: oklch(0.72 0.18 350);
+  --stance-unsure: oklch(0.76 0.015 230);
+  --stance-for: oklch(0.8 0.12 200);
   --sidebar: oklch(0.135 0.006 230);
   --sidebar-foreground: oklch(0.85 0.008 230);
   --sidebar-primary: oklch(0.8 0.16 160);

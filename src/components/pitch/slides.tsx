@@ -184,7 +184,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div>
             <Title>Where we are.</Title>
             <ul className="slide-body mt-12 space-y-6">
-              <li>✓ Working demo workspace</li>
+              <li>✓ Demo workspace with a live crowd</li>
               <li>✓ Investor deck</li>
               <li><Ph>pilots / LOIs</Ph></li>
               <li><Ph>revenue or waitlist</Ph></li>
@@ -193,7 +193,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div className="rounded-xl border bg-card p-10">
             <div className="slide-kicker font-mono text-primary">Next milestones</div>
             <ul className="slide-body mt-8 space-y-6 text-muted-foreground">
-              <li>Live crowd and message heatmap</li>
+              <li>Message heatmap by broad group</li>
               <li>Opponent stress test</li>
               <li>Real AI, sign-in and verification</li>
               <li>Opt-in surveys to check accuracy</li>

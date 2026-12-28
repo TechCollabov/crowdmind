@@ -41,8 +41,8 @@ function Index() {
         <p className="mt-6 max-w-xl text-lg text-muted-foreground">
           Write a message. See how simulated groups of undecided voters might react. Improve it, then check it with real people in opt-in surveys.
         </p>
-        <div className="mt-8 flex gap-3">
-          <Button asChild size="lg" className="glow"><Link to="/app">Explore the workspace</Link></Button>
+        <div className="mt-8 flex flex-wrap gap-3">
+          <Button asChild size="lg" className="glow"><Link to="/app/crowd">Try the live crowd</Link></Button>
         </div>
       </section>
       <section className="mx-auto grid max-w-6xl gap-px overflow-hidden rounded-lg border bg-border px-0 md:grid-cols-4 mb-24">

@@ -18,6 +18,7 @@ import { Route as AppAudienceRouteImport } from './routes/app.audience'
 import { Route as AppAuditRouteImport } from './routes/app.audit'
 import { Route as AppChannelsRouteImport } from './routes/app.channels'
 import { Route as AppCreativesRouteImport } from './routes/app.creatives'
+import { Route as AppCrowdRouteImport } from './routes/app.crowd'
 import { Route as AppExecutionRouteImport } from './routes/app.execution'
 import { Route as AppGuardrailsRouteImport } from './routes/app.guardrails'
 import { Route as AppNetworkRouteImport } from './routes/app.network'
@@ -72,6 +73,11 @@ const AppChannelsRoute = AppChannelsRouteImport.update({
 const AppCreativesRoute = AppCreativesRouteImport.update({
   id: '/creatives',
   path: '/creatives',
+  getParentRoute: () => AppRoute,
+} as any)
+const AppCrowdRoute = AppCrowdRouteImport.update({
+  id: '/crowd',
+  path: '/crowd',
   getParentRoute: () => AppRoute,
 } as any)
 const AppExecutionRoute = AppExecutionRouteImport.update({
@@ -134,6 +140,7 @@ export interface FileRoutesByFullPath {
   '/app/audit': typeof AppAuditRoute
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
+  '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
@@ -154,6 +161,7 @@ export interface FileRoutesByTo {
   '/app/audit': typeof AppAuditRoute
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
+  '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
@@ -176,6 +184,7 @@ export interface FileRoutesById {
   '/app/audit': typeof AppAuditRoute
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
+  '/app/crowd': typeof AppCrowdRoute
   '/app/execution': typeof AppExecutionRoute
   '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
@@ -199,6 +208,7 @@ export interface FileRouteTypes {
     | '/app/audit'
     | '/app/channels'
     | '/app/creatives'
+    | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
     | '/app/network'
@@ -219,6 +229,7 @@ export interface FileRouteTypes {
     | '/app/audit'
     | '/app/channels'
     | '/app/creatives'
+    | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
     | '/app/network'
@@ -240,6 +251,7 @@ export interface FileRouteTypes {
     | '/app/audit'
     | '/app/channels'
     | '/app/creatives'
+    | '/app/crowd'
     | '/app/execution'
     | '/app/guardrails'
     | '/app/network'
@@ -324,6 +336,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppCreativesRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/crowd': {
+      id: '/app/crowd'
+      path: '/crowd'
+      fullPath: '/app/crowd'
+      preLoaderRoute: typeof AppCrowdRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/execution': {
       id: '/app/execution'
       path: '/execution'
@@ -403,6 +422,7 @@ interface AppRouteChildren {
   AppAuditRoute: typeof AppAuditRoute
   AppChannelsRoute: typeof AppChannelsRoute
   AppCreativesRoute: typeof AppCreativesRoute
+  AppCrowdRoute: typeof AppCrowdRoute
   AppExecutionRoute: typeof AppExecutionRoute
   AppGuardrailsRoute: typeof AppGuardrailsRoute
   AppNetworkRoute: typeof AppNetworkRoute
@@ -422,6 +442,7 @@ const AppRouteChildren: AppRouteChildren = {
   AppAuditRoute: AppAuditRoute,
   AppChannelsRoute: AppChannelsRoute,
   AppCreativesRoute: AppCreativesRoute,
+  AppCrowdRoute: AppCrowdRoute,
   AppExecutionRoute: AppExecutionRoute,
   AppGuardrailsRoute: AppGuardrailsRoute,
   AppNetworkRoute: AppNetworkRoute,

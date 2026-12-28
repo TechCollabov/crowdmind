@@ -9,6 +9,7 @@ import { routeTree } from "@/routeTree.gen";
 
 const pages: [string, string][] = [
   ["/app", "Message testing dashboard"],
+  ["/app/crowd", "Live crowd"],
   ["/app/campaigns", "Messages &amp; sources"],
   ["/app/audience", "Voter questions"],
   ["/app/network", "Evidence map"],

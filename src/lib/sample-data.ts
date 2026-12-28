@@ -60,3 +60,95 @@ export const blockedExamples = [
 ];
 export const exportFormats = ["Plain-text message", "Questions & answers", "Reviewer notes"];
 export const countryChecklist = ["Confirm official sources for voting procedures", "Confirm attribution requirements", "Confirm AI disclosure requirements", "Confirm applicable election and privacy rules"];
+
+// Live crowd demo content. Personas are generated from these lists and describe no real person.
+export type IssueKey = "transport" | "health" | "housing" | "costs" | "schools" | "jobs" | "safety" | "environment";
+export const crowdIssues: { key: IssueKey; label: string }[] = [
+  { key: "transport", label: "Public transport" },
+  { key: "health", label: "Health services" },
+  { key: "housing", label: "Housing" },
+  { key: "costs", label: "Cost of living" },
+  { key: "schools", label: "Schools" },
+  { key: "jobs", label: "Jobs" },
+  { key: "safety", label: "Community safety" },
+  { key: "environment", label: "Environment" },
+];
+export const crowdAges = ["18–24", "25–34", "35–49", "50–64", "65+"] as const;
+export const crowdJobs = ["Office work", "Trades and manual work", "Retail and hospitality", "Public services", "Self-employed", "Caring for family", "Looking for work"] as const;
+export const crowdAreas = ["City", "Suburb", "Small town", "Rural"] as const;
+export type ReasonKey = "numbers" | "trust" | "time" | "balanced" | "overlooked";
+export const crowdReasons: { key: ReasonKey; type: string; reason: string }[] = [
+  { key: "numbers", type: "Wants the numbers", reason: "Wants to see costs and evidence first" },
+  { key: "trust", type: "Wary of promises", reason: "Has heard promises before and wants proof" },
+  { key: "time", type: "Short on time", reason: "Hasn't had time to follow the details" },
+  { key: "balanced", type: "Sees both sides", reason: "Finds good points on both sides" },
+  { key: "overlooked", type: "Feels overlooked", reason: "Doesn't think this debate is about people like them" },
+];
+export const crowdExamples = [
+  { label: "Attack", text: "The other side is a disaster. They always lie, and only we can guarantee buses that never run late!" },
+  { label: "Vague promise", text: "We will build a better future with world-class public transport for everyone." },
+  { label: "Specific plan", text: "We will add evening buses on 12 routes. It costs $4 million a year, paid for by the transit bond, so some road repairs will wait. Source: fictional transit plan, page 6." },
+];
+
+export type ObjectionKey = "noCost" | "noSource" | "absolute" | "attack" | "vague" | "hardToRead" | "otherIssue" | "disagree" | "none";
+export const crowdObjections: Record<ObjectionKey, { objections: string[]; questions: string[] }> = {
+  noCost: {
+    objections: ["It doesn't say who pays.", "There's no mention of the cost.", "Someone has to fund this, and it skips that part."],
+    questions: ["How will this be paid for?", "What would it cost each year?", "What gets cut to fund it?"],
+  },
+  noSource: {
+    objections: ["I can't check any of this.", "There's nothing here to back it up.", "It asks me to take their word for it."],
+    questions: ["Where can I read the evidence?", "Who checked these claims?", "Is there an independent source?"],
+  },
+  absolute: {
+    objections: ["Nobody can promise that.", "It sounds too good to be true.", "Words like that make me doubt the rest."],
+    questions: ["What happens if it doesn't work?", "What could go wrong?", "How would you be held to that?"],
+  },
+  attack: {
+    objections: ["It's more about the other side than about me.", "The insults put me off.", "I want a plan, not a fight."],
+    questions: ["What would you do yourselves?", "Can you make the case without the attacks?", "What is your own plan?"],
+  },
+  vague: {
+    objections: ["I don't know what would really change.", "Anyone could say this.", "There's no detail to hold on to."],
+    questions: ["What exactly would you do first?", "When would I notice a difference?", "Which places would this cover?"],
+  },
+  hardToRead: {
+    objections: ["I lost the thread halfway through.", "It takes too long to get to the point.", "It reads like a report."],
+    questions: ["What's the short version?", "What is the one thing I should know?", "Can you say that more simply?"],
+  },
+  otherIssue: {
+    objections: ["My biggest worry is {issue}, and this isn't about that.", "It leaves out {issue}.", "I'd put {issue} first."],
+    questions: ["What would you do about {issue}?", "Where would {issue} fit in?", "Would you treat {issue} as a priority too?"],
+  },
+  disagree: {
+    objections: ["I'd rather see the money and effort go elsewhere.", "I'm not convinced this is the right approach.", "I see the point, but I'd do it differently."],
+    questions: ["What other options did you look at?", "Why this and not something else?", "Would you change it if it isn't working?"],
+  },
+  none: {
+    objections: ["Nothing major, but I'd want to see it delivered.", "No big objection. I'd still compare it with the alternatives.", "It's reasonable. The follow-through is what counts."],
+    questions: ["How will you report on progress?", "What's the first step?", "When will we know if it worked?"],
+  },
+};
+export type DriverKey = "source" | "cost" | "tradeoff" | "specific" | "plain" | "absolute" | "attack" | "unsourced" | "vague" | "hard" | "shouting" | "outlook";
+export const crowdReactions: { up: Record<DriverKey, string[]>; down: Record<DriverKey, string[]>; flat: string[] } = {
+  up: {
+    source: ["I can look this up myself, and I like that.", "It points to where the claim comes from."],
+    cost: ["It's upfront about the money.", "It tells me how it's paid for, which is rare."],
+    tradeoff: ["It admits there's a downside. That feels honest.", "I respect that it says what has to wait."],
+    specific: ["I can picture what would change.", "It's a real plan with real detail."],
+    plain: ["It's short and I understood it first time.", "It gets to the point."],
+    outlook: ["This is close to what I'd want anyway.", "It fits with how I see things."],
+    absolute: ["It sounds confident."], attack: ["It says what it thinks."], unsourced: ["The figures caught my eye."], vague: ["I like the general idea."], hard: ["There's a lot in it."], shouting: ["It has energy."],
+  },
+  down: {
+    absolute: ["Big promises make me trust it less.", "I've heard guarantees like that before."],
+    attack: ["All that blame turned me off.", "It feels like a fight I don't want to join."],
+    unsourced: ["Figures with no source make me suspicious.", "Where did that number come from?"],
+    vague: ["It sounds nice but says very little.", "I couldn't tell you what they'd do."],
+    hard: ["I gave up partway through.", "It's hard work to read."],
+    shouting: ["It feels like I'm being shouted at.", "The tone is a bit much."],
+    outlook: ["It isn't the direction I'd choose.", "This one just isn't for me."],
+    source: ["The source didn't settle it for me."], cost: ["Now I know the cost, I like it less."], tradeoff: ["I don't like what gets left out."], specific: ["The detail makes me less sure."], plain: ["It's clear, but I don't agree."],
+  },
+  flat: ["It doesn't really change where I stand.", "I'm about where I was before.", "Fair enough, but I'm still thinking.", "I'd need more than this to move."],
+};
