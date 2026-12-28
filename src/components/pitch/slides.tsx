@@ -260,15 +260,17 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             <ul className="slide-body mt-12 space-y-6">
               <li>✓ Demo workspace, live crowd, voter chat, heatmap, stress test, accuracy page and survey learning</li>
               <li>✓ Investor deck</li>
-              <li><Ph>pilots / LOIs</Ph></li>
-              <li><Ph>revenue or waitlist</Ph></li>
+              <li className="text-muted-foreground">Not yet: pilots, revenue or real AI</li>
             </ul>
           </div>
           <div className="rounded-xl border bg-card p-10">
             <div className="slide-kicker font-mono text-primary">Next milestones</div>
             <ul className="slide-body mt-8 space-y-6 text-muted-foreground">
-              <li>Real AI, sign-in and verification</li>
-              <li>Opt-in surveys to check accuracy</li>
+              <li>Talk to five campaigns, from more than one party</li>
+              <li>Score real AI on past message tests</li>
+              <li>Add sign-in and campaign verification</li>
+              <li>Run opt-in surveys and publish the misses</li>
+              <li>Start the first paid pilots</li>
             </ul>
           </div>
         </div>
