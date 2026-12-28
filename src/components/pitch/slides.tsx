@@ -187,6 +187,23 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
     ),
   },
   {
+    title: "Beyond the message test",
+    render: (n) => (
+      <SlideLayout n={n} kicker="Product">
+        <Title>One honest message, <span className="text-primary">used everywhere.</span></Title>
+        <div className="mt-14 grid grid-cols-3 gap-8">
+          <Card title="Opt-in survey">Ask people who chose to take part. Small groups stay hidden.</Card>
+          <Card title="Ask the manifesto">Answers with a page number, or says it doesn't know.</Card>
+          <Card title="Listening">What people ask about, by topic and never by person.</Card>
+          <Card title="Volunteer tools">Conversation guides and shifts. No notes on who said what.</Card>
+          <Card title="No-ads mode">Leaflet, email and town hall drafts for small budgets.</Card>
+          <Card title="Roles and sign-in">Writers write. Only a named approver can approve.</Card>
+        </div>
+        <p className="slide-body mt-8 text-muted-foreground">All six are mock-ups with demo data. No AI, real accounts or real surveys behind them yet.</p>
+      </SlideLayout>
+    ),
+  },
+  {
     title: "Trust and governance",
     render: (n) => (
       <SlideLayout n={n} kicker="Governance">
@@ -196,7 +213,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <Card title="Human approval">No autonomous mode. Every item needs a named approver.</Card>
           <Card title="Export only">With a “paid for by” line and AI disclosure. No auto-posting, bots or DMs.</Card>
         </div>
-        <p className="slide-body mt-14 text-muted-foreground">Proposed safeguards, not implemented controls. No sign-in, verified accounts or live export in this demo.</p>
+        <p className="slide-body mt-14 text-muted-foreground">Proposed safeguards, not implemented controls. Sign-in and verification are mock-ups, and nothing is really exported.</p>
       </SlideLayout>
     ),
   },
@@ -259,6 +276,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             <Title>Where we are.</Title>
             <ul className="slide-body mt-12 space-y-6">
               <li>✓ Demo workspace, live crowd, voter chat, heatmap, stress test, accuracy page and survey learning</li>
+              <li>✓ Mock-ups of sign-in, surveys, manifesto chatbot, listening, volunteer tools and no-ads mode</li>
               <li>✓ Investor deck</li>
               <li className="text-muted-foreground">Not yet: pilots, revenue or real AI</li>
             </ul>
@@ -268,7 +286,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             <ul className="slide-body mt-8 space-y-6 text-muted-foreground">
               <li>Talk to five campaigns, from more than one party</li>
               <li>Score real AI on past message tests</li>
-              <li>Add sign-in and campaign verification</li>
+              <li>Build real sign-in and campaign verification</li>
               <li>Run opt-in surveys and publish the misses</li>
               <li>Start the first paid pilots</li>
             </ul>
