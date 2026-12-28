@@ -66,6 +66,15 @@ function LearningChart() {
   );
 }
 
+/** The founder's planned split. Must add up to 100. */
+export const useOfFunds = [
+  ["Real surveys and a survey expert", 35],
+  ["Product: real AI, sign-in, survey tool", 35],
+  ["Pilots with campaigns", 15],
+  ["Legal, privacy and security", 10],
+  ["Reserve", 5],
+] as const;
+
 const competitors = [
   ["Grow Progress, Swayable", "Test messages on real people, in about 24 hours", "Every new draft needs more respondents"],
   ["Aaru", "Simulates how groups of people react", "Sells mainly to business, not campaigns"],
@@ -312,8 +321,16 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div className="rounded-xl border border-primary/60 bg-card p-12">
             <div className="slide-kicker font-mono text-primary">Raising</div>
             <div className="slide-subtitle mt-6"><Ph>amount</Ph></div>
-            <div className="slide-body mt-10 text-muted-foreground">Use of funds</div>
-            <div className="slide-body mt-4"><Ph>split</Ph></div>
+            <div className="slide-body mt-10 text-muted-foreground">Planned use of funds, about 12 months</div>
+            <ul className="slide-body mt-6 space-y-5">
+              {useOfFunds.map(([label, share]) => (
+                <li key={label}>
+                  <div className="flex justify-between gap-6"><span>{label}</span><span className="font-mono">{share}%</span></div>
+                  <div className="mt-2 h-3 rounded-full bg-muted" aria-hidden="true"><div className="h-full rounded-full bg-primary" style={{ width: `${share}%` }} /></div>
+                </li>
+              ))}
+            </ul>
+            <p className="slide-caption mt-8 text-muted-foreground">First step: score real AI on past message tests.</p>
           </div>
         </div>
       </SlideLayout>
