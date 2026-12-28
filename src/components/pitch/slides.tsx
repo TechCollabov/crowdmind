@@ -359,7 +359,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
         <div className="grid h-full grid-cols-2 gap-16">
           <div>
             <Title>Team</Title>
-            <div className="slide-body mt-12"><Ph>Your name</Ph><p className="mt-4">Solo founder</p></div>
+            <div className="slide-body mt-12"><p className="font-display">Subrahmanya</p><p className="mt-4 text-muted-foreground">Solo founder</p></div>
             <div className="slide-kicker mt-16 font-mono text-primary">This raise would bring in</div>
             <ul className="slide-body mt-6 space-y-5 text-muted-foreground">
               <li>A survey expert, to check the results</li>
