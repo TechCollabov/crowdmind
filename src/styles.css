@@ -136,5 +136,5 @@
 .slide-chrome { font-size: var(--slide-chrome); line-height: 1.15; white-space: nowrap; }
 @media print {
   @page { size: 1920px 1080px; margin: 0; }
-  .print-slide { break-after: page; page-break-after: always; }
+  .print-slide:not(:last-child) { break-after: page; page-break-after: always; }
 }
