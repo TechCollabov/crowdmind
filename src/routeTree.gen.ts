@@ -19,11 +19,13 @@ import { Route as AppAuditRouteImport } from './routes/app.audit'
 import { Route as AppChannelsRouteImport } from './routes/app.channels'
 import { Route as AppCreativesRouteImport } from './routes/app.creatives'
 import { Route as AppExecutionRouteImport } from './routes/app.execution'
+import { Route as AppGuardrailsRouteImport } from './routes/app.guardrails'
 import { Route as AppNetworkRouteImport } from './routes/app.network'
 import { Route as AppPerformanceRouteImport } from './routes/app.performance'
 import { Route as AppRecommendationsRouteImport } from './routes/app.recommendations'
 import { Route as AppSettingsRouteImport } from './routes/app.settings'
 import { Route as AppSimulationsRouteImport } from './routes/app.simulations'
+import { Route as AppTrustRouteImport } from './routes/app.trust'
 import { Route as AppCampaignsIndexRouteImport } from './routes/app.campaigns.index'
 import { Route as AppCampaignsIdRouteImport } from './routes/app.campaigns.$id'
 
@@ -77,6 +79,11 @@ const AppExecutionRoute = AppExecutionRouteImport.update({
   path: '/execution',
   getParentRoute: () => AppRoute,
 } as any)
+const AppGuardrailsRoute = AppGuardrailsRouteImport.update({
+  id: '/guardrails',
+  path: '/guardrails',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppNetworkRoute = AppNetworkRouteImport.update({
   id: '/network',
   path: '/network',
@@ -102,6 +109,11 @@ const AppSimulationsRoute = AppSimulationsRouteImport.update({
   path: '/simulations',
   getParentRoute: () => AppRoute,
 } as any)
+const AppTrustRoute = AppTrustRouteImport.update({
+  id: '/trust',
+  path: '/trust',
+  getParentRoute: () => AppRoute,
+} as any)
 const AppCampaignsIndexRoute = AppCampaignsIndexRouteImport.update({
   id: '/campaigns/',
   path: '/campaigns/',
@@ -123,11 +135,13 @@ export interface FileRoutesByFullPath {
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
   '/app/execution': typeof AppExecutionRoute
+  '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/trust': typeof AppTrustRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns/': typeof AppCampaignsIndexRoute
@@ -141,11 +155,13 @@ export interface FileRoutesByTo {
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
   '/app/execution': typeof AppExecutionRoute
+  '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/trust': typeof AppTrustRoute
   '/app': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns': typeof AppCampaignsIndexRoute
@@ -161,11 +177,13 @@ export interface FileRoutesById {
   '/app/channels': typeof AppChannelsRoute
   '/app/creatives': typeof AppCreativesRoute
   '/app/execution': typeof AppExecutionRoute
+  '/app/guardrails': typeof AppGuardrailsRoute
   '/app/network': typeof AppNetworkRoute
   '/app/performance': typeof AppPerformanceRoute
   '/app/recommendations': typeof AppRecommendationsRoute
   '/app/settings': typeof AppSettingsRoute
   '/app/simulations': typeof AppSimulationsRoute
+  '/app/trust': typeof AppTrustRoute
   '/app/': typeof AppIndexRoute
   '/app/campaigns/$id': typeof AppCampaignsIdRoute
   '/app/campaigns/': typeof AppCampaignsIndexRoute
@@ -182,11 +200,13 @@ export interface FileRouteTypes {
     | '/app/channels'
     | '/app/creatives'
     | '/app/execution'
+    | '/app/guardrails'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/trust'
     | '/app/'
     | '/app/campaigns/$id'
     | '/app/campaigns/'
@@ -200,11 +220,13 @@ export interface FileRouteTypes {
     | '/app/channels'
     | '/app/creatives'
     | '/app/execution'
+    | '/app/guardrails'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/trust'
     | '/app'
     | '/app/campaigns/$id'
     | '/app/campaigns'
@@ -219,11 +241,13 @@ export interface FileRouteTypes {
     | '/app/channels'
     | '/app/creatives'
     | '/app/execution'
+    | '/app/guardrails'
     | '/app/network'
     | '/app/performance'
     | '/app/recommendations'
     | '/app/settings'
     | '/app/simulations'
+    | '/app/trust'
     | '/app/'
     | '/app/campaigns/$id'
     | '/app/campaigns/'
@@ -307,6 +331,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppExecutionRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/guardrails': {
+      id: '/app/guardrails'
+      path: '/guardrails'
+      fullPath: '/app/guardrails'
+      preLoaderRoute: typeof AppGuardrailsRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/network': {
       id: '/app/network'
       path: '/network'
@@ -342,6 +373,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppSimulationsRouteImport
       parentRoute: typeof AppRoute
     }
+    '/app/trust': {
+      id: '/app/trust'
+      path: '/trust'
+      fullPath: '/app/trust'
+      preLoaderRoute: typeof AppTrustRouteImport
+      parentRoute: typeof AppRoute
+    }
     '/app/campaigns/': {
       id: '/app/campaigns/'
       path: '/campaigns'
@@ -366,11 +404,13 @@ interface AppRouteChildren {
   AppChannelsRoute: typeof AppChannelsRoute
   AppCreativesRoute: typeof AppCreativesRoute
   AppExecutionRoute: typeof AppExecutionRoute
+  AppGuardrailsRoute: typeof AppGuardrailsRoute
   AppNetworkRoute: typeof AppNetworkRoute
   AppPerformanceRoute: typeof AppPerformanceRoute
   AppRecommendationsRoute: typeof AppRecommendationsRoute
   AppSettingsRoute: typeof AppSettingsRoute
   AppSimulationsRoute: typeof AppSimulationsRoute
+  AppTrustRoute: typeof AppTrustRoute
   AppIndexRoute: typeof AppIndexRoute
   AppCampaignsIdRoute: typeof AppCampaignsIdRoute
   AppCampaignsIndexRoute: typeof AppCampaignsIndexRoute
@@ -383,11 +423,13 @@ const AppRouteChildren: AppRouteChildren = {
   AppChannelsRoute: AppChannelsRoute,
   AppCreativesRoute: AppCreativesRoute,
   AppExecutionRoute: AppExecutionRoute,
+  AppGuardrailsRoute: AppGuardrailsRoute,
   AppNetworkRoute: AppNetworkRoute,
   AppPerformanceRoute: AppPerformanceRoute,
   AppRecommendationsRoute: AppRecommendationsRoute,
   AppSettingsRoute: AppSettingsRoute,
   AppSimulationsRoute: AppSimulationsRoute,
+  AppTrustRoute: AppTrustRoute,
   AppIndexRoute: AppIndexRoute,
   AppCampaignsIdRoute: AppCampaignsIdRoute,
   AppCampaignsIndexRoute: AppCampaignsIndexRoute,

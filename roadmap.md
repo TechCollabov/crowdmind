@@ -1,12 +1,10 @@
 # Roadmap
-- [x] Interface with sample data (all 13 workspace screens)
-- [ ] Lovable Cloud: auth, workspaces, roles, profiles
-- [ ] Campaign persistence, version history, activity log
-- [ ] Brief upload + AI extraction with review/edit
-- [ ] AI provider abstraction + basic synthetic simulation engine
-- [ ] Experiment comparison, creative generation
-- [ ] Channel integrations (verify each API first), execution, governance, performance feedback
-- [x] Fix pitch deck preview type errors
-- [x] Rewrite investor deck as a clearly labelled neutral civic-information demo concept
-- [x] Keep sign-in and secure verification out of this demo, per user choice
-- [ ] Election workflow screens: not implemented; voter-group persuasion testing is outside supported scope
+- [ ] Replace marketing sample data with fictional civic-information briefs and topic context
+- [ ] Align every demo workspace screen and landing page with neutral review, human sign-off and export-only flow
+- [ ] Add a local guardrail demonstration, demo verification controls and disclosure preview
+- [ ] Test demo rules, navigation and screen rendering
+
+## Deliberately deferred
+- Sign-in, durable storage, secure verification and approvals: not part of the requested demo
+- Real source verification, AI review and aggregate opt-in survey ingestion: not connected
+- Voter files, individual profiling, sensitive-trait targeting and voter-group persuasion: outside supported scope
