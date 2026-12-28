@@ -42,11 +42,6 @@ export const timeline = [
   { stage: "05", item: "Preview attribution and AI disclosure", state: "Export only" },
   { stage: "06", item: "Check with real people in opt-in surveys, reported by group", state: "Not connected" },
 ];
-export const feedback = [
-  { draft: "A", predicted: 82, observed: 74 },
-  { draft: "B", predicted: 88, observed: 79 },
-  { draft: "C", predicted: 76, observed: 73 },
-];
 export const recommendations = [
   { title: "Explain the funding assumptions", detail: "The demo message leaves the cost breakdown unanswered. Add a verified reference before using it.", basis: "simulated" as Provenance },
   { title: "Replace technical terms", detail: "Draft C uses terms that need a plain-language explanation. Ask an independent reviewer to check understanding.", basis: "simulated" as Provenance },
@@ -239,4 +234,39 @@ export const rewriteGaps: Record<GapKey, { label: string; hint: string; demo: st
   funding: { label: "Who or what pays for it?", hint: "the existing health budget", demo: "the transit bond" },
   tradeoff: { label: "What has to wait or change?", hint: "one older clinic will close", demo: "some road repairs will wait" },
   source: { label: "Where can people check this?", hint: "the name and page of a real document", demo: "fictional transit plan, page 6" },
+};
+
+// Prediction vs reality. Both columns are invented: no survey has been run.
+// The gaps are deliberately large, close to what Pew found, so the demo doesn't flatter the product.
+export type SurveyCheck = { topic: string; group: string; simulated: number; survey: number; people: number };
+export const surveyChecks: SurveyCheck[] = [
+  { topic: "Public transport", group: "City", simulated: 62, survey: 50, people: 240 },
+  { topic: "Public transport", group: "Suburb", simulated: 57, survey: 46, people: 210 },
+  { topic: "Public transport", group: "Small town", simulated: 49, survey: 44, people: 160 },
+  { topic: "Public transport", group: "Rural", simulated: 46, survey: 25, people: 130 },
+  { topic: "Health services", group: "City", simulated: 64, survey: 70, people: 250 },
+  { topic: "Health services", group: "Suburb", simulated: 61, survey: 52, people: 220 },
+  { topic: "Health services", group: "Small town", simulated: 60, survey: 66, people: 170 },
+  { topic: "Health services", group: "Rural", simulated: 57, survey: 42, people: 140 },
+  { topic: "Housing", group: "City", simulated: 58, survey: 39, people: 235 },
+  { topic: "Housing", group: "Suburb", simulated: 52, survey: 43, people: 205 },
+  { topic: "Housing", group: "Small town", simulated: 47, survey: 55, people: 150 },
+  { topic: "Housing", group: "Rural", simulated: 44, survey: 38, people: 64 },
+  { topic: "Cost of living", group: "City", simulated: 66, survey: 44, people: 260 },
+  { topic: "Cost of living", group: "Suburb", simulated: 63, survey: 46, people: 230 },
+  { topic: "Cost of living", group: "Small town", simulated: 59, survey: 41, people: 180 },
+  { topic: "Cost of living", group: "Rural", simulated: 55, survey: 47, people: 145 },
+  { topic: "Schools", group: "City", simulated: 59, survey: 54, people: 225 },
+  { topic: "Schools", group: "Suburb", simulated: 60, survey: 66, people: 215 },
+  { topic: "Schools", group: "Small town", simulated: 55, survey: 48, people: 165 },
+  { topic: "Schools", group: "Rural", simulated: 51, survey: 38, people: 135 },
+  { topic: "Environment", group: "City", simulated: 56, survey: 67, people: 245 },
+  { topic: "Environment", group: "Suburb", simulated: 48, survey: 39, people: 200 },
+  { topic: "Environment", group: "Small town", simulated: 41, survey: 24, people: 155 },
+  { topic: "Environment", group: "Rural", simulated: 36, survey: 43, people: 120 },
+];
+export const accuracyResearch = {
+  text: "In a study of three survey waves, AI-generated answers missed human survey results by 12.4 percentage points on average.",
+  source: "Pew Research Center, 30 September 2026",
+  url: "https://www.pewresearch.org/data-labs/2026/09/30/can-ai-stand-in-for-human-survey-takers-not-really/",
 };

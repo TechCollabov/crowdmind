@@ -1,14 +1,14 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { CivicFeedback } from "@/components/civic-overview";
+import { PredictionVsReality } from "@/components/crowd/prediction-vs-reality";
 
 export const Route = createFileRoute("/app/performance")({
   head: () => ({ meta: [
     { title: "Prediction vs reality — CrowdMind" },
-    { name: "description", content: "Illustrative comprehension feedback, not real survey results." },
+    { name: "description", content: "Fictional simulated and survey results side by side, with average error and every miss shown." },
     { property: "og:title", content: "Prediction vs reality — CrowdMind" },
-    { property: "og:description", content: "Illustrative comprehension feedback, not real survey results." },
+    { property: "og:description", content: "Fictional simulated and survey results side by side, with average error and every miss shown." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary" },
   ] }),
-  component: CivicFeedback,
+  component: PredictionVsReality,
 });

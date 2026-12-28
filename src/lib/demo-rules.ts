@@ -25,7 +25,3 @@ export function previewBlockers(input: { verification: Verification; reviewer: s
   if (!input.disclosure) blockers.push("Include the AI disclosure");
   return blockers;
 }
-
-export function calibrationError(rows: { predicted: number; observed: number }[]) {
-  return rows.length ? rows.reduce((total, row) => total + Math.abs(row.predicted - row.observed), 0) / rows.length : 0;
-}

@@ -77,7 +77,7 @@ export function Pill({ children, tone = "muted" }: { children: ReactNode; tone?:
     warning: "bg-warning/15 text-warning",
     destructive: "bg-destructive/15 text-destructive",
   }[tone];
-  return <span className={cn("inline-flex rounded px-2 py-0.5 text-xs font-medium", t)}>{children}</span>;
+  return <span className={cn("inline-flex whitespace-nowrap rounded px-2 py-0.5 text-xs font-medium", t)}>{children}</span>;
 }
 
 export function SampleNotice() {
