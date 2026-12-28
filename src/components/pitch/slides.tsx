@@ -1,6 +1,8 @@
 import type { ReactNode } from "react";
+import { MAX_SURVEYS, learningSteps } from "@/lib/learning";
 
-// Investor pitch deck. Every figure is a marked placeholder — never invent numbers.
+// Investor pitch deck. Business figures are marked placeholders: never invent them.
+// Numbers from the demo must say "Demo data" on the slide itself.
 
 function Ph({ children }: { children: ReactNode }) {
   return <span className="rounded border border-dashed border-warning/70 bg-warning/10 px-3 py-1 font-mono text-warning">[{children} — replace]</span>;
@@ -35,6 +37,34 @@ function Card({ title, children, tone = "border" }: { title: string; children: R
 }
 
 const Title = ({ children }: { children: ReactNode }) => <h2 className="slide-title max-w-[1500px] font-display font-semibold">{children}</h2>;
+
+const start = learningSteps[0]!;
+const end = learningSteps.at(-1)!;
+const unsteady = end.topics.filter((topic) => !topic.steady).map((topic) => topic.topic);
+
+/** Plain SVG at the slide's own size, so it also prints and works in the grid view. */
+function LearningChart() {
+  const x = (surveys: number) => 70 + (surveys / MAX_SURVEYS) * 830;
+  const y = (points: number) => 400 - (points / 15) * 370;
+  const line = (key: "before" | "after") => learningSteps.map((s) => `${x(s.surveys)},${y(s[key])}`).join(" ");
+  return (
+    <svg viewBox="0 0 940 490" className="w-full" role="img" aria-label={`Demo data. Average error falls from ${start.after.toFixed(1)} to ${end.after.toFixed(1)} points as ${MAX_SURVEYS} invented surveys are added, then levels off.`}>
+      {[0, 5, 10, 15].map((n) => (
+        <g key={n}>
+          <line x1={70} x2={900} y1={y(n)} y2={y(n)} stroke="var(--border)" strokeWidth={2} />
+          <text x={50} y={y(n) + 8} textAnchor="end" fontSize={24} fill="var(--muted-foreground)">{n}</text>
+        </g>
+      ))}
+      {[0, 20, 40, 60].map((n) => <text key={n} x={x(n)} y={438} textAnchor="middle" fontSize={24} fill="var(--muted-foreground)">{n}</text>)}
+      <text x={485} y={482} textAnchor="middle" fontSize={24} fill="var(--muted-foreground)">Invented surveys added</text>
+      <polyline points={line("before")} fill="none" stroke="var(--muted-foreground)" strokeWidth={4} strokeDasharray="12 10" />
+      <polyline points={line("after")} fill="none" stroke="var(--simulated)" strokeWidth={5} />
+      {learningSteps.map((s) => <circle key={s.surveys} cx={x(s.surveys)} cy={y(s.after)} r={8} fill="var(--simulated)" />)}
+      <text x={900} y={y(end.before) - 18} textAnchor="end" fontSize={26} fill="var(--foreground)">Without learning: {end.before.toFixed(1)}</text>
+      <text x={900} y={y(end.after) + 46} textAnchor="end" fontSize={26} fill="var(--foreground)">With learning: {end.after.toFixed(1)}</text>
+    </svg>
+  );
+}
 
 const competitors = [
   ["Grow Progress, Swayable", "Test messages on real people, in about 24 hours", "Every new draft needs more respondents"],
@@ -81,9 +111,9 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
       <SlideLayout n={n} kicker="Solution">
         <Title>One loop from draft to <span className="text-primary">real voter feedback.</span></Title>
         <div className="mt-20 flex items-center gap-4">
-          {["Write", "Simulate", "Improve", "Approve", "Check"].map((s, i, a) => (
+          {["Write", "Simulate", "Improve", "Approve", "Check", "Learn"].map((s, i, a) => (
             <div key={s} className="flex items-center gap-4">
-              <div className="rounded-xl border border-primary/50 bg-card px-8 py-10 text-center">
+              <div className="rounded-xl border border-primary/50 bg-card px-7 py-10 text-center">
                 <div className="slide-caption font-mono text-primary">0{i + 1}</div>
                 <div className="slide-body mt-2 font-display">{s}</div>
               </div>
@@ -91,7 +121,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </div>
           ))}
         </div>
-        <p className="slide-body mt-16 max-w-[1100px] text-muted-foreground">Simulation narrows down the drafts. Opt-in surveys with real people have the final word, reported by group.</p>
+        <p className="slide-body mt-16 max-w-[1100px] text-muted-foreground">Simulation narrows down the drafts. Opt-in surveys with real people have the final word, reported by group. Each survey then shows where the simulation was wrong.</p>
       </SlideLayout>
     ),
   },
@@ -196,7 +226,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
           <div>
             <Title>Where we are.</Title>
             <ul className="slide-body mt-12 space-y-6">
-              <li>✓ Demo workspace, live crowd, voter chat, heatmap, stress test and accuracy page</li>
+              <li>✓ Demo workspace, live crowd, voter chat, heatmap, stress test, accuracy page and survey learning</li>
               <li>✓ Investor deck</li>
               <li><Ph>pilots / LOIs</Ph></li>
               <li><Ph>revenue or waitlist</Ph></li>
@@ -247,6 +277,25 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
         <div className="slide-body mt-14 space-y-6">
           <p>AI answers missed human surveys by about 12 points on average. <span className="text-muted-foreground">Pew Research Center, September 2026</span></p>
           <p>Simulated focus groups can help choose which messages to test, but can't reliably say why voters think as they do. <span className="text-muted-foreground">Yale-led study, Journal of Political Marketing, 2026</span></p>
+        </div>
+      </SlideLayout>
+    ),
+  },
+  {
+    title: "Learning from surveys",
+    render: (n) => (
+      <SlideLayout n={n} kicker="Our edge, simulated">
+        <Title>How the edge <span className="text-primary">would grow.</span></Title>
+        <div className="mt-12 grid grid-cols-[1.35fr_1fr] gap-16">
+          <div className="rounded-xl border bg-card p-8">
+            <div className="slide-caption mb-6 flex justify-between font-mono"><span className="text-muted-foreground">Average error, in points</span><span className="text-simulated">DEMO DATA · SIMULATED</span></div>
+            <LearningChart />
+          </div>
+          <div className="slide-body space-y-9">
+            <p><span className="block font-display font-semibold">It corrects itself.</span><span className="text-muted-foreground">Each survey shows how far off the simulation was.</span></p>
+            <p><span className="block font-display font-semibold">It admits what it can't fix.</span><span className="text-muted-foreground">{unsteady.join(", ")} stays on “Ask real people”.</span></p>
+            <p className="rounded-xl border border-warning/60 bg-warning/10 p-7"><span className="text-warning">Invented surveys, no AI.</span> This shows the idea. It is not CrowdMind's accuracy.</p>
+          </div>
         </div>
       </SlideLayout>
     ),
