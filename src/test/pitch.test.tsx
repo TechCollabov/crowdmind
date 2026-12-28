@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { slides } from "@/components/pitch/slides";
+import { slides, useOfFunds } from "@/components/pitch/slides";
 
 const html = (title: string) => {
   const i = slides.findIndex((s) => s.title === title);
@@ -24,5 +24,10 @@ describe("Pitch deck", () => {
     expect(slide).toContain("DEMO DATA");
     expect(slide).toContain("Invented surveys, no AI.");
     expect(slide).toContain("Environment stays on");
+  });
+
+  it("shows a use of funds that adds up to 100%", () => {
+    expect(useOfFunds.reduce((sum, [, share]) => sum + share, 0)).toBe(100);
+    expect(html("Team and the ask")).toContain("35%");
   });
 });
