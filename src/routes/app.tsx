@@ -2,7 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
   LayoutDashboard, FolderKanban, Users, Network, FlaskConical, Layers, CalendarClock,
   FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound, Grid3x3, Swords, TrendingDown,
-  ClipboardList, MessageCircleQuestion, Ear, Handshake, MegaphoneOff, KeyRound,
+  ClipboardList, MessageCircleQuestion, Ear, Handshake, MegaphoneOff, KeyRound, Tags,
 } from "lucide-react";
 import { useState } from "react";
 import { workspace } from "@/lib/sample-data";
@@ -39,6 +39,7 @@ const nav = [
     { to: "/app/channels", label: "Export & disclosure", icon: FileOutput },
     { to: "/app/execution", label: "Review timeline", icon: CalendarClock },
     { to: "/app/audit", label: "Activity log", icon: ScrollText },
+    { to: "/app/plans", label: "Plans & who it's for", icon: Tags },
     { to: "/app/trust", label: "Trust & limits", icon: HeartHandshake },
     { to: "/app/settings", label: "Settings & country rules", icon: Settings },
   ] },
