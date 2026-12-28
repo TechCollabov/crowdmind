@@ -10,24 +10,28 @@ import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const nav = [
-  { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
-  { to: "/app/crowd", label: "Live crowd", icon: UsersRound },
-  { to: "/app/heatmap", label: "Message heatmap", icon: Grid3x3 },
-  { to: "/app/stress-test", label: "Stress test", icon: Swords },
-  { to: "/app/campaigns", label: "Messages & sources", icon: FolderKanban },
-  { to: "/app/audience", label: "Voter questions", icon: Users },
-  { to: "/app/network", label: "Evidence map", icon: Network },
-  { to: "/app/simulations", label: "Clarity review", icon: FlaskConical },
-  { to: "/app/creatives", label: "Message compare", icon: Layers },
-  { to: "/app/recommendations", label: "Revision notes", icon: Lightbulb },
-  { to: "/app/guardrails", label: "Guardrail check", icon: ShieldCheck },
-  { to: "/app/approvals", label: "Human review", icon: CheckSquare },
-  { to: "/app/channels", label: "Export & disclosure", icon: FileOutput },
-  { to: "/app/performance", label: "Prediction vs reality", icon: LineChart },
-  { to: "/app/execution", label: "Review timeline", icon: CalendarClock },
-  { to: "/app/audit", label: "Activity log", icon: ScrollText },
-  { to: "/app/trust", label: "Trust & limits", icon: HeartHandshake },
-  { to: "/app/settings", label: "Settings & country rules", icon: Settings },
+  { title: "Test a message", links: [
+    { to: "/app", label: "Dashboard", icon: LayoutDashboard, exact: true },
+    { to: "/app/crowd", label: "Live crowd", icon: UsersRound },
+    { to: "/app/stress-test", label: "Stress test", icon: Swords },
+    { to: "/app/heatmap", label: "Message heatmap", icon: Grid3x3 },
+    { to: "/app/performance", label: "Prediction vs reality", icon: LineChart },
+  ] },
+  { title: "Review and rules", links: [
+    { to: "/app/campaigns", label: "Messages & sources", icon: FolderKanban },
+    { to: "/app/audience", label: "Voter questions", icon: Users },
+    { to: "/app/network", label: "Evidence map", icon: Network },
+    { to: "/app/simulations", label: "Clarity review", icon: FlaskConical },
+    { to: "/app/creatives", label: "Message compare", icon: Layers },
+    { to: "/app/recommendations", label: "Revision notes", icon: Lightbulb },
+    { to: "/app/guardrails", label: "Guardrail check", icon: ShieldCheck },
+    { to: "/app/approvals", label: "Human review", icon: CheckSquare },
+    { to: "/app/channels", label: "Export & disclosure", icon: FileOutput },
+    { to: "/app/execution", label: "Review timeline", icon: CalendarClock },
+    { to: "/app/audit", label: "Activity log", icon: ScrollText },
+    { to: "/app/trust", label: "Trust & limits", icon: HeartHandshake },
+    { to: "/app/settings", label: "Settings & country rules", icon: Settings },
+  ] },
 ] as const;
 
 export const Route = createFileRoute("/app")({
@@ -46,18 +50,23 @@ function Brand() {
 function NavLinks({ onNavigate }: { onNavigate?: () => void }) {
   return (
     <nav aria-label="Workspace" className="min-h-0 flex-1 space-y-0.5 overflow-y-auto px-2 pb-4">
-      {nav.map((n) => (
-        <Link
-          key={n.to}
-          to={n.to}
-          onClick={() => onNavigate?.()}
-          activeOptions={{ exact: "exact" in n }}
-          className="flex items-center gap-2.5 rounded-md px-2.5 py-2.5 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground md:py-1.5"
-          activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
-        >
-          <n.icon className="size-4" />
-          {n.label}
-        </Link>
+      {nav.map((group) => (
+        <div key={group.title} role="group" aria-label={group.title} className="space-y-0.5 pb-3">
+          <div aria-hidden="true" className="px-2.5 pb-1 text-xs text-muted-foreground">{group.title}</div>
+          {group.links.map((n) => (
+            <Link
+              key={n.to}
+              to={n.to}
+              onClick={() => onNavigate?.()}
+              activeOptions={{ exact: "exact" in n }}
+              className="flex items-center gap-2.5 rounded-md px-2.5 py-2.5 text-sm text-sidebar-foreground/80 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground md:py-1.5"
+              activeProps={{ className: "bg-sidebar-accent text-sidebar-accent-foreground" }}
+            >
+              <n.icon className="size-4" />
+              {n.label}
+            </Link>
+          ))}
+        </div>
       ))}
     </nav>
   );

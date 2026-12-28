@@ -34,7 +34,7 @@ function Index() {
         <div className="flex gap-2"><Button asChild size="sm" variant="ghost"><Link to="/pitch" search={{ slide: 1 }}>Pitch deck</Link></Button><Button asChild size="sm" variant="secondary"><Link to="/app">Open workspace</Link></Button></div>
       </header>
       <section className="mx-auto max-w-6xl px-6 pt-20 pb-16">
-        <div className="flex gap-2"><Prov kind="simulated" /><Prov kind="research" /><Prov kind="actual" /></div>
+        <div className="flex flex-wrap items-center gap-2"><Prov kind="simulated" /><span className="text-sm text-muted-foreground">Working demo with fictional data</span></div>
         <h1 className="mt-6 max-w-4xl text-5xl font-semibold leading-[1.05] md:text-7xl">
           Know what undecided voters <span className="text-primary">need to hear answered.</span>
         </h1>
