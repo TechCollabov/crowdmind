@@ -287,3 +287,64 @@ export const learningStyles = [
   { name: "Big promise", lean: 9 },
   { name: "Criticism", lean: 3 },
 ] as const;
+
+// Sign-in demo. Three fictional people: nobody types a name, email or password.
+export type DemoAccount = { id: string; name: string; role: string; can: string; canApprove: boolean };
+export const demoAccounts: DemoAccount[] = [
+  { id: "writer", name: "Alex (fictional)", role: "Writer", can: "Writes and tests messages. Can't approve them.", canApprove: false },
+  { id: "approver", name: "Sam (fictional)", role: "Approver", can: "Checks sources and approves messages by name.", canApprove: true },
+  { id: "manager", name: "Jo (fictional)", role: "Campaign manager", can: "Approves messages and verifies the campaign.", canApprove: true },
+];
+export const verificationChecks = [
+  "The campaign is on the official register",
+  "A named person is responsible for it",
+  "The campaign accepts the rules every party follows",
+];
+export const demoParts = [
+  { part: "AI", demo: "Scripted text patterns", real: "A real AI model, tested against real surveys" },
+  { part: "Sign-in", demo: "Pick a fictional person", real: "Secure accounts with roles" },
+  { part: "Database", demo: "Kept in this tab, gone when you reload", real: "Stored securely in the campaign's own region" },
+  { part: "Surveys", demo: "Invented answers", real: "Real people who chose to take part" },
+];
+
+// Opt-in survey demo. Fixed shares keep small groups small, to show when results are hidden.
+export const surveyShares = [
+  { area: "City", share: 0.32 },
+  { area: "Suburb", share: 0.3 },
+  { area: "Small town", share: 0.23 },
+  { area: "Rural", share: 0.15 },
+] as const;
+export const surveySizes = [200, 400, 800] as const;
+export const surveyInvites = ["A link on the campaign website", "An email to people who signed up", "A QR code at public events"];
+
+// The fictional manifesto. A missing cost or date is deliberate: the chatbot has to say so.
+export type ManifestoSection = { key: string; title: string; page: number; match: RegExp; plan: string; cost?: string; when?: string; limit?: string };
+export const manifesto: ManifestoSection[] = [
+  { key: "buses", title: "Better buses", page: 2, match: /\b(bus|buses|transit|transport|travel|routes?)\b/i, plan: "We will add evening buses on 12 routes.", cost: "It costs $4 million a year, paid for by the transit bond.", when: "The new buses start by next summer.", limit: "Some road repairs will wait." },
+  { key: "libraries", title: "Library hours", page: 3, match: /\b(library|libraries|books?|opening hours)\b/i, plan: "We will keep libraries open until 8pm two nights a week.", cost: "It costs $600,000 a year from the general budget.", limit: "Weekend hours stay the same." },
+  { key: "housing", title: "Homes people can afford", page: 4, match: /\b(hous(e|es|ing)|homes?|rents?|affordable)\b/i, plan: "We will build 300 affordable homes on land the city already owns.", when: "Building takes four years.", limit: "Each site needs council approval first." },
+  { key: "schools", title: "School repairs", page: 5, match: /\b(schools?|teachers?|class(es|room|rooms)?|education|roofs?)\b/i, plan: "We will repair the roofs of six schools, worst first.", cost: "It costs $9 million from the school repair fund.", when: "The first two are finished within a year." },
+  { key: "health", title: "A new walk-in clinic", page: 6, match: /\b(health|clinics?|doctors?|nurses?|hospitals?)\b/i, plan: "We will open one walk-in clinic.", limit: "It depends on state funding we don't have yet." },
+];
+export const manifestoQuestions = ["What will you do about buses?", "How much will the new homes cost?", "When does the clinic open?", "What will you do about crime?"];
+
+// Listening demo: weekly totals of questions people chose to send. Topics only, never people.
+export type ListeningTopic = { topic: string; thisWeek: number; lastWeek: number; question: string };
+export const listeningTopics: ListeningTopic[] = [
+  { topic: "Housing", thisWeek: 412, lastWeek: 268, question: "How much will the new homes cost?" },
+  { topic: "Public transport", thisWeek: 356, lastWeek: 371, question: "When do the new buses start?" },
+  { topic: "Health services", thisWeek: 243, lastWeek: 190, question: "When does the clinic open?" },
+  { topic: "Schools", thisWeek: 171, lastWeek: 166, question: "Which schools get repaired first?" },
+  { topic: "Community safety", thisWeek: 128, lastWeek: 82, question: "What will you do about crime?" },
+  { topic: "Libraries", thisWeek: 64, lastWeek: 71, question: "Which libraries open late?" },
+  { topic: "Parks", thisWeek: 37, lastWeek: 29, question: "Will the parks be looked after?" },
+];
+export const listeningSources = ["Public meetings", "The campaign's question form", "Comments people added to opt-in surveys"];
+
+// Volunteer tools demo.
+export const volunteerShifts = [
+  { id: "s1", name: "Town square stall", time: "Saturday morning", needed: 6, joined: 4 },
+  { id: "s2", name: "Door conversations", time: "Sunday afternoon", needed: 10, joined: 5 },
+  { id: "s3", name: "Phone line for questions", time: "Tuesday evening", needed: 4, joined: 4 },
+];
+export const conversationTopics = ["Public transport", "Housing", "Health services", "Schools", "Something else"];

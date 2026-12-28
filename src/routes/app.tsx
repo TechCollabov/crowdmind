@@ -2,6 +2,7 @@ import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
   LayoutDashboard, FolderKanban, Users, Network, FlaskConical, Layers, CalendarClock,
   FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound, Grid3x3, Swords, TrendingDown,
+  ClipboardList, MessageCircleQuestion, Ear, Handshake, MegaphoneOff, KeyRound,
 } from "lucide-react";
 import { useState } from "react";
 import { workspace } from "@/lib/sample-data";
@@ -18,7 +19,15 @@ const nav = [
     { to: "/app/performance", label: "Prediction vs reality", icon: LineChart },
     { to: "/app/learning", label: "Learning from surveys", icon: TrendingDown },
   ] },
+  { title: "Campaign tools", links: [
+    { to: "/app/surveys", label: "Opt-in survey", icon: ClipboardList },
+    { to: "/app/manifesto", label: "Ask the manifesto", icon: MessageCircleQuestion },
+    { to: "/app/listening", label: "Listening dashboard", icon: Ear },
+    { to: "/app/volunteers", label: "Volunteer tools", icon: Handshake },
+    { to: "/app/no-ads", label: "No-ads mode", icon: MegaphoneOff },
+  ] },
   { title: "Review and rules", links: [
+    { to: "/app/sign-in", label: "Sign-in & verification", icon: KeyRound },
     { to: "/app/campaigns", label: "Messages & sources", icon: FolderKanban },
     { to: "/app/audience", label: "Voter questions", icon: Users },
     { to: "/app/network", label: "Evidence map", icon: Network },

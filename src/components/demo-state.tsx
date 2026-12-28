@@ -1,18 +1,29 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import { audit, type Verification } from "@/lib/sample-data";
+import { audit, type DemoAccount, type Verification } from "@/lib/sample-data";
 
 function useDemoValues() {
   const [verification, setVerification] = useState<Verification>("Pending");
   const [reviewer, setReviewer] = useState("");
   const [decisions, setDecisions] = useState<Record<string, "approved" | "rejected">>({});
+  // Who approved each item, so a later sign-in can't take over someone else's approval.
+  const [approvedBy, setApprovedBy] = useState<Record<string, string>>({});
+  const [account, setAccount] = useState<DemoAccount | null>(null);
+  const [noAds, setNoAds] = useState(false);
+  // A voter's question carried from the listening dashboard to the manifesto chatbot.
+  const [question, setQuestion] = useState("");
   const [events, setEvents] = useState(audit);
   // The message being worked on, shared by the live crowd and the stress test.
   const [message, setMessage] = useState("");
   // Set when a link carries the message to the next page, so that page runs it on arrival.
   const [handedOff, setHandedOff] = useState(false);
   const handOff = (text: string) => { setMessage(text); setHandedOff(true); };
-  const record = (action: string, campaign = "Demo session") => setEvents(items => [{ actor: reviewer.trim() || "Demo visitor", action, campaign }, ...items]);
-  return { verification, setVerification, reviewer, setReviewer, decisions, setDecisions, events, record, message, setMessage, handedOff, setHandedOff, handOff };
+  const record = (action: string, campaign = "Demo session") => setEvents(items => [{ actor: account?.name ?? (reviewer.trim() || "Demo visitor"), action, campaign }, ...items]);
+  const signIn = (next: DemoAccount | null) => {
+    setAccount(next);
+    setReviewer(next?.canApprove ? next.name : "");
+    if (next) setEvents(items => [{ actor: next.name, action: `Signed in as ${next.role.toLowerCase()} (demo)`, campaign: "Sign-in" }, ...items]);
+  };
+  return { verification, setVerification, reviewer, setReviewer, decisions, setDecisions, approvedBy, setApprovedBy, account, signIn, noAds, setNoAds, question, setQuestion, events, record, message, setMessage, handedOff, setHandedOff, handOff };
 }
 const DemoContext = createContext<ReturnType<typeof useDemoValues> | null>(null);
 export function DemoProvider({ children }: { children: ReactNode }) {

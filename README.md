@@ -7,8 +7,8 @@ improve it, then check the result with real people in opt-in surveys.
 
 ## Where it stands
 
-This is a front-end demo. No AI, database, sign-in or survey data is connected,
-and every number is fictional. Simulated output is labelled "Simulated", and
+This is a front-end demo. No AI, database, real sign-in or survey data is
+connected, and every number is fictional. Simulated output is labelled "Simulated", and
 CrowdMind never claims to predict votes.
 
 - `/` is the landing page

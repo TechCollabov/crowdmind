@@ -45,9 +45,19 @@ Add invented surveys and watch the simulation correct itself. Measure accuracy
 on surveys the correction never sees, always show the biggest miss, and keep
 one topic that stays unreliable. Label it "Demo data".
 
+## 8. Campaign tools, as mock-ups
+All simulated in the browser and labelled "Demo data". Nothing is sent or stored.
+- `/app/surveys`: opt-in survey with consent first, invented answers, and groups
+  under 100 people hidden.
+- `/app/manifesto`: chatbot labelled as AI that only answers from a fictional
+  manifesto, with the page number, and says when it doesn't know.
+- `/app/listening`: questions by topic, never by person.
+- `/app/volunteers`: conversation guide, shifts and a topic tally with no names.
+- `/app/no-ads`: free-to-place drafts, and no paid format on the export page.
+- `/app/sign-in`: three fictional people with roles, and campaign verification.
+
 ## Later
-Real AI, sign-in and database, opt-in survey tool, "Ask the manifesto" chatbot
-labelled as AI, listening dashboard, volunteer tools, no-ads mode.
+The real versions: real AI, secure sign-in and database, and real opt-in surveys.
 
 Why accuracy matters: Pew Research Center (30 September 2026) found an average
 12.4-point gap between AI and human survey answers.
