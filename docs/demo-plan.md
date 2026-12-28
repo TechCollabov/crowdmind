@@ -1,0 +1,48 @@
+# Demo plan
+
+Goal: a two-minute investor demo.
+
+> Type a message → watch the crowd move → ask one voter why → let the opponent
+> attack it → fix it → compare with survey results.
+
+Build without an API key first, using a seeded, repeatable demo engine. The
+same input must always give the same result. Keep the engine in `src/lib`
+behind a small interface so real AI can replace it later, and unit test it.
+
+## 1. One story
+Update the landing page, workspace, pitch deck and README to describe honest,
+group-level message testing for undecided voters. Remove the old marketing
+vision and "not a tool for political persuasion". Keep the trust page and limits.
+
+## 2. Live crowd (`/app/crowd`)
+- 200 dots, each a fictional persona: age band, job type, area type, top issue,
+  leaning, reason for being undecided.
+- Enter a message and dots move between Against, Unsure and For.
+- Click a dot to see its reaction, objection, question and trust level.
+- Show before and after totals, including people lost, with an uncertainty range.
+- Vary reactions within each persona type to avoid stereotypes.
+- Works by keyboard and on mobile, respects reduced motion, and does not rely
+  on colour alone.
+
+## 3. Message heatmap
+Up to 5 messages down the side, broad groups across the top. Show the size of
+the simulated shift in each cell and mark unclear results "No clear effect".
+
+## 4. Ask the crowd
+Chat with a simulated voter about the message they just saw. Use scripted demo
+answers until real AI is connected, and say so on screen.
+
+## 5. Opponent stress test
+Show the strongest fair criticisms of the message, flag claims without a
+source, and offer a rewrite that can be tested again.
+
+## 6. Prediction vs reality
+Chart simulated and survey results side by side with average error by topic
+and group. Always show misses. Label it "Demo data" until real surveys exist.
+
+## Later
+Real AI, sign-in and database, opt-in survey tool, "Ask the manifesto" chatbot
+labelled as AI, listening dashboard, volunteer tools, no-ads mode.
+
+Why accuracy matters: Pew Research Center (30 September 2026) found an average
+12.4-point gap between AI and human survey answers.
