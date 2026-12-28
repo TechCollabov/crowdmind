@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
-import { sam, som, tam } from "@/lib/market";
+import { advocacyMarket, sam, som, tam } from "@/lib/market";
 import { slides, useOfFunds } from "@/components/pitch/slides";
 
 const html = (title: string) => {
@@ -41,6 +41,8 @@ describe("Pitch deck", () => {
     expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([1940, 92.6, 1.8]);
     expect(html("Market")).toContain("$1.9B");
     expect(html("Market")).toContain("$93M");
+    expect(Math.round(advocacyMarket / 1e6)).toBe(64);
+    expect(html("Market")).toContain("2,100");
   });
 
   it("calls the wider tools mock-ups on their own slide", () => {

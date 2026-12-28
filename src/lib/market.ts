@@ -35,3 +35,24 @@ export const sam =
 /** A goal for the 2028 cycle, not a forecast. */
 export const goal = { stateLegislature: 150, larger: 40 };
 export const som = goal.stateLegislature * spend.stateLegislature + goal.larger * spend.larger;
+
+/**
+ * A later market, never added to the figures above. Counted from the IRS list of tax-exempt
+ * organizations (7 December 2026): 501(c)(3) to (c)(6) groups with revenue of $1 million or more, in
+ * category codes ending 01 (alliances and advocacy), R (civil rights and advocacy, except R20) or
+ * W24 (citizen participation). Unions and trade associations outside those codes are left out.
+ * A few are service groups, so treat the count as rough.
+ */
+export const advocacyGroups = { small: 1590, medium: 433, large: 115 };
+/** Assumed spend a year: the Local, Campaign and Team plans, plus checks with real people. */
+const advocacySpend = {
+  small: prices.local * 12 + prices.surveyCheck,
+  medium: prices.campaign * 12 + prices.surveyCheck * 2,
+  large: prices.team * 12 + prices.surveyCheck * 4,
+};
+/** For two years, to match the election cycle used above. */
+export const advocacyMarket =
+  2 *
+  (advocacyGroups.small * advocacySpend.small +
+    advocacyGroups.medium * advocacySpend.medium +
+    advocacyGroups.large * advocacySpend.large);

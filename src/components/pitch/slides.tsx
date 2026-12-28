@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { campaigns, electionMoney, goal, prices, sam, som, tam } from "@/lib/market";
+import { advocacyGroups, advocacyMarket, campaigns, electionMoney, goal, prices, sam, som, tam } from "@/lib/market";
 import { MAX_SURVEYS, learningSteps } from "@/lib/learning";
 
 // Investor pitch deck. This page is public. Never invent business figures.
@@ -79,6 +79,7 @@ const market = [
   ["SAM", millions(sam), "Contested campaigns and parties, at our prices", `About ${(Math.round((campaigns.stateLegislature + campaigns.larger) / 100) * 100).toLocaleString("en-US")} campaigns, plus ${campaigns.parties} state and national party groups`],
   ["SOM", millions(som), "Our goal for the 2028 cycle", `${goal.stateLegislature} state legislative and ${goal.larger} larger campaigns. A goal, not a forecast`],
 ] as const;
+const advocacyCount = Object.values(advocacyGroups).reduce((sum, n) => sum + n, 0);
 const plans = [
   ["Local", prices.local, "State legislature and local races", "Crowd test, stress test, rewrites and source checks"],
   ["Campaign", prices.campaign, "Congress and statewide races", "More tests, a bigger team and named approval"],
@@ -239,8 +240,8 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </div>
           ))}
         </div>
-        <p className="slide-body mt-8"><span className="text-primary">Later:</span> advocacy groups and nonprofits, which work between elections too. Not counted above.</p>
-        <p className="slide-caption absolute bottom-0 text-muted-foreground">Our estimates, US only, per two-year cycle, at proposed prices. TAM uses a presidential cycle. Sources: NBC (2026), OpenSecrets projection (2024), Ballotpedia (Oct 2026). Research share: a pollster's rule of thumb, The Campaign Workshop (2020).</p>
+        <p className="slide-body mt-8"><span className="text-primary">Later:</span> about {(Math.round(advocacyCount / 100) * 100).toLocaleString("en-US")} advocacy groups that work all year, about {millions(advocacyMarket)} more. Not counted above.</p>
+        <p className="slide-caption absolute bottom-0 text-muted-foreground">Our estimates, US only, per two-year cycle, at proposed prices. TAM uses a presidential cycle. Sources: NBC (2026), OpenSecrets projection (2024), Ballotpedia (Oct 2026), IRS (Dec 2026). Research share: a pollster's rule of thumb, The Campaign Workshop (2020).</p>
       </SlideLayout>
     ),
   },
