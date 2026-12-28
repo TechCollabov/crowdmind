@@ -35,6 +35,7 @@ describe("Pitch deck", () => {
   it("marks market sizes as estimates and prices as proposed", () => {
     expect(html("Market")).toContain("Our estimates");
     expect(html("Market")).toContain("not a forecast");
+    expect(html("Market")).toContain("Not counted above");
     expect(html("Business model")).toContain("Proposed prices");
     expect([tam, sam, som].map((n) => Math.round(n / 1e5) / 10)).toEqual([644, 83.7, 1.8]);
   });
