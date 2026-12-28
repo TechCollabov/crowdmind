@@ -28,6 +28,7 @@ const pages: [string, string][] = [
   ["/app/approvals", "Named human review"],
   ["/app/channels", "Export formats"],
   ["/app/performance", "Prediction vs reality"],
+  ["/app/learning", "Learning from surveys"],
   ["/app/execution", "Review timeline"],
   ["/app/audit", "Demo activity"],
   ["/app/trust", "What CrowdMind does"],

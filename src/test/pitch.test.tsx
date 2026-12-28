@@ -15,7 +15,7 @@ describe("Pitch deck", () => {
 
   it("says what isn't built yet next to the competition and edge claims", () => {
     expect(html("Competition")).toContain("Real AI and surveys come next");
-    expect(html("Our edge")).toContain("Planned");
+    expect(html("Our edge")).toContain("invented surveys");
     expect(html("Our edge")).toContain("Pew Research Center");
   });
 });

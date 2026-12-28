@@ -40,6 +40,11 @@ source, and offer a rewrite that can be tested again.
 Chart simulated and survey results side by side with average error by topic
 and group. Always show misses. Label it "Demo data" until real surveys exist.
 
+## 7. Learning from surveys (`/app/learning`)
+Add invented surveys and watch the simulation correct itself. Measure accuracy
+on surveys the correction never sees, always show the biggest miss, and keep
+one topic that stays unreliable. Label it "Demo data".
+
 ## Later
 Real AI, sign-in and database, opt-in survey tool, "Ask the manifesto" chatbot
 labelled as AI, listening dashboard, volunteer tools, no-ads mode.

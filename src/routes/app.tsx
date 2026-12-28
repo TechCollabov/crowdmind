@@ -1,7 +1,7 @@
 import { createFileRoute, Link, Outlet } from "@tanstack/react-router";
 import {
   LayoutDashboard, FolderKanban, Users, Network, FlaskConical, Layers, CalendarClock,
-  FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound, Grid3x3, Swords,
+  FileOutput, LineChart, Lightbulb, CheckSquare, ScrollText, Settings, ShieldCheck, HeartHandshake, Menu, UsersRound, Grid3x3, Swords, TrendingDown,
 } from "lucide-react";
 import { useState } from "react";
 import { workspace } from "@/lib/sample-data";
@@ -16,6 +16,7 @@ const nav = [
     { to: "/app/stress-test", label: "Stress test", icon: Swords },
     { to: "/app/heatmap", label: "Message heatmap", icon: Grid3x3 },
     { to: "/app/performance", label: "Prediction vs reality", icon: LineChart },
+    { to: "/app/learning", label: "Learning from surveys", icon: TrendingDown },
   ] },
   { title: "Review and rules", links: [
     { to: "/app/campaigns", label: "Messages & sources", icon: FolderKanban },
