@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { useDemo } from "@/components/demo-state";
+import { VoterChat } from "./voter-chat";
 import { CrowdField, StanceMark, stanceLabel } from "./crowd-field";
 
 const engine = demoCrowdEngine;
@@ -72,7 +73,7 @@ export function LiveCrowd() {
   };
   const select = (id: number) => {
     setSelected(id);
-    if (narrow()) reveal(detail.current, "nearest");
+    if (narrow()) reveal(detail.current, "start");
   };
 
   const persona = engine.personas.find((p) => p.id === selected);
@@ -143,7 +144,7 @@ export function LiveCrowd() {
       </Panel>
 
       <div className="grid items-start gap-4 lg:grid-cols-3">
-        <div ref={crowd} className="scroll-mt-20 md:scroll-mt-4 lg:col-span-2">
+        <div ref={crowd} className="scroll-mt-20 space-y-4 md:scroll-mt-4 lg:col-span-2">
           <Panel title="The crowd" right={<Prov kind="simulated" />}>
             {run && (
               <div className="mb-3">
@@ -163,7 +164,7 @@ export function LiveCrowd() {
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <p className="text-sm text-muted-foreground">
                 {run
-                  ? "Select anyone to see why."
+                  ? "Select anyone to see why and ask them questions."
                   : "Where everyone starts. Select anyone to meet them."}
               </p>
               {run && (
@@ -196,14 +197,21 @@ export function LiveCrowd() {
               </p>
             )}
           </Panel>
+          <div aria-live="polite">{run && <Results run={run} />}</div>
         </div>
-        <div ref={detail} aria-live="polite" className="scroll-mt-20 scroll-mb-4">
-          <PersonaPanel persona={persona} reaction={reaction} />
+        <div ref={detail} className="scroll-mt-20 scroll-mb-4 space-y-4">
+          <div aria-live="polite">
+            <PersonaPanel persona={persona} reaction={reaction} />
+          </div>
+          {run && persona && reaction && (
+            <VoterChat
+              key={`${persona.id}-${run.message}`}
+              persona={persona}
+              reaction={reaction}
+              run={run}
+            />
+          )}
         </div>
-      </div>
-
-      <div aria-live="polite" className="mt-4">
-        {run && <Results run={run} />}
       </div>
     </>
   );
@@ -270,7 +278,7 @@ function PersonaPanel({
         </div>
       ) : (
         <p className="mb-4 border-b pb-4 text-sm text-muted-foreground">
-          Run a message to see how they react.
+          Run a message to see how they react and ask them about it.
         </p>
       )}
       <dl className="grid grid-cols-2 gap-3 text-sm">

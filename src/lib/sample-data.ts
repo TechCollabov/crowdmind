@@ -152,3 +152,64 @@ export const crowdReactions: { up: Record<DriverKey, string[]>; down: Record<Dri
   },
   flat: ["It doesn't really change where I stand.", "I'm about where I was before.", "Fair enough, but I'm still thinking.", "I'd need more than this to move."],
 };
+
+// Scripted answers for "Ask this voter". {name} slots are filled from the persona and the message result.
+export type ChatIntent = "identity" | "private" | "vote" | "changeMind" | "trust" | "source" | "cost" | "worry" | "question" | "issue" | "about" | "stance" | "why" | "hello" | "thanks" | "unknown";
+export const chatSuggestions = ["Why did you react that way?", "What would change your mind?", "Do you trust this message?", "What matters most to you?"];
+export const chatLines: Record<Exclude<ChatIntent, "changeMind" | "trust" | "source" | "cost" | "stance">, string[]> = {
+  identity: ["I'm not a real person. I'm a fictional persona in a demo, and my answers are scripted. No AI is connected yet."],
+  private: ["That isn't part of my persona. CrowdMind doesn't include religion, ethnicity, health or sexuality."],
+  vote: ["I can't tell you that. I can only react to the message, and this demo doesn't predict votes."],
+  why: ["{reaction}", "{reaction} Keep in mind I'm undecided because {reason}."],
+  worry: ["{objection}", "Mainly this: {objectionLower}"],
+  question: ["{question}", "I'd start with this: {questionLower}"],
+  issue: ["{issue}. That's what I look for first in any message.", "Mostly {issueLower}. {issueFit}"],
+  about: ["I'm in the {age} age group. My work situation is \"{job}\" and my area is \"{area}\". I'm undecided because {reason}."],
+  hello: ["Hello. Ask me anything about the message I just saw."],
+  thanks: ["You're welcome. Ask me something else if you like."],
+  unknown: ["I don't have a scripted answer for that. Try asking why I reacted this way, what worries me or what would change my mind."],
+};
+export const chatReasons: Record<ReasonKey, string> = {
+  numbers: "I want to see the costs and evidence first",
+  trust: "I've heard promises before, so I want proof",
+  time: "I haven't had time to follow the details",
+  balanced: "I can see good points on both sides",
+  overlooked: "I don't feel this debate is about people like me",
+};
+export const chatChange: Record<ObjectionKey, string[]> = {
+  noCost: ["Tell me what it costs and who pays. Even a rough figure with a source would help.", "Be straight about the money. I'd listen to a clear answer on funding."],
+  noSource: ["Show me where I can check it. A source I can look up myself would help.", "Point me to the evidence, ideally from someone independent."],
+  absolute: ["Drop the big promises. Tell me what you expect and what could go wrong.", "Say what you can't guarantee. I'd trust the rest more."],
+  attack: ["Leave out the attacks and tell me your own plan.", "Tell me what you'd do, not what's wrong with the others."],
+  vague: ["Give me one concrete thing: what, where and by when.", "Tell me what would actually be different, with some detail."],
+  hardToRead: ["Make it shorter. One main point in plain words.", "Start with the main point and cut the rest."],
+  otherIssue: ["Tell me how this connects to {issueLower}. That's what I care about most.", "I'd need to hear something on {issueLower} too."],
+  disagree: ["Maybe nothing. I'd just choose differently. But I'd read a fair comparison with the other options.", "I'm not sure you can. It's fine for people to disagree on this."],
+  none: ["Show me regular progress and I'd feel surer about it.", "Tell me the first step and when it happens."],
+};
+export const chatFacts = {
+  trust: {
+    Low: ["Not much. {trustWhy}"],
+    Medium: ["Partly. {trustWhy}"],
+    High: ["Mostly, yes. {trustWhy}"],
+  },
+  trustWhy: {
+    source: "It says where to check the claims, though I'd still look for myself.",
+    attack: "The attacks make me wonder what it isn't telling me.",
+    absolute: "Promises that big are hard to believe.",
+    unsourced: "It uses a figure but doesn't say where it's from.",
+    noSource: "There's nothing I can check.",
+  },
+  source: {
+    yes: ["It mentions a source, so I could check it. I'd still want to know who wrote it.", "It gives me somewhere to look. That's a start."],
+    no: ["It doesn't mention a source. I'd want one before I believed it.", "I couldn't find one, so I'm being careful with it."],
+  },
+  cost: {
+    yes: ["It does cover the money. I'd still want to see the full breakdown.", "At least it talks about cost. I'd want to know if that figure could grow."],
+    no: ["It doesn't say what it costs or who pays, so I can't judge that part.", "Good question. The message leaves that out."],
+  },
+  stance: {
+    same: ["I was {after} before and I still am. It didn't move me across.", "Still {after}. It might have nudged me, but not enough to switch."],
+    moved: ["I was {before} and now I'm {after}. It's only one message, though.", "It moved me from {before} to {after}. I could still change again."],
+  },
+};
