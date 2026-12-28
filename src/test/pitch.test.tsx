@@ -30,6 +30,7 @@ describe("Pitch deck", () => {
   it("shows a use of funds that adds up to 100%", () => {
     expect(useOfFunds.reduce((sum, [, share]) => sum + share, 0)).toBe(100);
     expect(html("Team and the ask")).toContain("35%");
+    expect(html("Team and the ask")).toContain("Solo founder");
   });
 
   it("marks market sizes as estimates and prices as proposed", () => {
