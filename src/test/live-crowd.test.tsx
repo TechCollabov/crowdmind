@@ -52,6 +52,19 @@ describe("Live crowd page", () => {
       expect(host.textContent).toContain(label);
   });
 
+  it("answers questions about the message, and starts fresh for another voter", async () => {
+    await click(people()[0]!);
+    expect(host.querySelector('[role="log"]')).toBeNull();
+    await click(button("Specific plan"));
+    await click(button("Show the reaction"));
+    expect(host.textContent).toContain("Scripted demo answers");
+    await click(button("What would change your mind?"));
+    const log = () => host.querySelector('[role="log"]')!;
+    expect(log().querySelectorAll("p")).toHaveLength(2);
+    await click(people().find((b) => b.getAttribute("aria-pressed") === "false")!);
+    expect(log().querySelectorAll("p")).toHaveLength(0);
+  });
+
   it("has one tab stop and moves with the arrow keys", async () => {
     const stops = people().filter((b) => b.tabIndex === 0);
     expect(stops).toHaveLength(1);

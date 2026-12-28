@@ -42,6 +42,7 @@ export type Reaction = {
   shift: number;
   reaction: string;
   objection: string;
+  objectionKey: ObjectionKey;
   question: string;
   trust: "Low" | "Medium" | "High";
 };
@@ -85,7 +86,7 @@ function hash(text: string) {
   for (let i = 0; i < text.length; i++) h = Math.imul(h ^ text.charCodeAt(i), 16777619);
   return h >>> 0;
 }
-function rng(seed: string) {
+export function rng(seed: string) {
   let a = hash(seed);
   return () => {
     a = (a + 0x6d2b79f5) | 0;
@@ -306,6 +307,7 @@ function explain(
     (p.reasonKey === "trust" ? 6 : 0);
   return {
     reaction,
+    objectionKey: chosen,
     objection: fill(pick(crowdObjections[chosen].objections, r())),
     question: fill(pick(crowdObjections[chosen].questions, r())),
     trust:
