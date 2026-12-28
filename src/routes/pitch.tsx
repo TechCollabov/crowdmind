@@ -49,8 +49,8 @@ function Pitch() {
   const go = (n: number) => navigate({ search: { slide: Math.min(Math.max(n, 1), total) }, replace: true });
 
   useEffect(() => {
-    document.title = `${i + 1}/${total} — ${slides[i]?.title ?? ""}`;
-  }, [i, total]);
+    document.title = print ? "CrowdMind pitch deck" : `${i + 1}/${total} — ${slides[i]?.title ?? ""}`;
+  }, [i, total, print]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
