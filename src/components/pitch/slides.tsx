@@ -226,6 +226,7 @@ export const slides: { title: string; render: (n: number) => ReactNode }[] = [
             </div>
           ))}
         </div>
+        <p className="slide-body mt-8"><span className="text-primary">Later:</span> advocacy groups and nonprofits, which work between elections too. Not counted above.</p>
         <p className="slide-caption absolute bottom-0 text-muted-foreground">Our estimates, US only, per two-year cycle, at proposed prices. Sources: USAFacts (Dec 2026), OpenSecrets projection (2024), Ballotpedia (Oct 2026). Research share: a pollster's rule of thumb, The Campaign Workshop (2020).</p>
       </SlideLayout>
     ),
