@@ -6,4 +6,7 @@
 - [ ] AI provider abstraction + basic synthetic simulation engine
 - [ ] Experiment comparison, creative generation
 - [ ] Channel integrations (verify each API first), execution, governance, performance feedback
-- [ ] Reposition CrowdMind to election message testing (uploaded brief): new copy, campaign setup + verification, brief, simulated electorate, message lab, claim check, approval-only export, learn/calibration, trust page, backend-enforced roles — waiting on scope answers
+- [x] Fix pitch deck preview type errors
+- [x] Rewrite investor deck as a clearly labelled neutral civic-information demo concept
+- [x] Keep sign-in and secure verification out of this demo, per user choice
+- [ ] Election workflow screens: not implemented; voter-group persuasion testing is outside supported scope
