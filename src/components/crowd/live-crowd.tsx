@@ -270,6 +270,7 @@ function PersonaPanel({
     ["Age", p.age],
     ["Work", p.job],
     ["Area", p.area],
+    ["State", p.state],
     ["Top issue", p.issueLabel],
     ["Leaning", p.leaning],
     ["Why undecided", p.reason],
@@ -404,6 +405,28 @@ function Results({ run }: { run: CrowdRun }) {
           </tbody>
         </table>
       </div>
+      <h3 className="mt-6 text-sm font-medium">Three swing states</h3>
+      <dl className="mt-2 grid gap-3 sm:grid-cols-3">
+        {run.groups.state.map((g) => (
+          <div key={g.label} className="rounded-md border bg-surface p-3">
+            <dt className="text-xs text-muted-foreground">
+              {g.label} · {g.size} people
+            </dt>
+            <dd className="mt-1">
+              <span className="font-mono text-lg">{signed(g.shift)}</span>
+              <span className="ml-1 text-xs text-muted-foreground">per 100</span>
+              <span className="block text-xs text-muted-foreground">
+                {g.verdict === "unclear" ? "No clear effect, " : "Range "}
+                {signed(g.range[0])} to {signed(g.range[1])}
+              </span>
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <p className="mt-2 text-xs text-muted-foreground">
+        A plus means closer to For. This demo has no state data and treats all three the same, so
+        any difference between them is chance.
+      </p>
       {run.notes.length > 0 && (
         <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-warning">
           {run.notes.map((n) => (

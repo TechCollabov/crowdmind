@@ -43,4 +43,13 @@ describe("Message heatmap page", () => {
     await type(host.querySelector("textarea")!, "A different message about schools");
     expect(host.querySelector("table")).toBeNull();
   });
+
+  it("compares three swing states and says the differences are chance", async () => {
+    await click(button("Compare messages"));
+    expect(host.textContent).not.toContain("no state data");
+    await click(button("Swing state"));
+    for (const state of ["Pennsylvania", "Wisconsin", "Georgia"])
+      expect(host.textContent).toContain(state);
+    expect(host.textContent).toContain("no state data");
+  });
 });

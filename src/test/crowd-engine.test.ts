@@ -70,6 +70,17 @@ describe("Crowd engine", () => {
     }
   });
 
+  it("puts everyone in one of three swing states, without using it in a reaction", async () => {
+    const result = await engine.run(crowdExamples[0]!.text);
+    if (!result.ok) throw new Error("blocked");
+    expect(result.run.groups.state).toHaveLength(3);
+    for (const g of result.run.groups.state) expect(g.size).toBeGreaterThan(40);
+    for (const r of result.run.reactions)
+      expect(`${r.reaction} ${r.objection} ${r.question}`).not.toMatch(
+        /Pennsylvania|Wisconsin|Georgia/,
+      );
+  });
+
   it.each(crowdExamples)("splits everyone into broad groups: $label", async ({ text }) => {
     const r = await run(text);
     expect(r.overall.shift).toBe(Math.round(((r.gained - r.lost) / CROWD_SIZE) * 100));

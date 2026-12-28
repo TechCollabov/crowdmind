@@ -71,6 +71,8 @@ export const crowdIssues: { key: IssueKey; label: string }[] = [
 export const crowdAges = ["18–24", "25–34", "35–49", "50–64", "65+"] as const;
 export const crowdJobs = ["Office work", "Trades and manual work", "Retail and hospitality", "Public services", "Self-employed", "Caring for family", "Looking for work"] as const;
 export const crowdAreas = ["City", "Suburb", "Small town", "Rural"] as const;
+// Three of the closest states in recent presidential elections. No state data is used.
+export const crowdStates = ["Pennsylvania", "Wisconsin", "Georgia"] as const;
 export type ReasonKey = "numbers" | "trust" | "time" | "balanced" | "overlooked";
 export const crowdReasons: { key: ReasonKey; type: string; reason: string }[] = [
   { key: "numbers", type: "Wants the numbers", reason: "Wants to see costs and evidence first" },

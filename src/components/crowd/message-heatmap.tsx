@@ -19,6 +19,7 @@ const groupings: { key: GroupBy; label: string }[] = [
   { key: "type", label: "Voter type" },
   { key: "age", label: "Age" },
   { key: "area", label: "Area" },
+  { key: "state", label: "Swing state" },
 ];
 type Draft = { id: number; text: string };
 type Row = { id: number; number: number; result: CrowdResult };
@@ -272,6 +273,12 @@ export function MessageHeatmap() {
                   <li key={n}>{n}</li>
                 ))}
               </ul>
+            )}
+            {by === "state" && (
+              <p className="mt-3 text-sm text-warning">
+                This demo has no state data and treats all three states the same, so any difference
+                between them is chance.
+              </p>
             )}
             <p className="mt-4 text-xs text-muted-foreground">
               Each number is people who moved closer to For, minus people who moved closer to
